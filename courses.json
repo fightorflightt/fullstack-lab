@@ -1,0 +1,93 @@
+[
+  {
+    "id": "01",
+    "title": "HTML 基础与项目运行",
+    "date": "2026-12-21 至 12-25",
+    "duration": "30–45 分钟",
+    "principle": "HTML 定义结构，DOM 是浏览器解析后的元素树；ID 用于定位元素。DevTools 临时修改不会保存到源文件。相对路径 ./assets/logo.svg 从当前文件目录查找。",
+    "steps": "创建项目目录及 index.html；浏览器打开；修改标题并保存刷新；检查 DOM 和元素 ID；可选创建 assets/logo.svg 并引用；让 Codex 检查文件。",
+    "quiz": "为什么点击保存没有新增数据？（尚未实现 JavaScript）",
+    "checks": [
+      "找到项目目录",
+      "检查 HTML",
+      "浏览器打开",
+      "输入框正常",
+      "按钮及列表正常",
+      "理解未实现保存逻辑"
+    ],
+    "code": {
+      "index.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>我的灵感库</title></head><body><main><h1>我的灵感库</h1><p>记录每一个值得实现的想法</p><section class=\"card form\"><h2>记录灵感</h2><label for=\"title\">标题</label><input id=\"title\" placeholder=\"请输入标题\"><label for=\"content\">内容</label><textarea id=\"content\" rows=\"4\" placeholder=\"请输入内容\"></textarea><button id=\"save-btn\" type=\"button\">保存灵感</button></section><h2>我的收藏</h2><ul id=\"inspiration-list\"><li class=\"card inspiration-item\"><span>AI 自动整理灵感</span></li><li class=\"card inspiration-item\"><span>优秀 UI 设计案例</span></li><li class=\"card inspiration-item\"><span>个人开发者变现模式</span></li></ul></main></body></html>"
+    },
+    "prompt": "检查 ~/Documents/inspiration-app 项目，今天只完成 HTML 基础与项目运行。创建项目目录及 index.html；浏览器打开；修改标题并保存刷新；检查 DOM 和元素 ID；可选创建 assets/logo.svg 并引用；让 Codex 检查文件。 保留已有文件与功能，缺失时使用参考代码创建，不引入新框架。展示 Diff、运行结果和未验证项。",
+    "done": true
+  },
+  {
+    "id": "02",
+    "title": "CSS 选择器与视觉样式",
+    "date": "2026-12-26",
+    "duration": "30–45 分钟",
+    "principle": "标签 h1 匹配同类元素；.card 匹配共享 class；#save-btn 匹配指定 ID。CSS 对应 Figma 的 Fill、圆角、字号等属性。",
+    "steps": "创建 style.css 并用 link 引用；修改按钮颜色为 #059669；卡片圆角改为20px；修改标题字号，保存刷新。",
+    "quiz": "多个卡片共享样式用什么？（class）",
+    "checks": [
+      "HTML 已运行",
+      "创建 CSS",
+      "正确加载 CSS",
+      "独立修改按钮色",
+      "修改圆角字号",
+      "理解三种选择器"
+    ],
+    "code": {
+      "index.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>我的灵感库</title><link rel=\"stylesheet\" href=\"./style.css\"></head><body><main><h1>我的灵感库</h1><p>记录每一个值得实现的想法</p><section class=\"card form\"><h2>记录灵感</h2><label for=\"title\">标题</label><input id=\"title\" placeholder=\"请输入标题\"><label for=\"content\">内容</label><textarea id=\"content\" rows=\"4\" placeholder=\"请输入内容\"></textarea><button id=\"save-btn\" type=\"button\">保存灵感</button></section><h2>我的收藏</h2><ul id=\"inspiration-list\"><li class=\"card inspiration-item\"><span>AI 自动整理灵感</span></li><li class=\"card inspiration-item\"><span>优秀 UI 设计案例</span></li><li class=\"card inspiration-item\"><span>个人开发者变现模式</span></li></ul></main></body></html>",
+      "style.css": "* { box-sizing: border-box; }\nbody { margin: 0; padding: 24px; background: #f5f6f8; color: #18181b; font-family: -apple-system, sans-serif; }\nmain { max-width: 640px; margin: 0 auto; }\nh1 { font-size: 28px; }\nh2 { font-size: 18px; }\n.card { background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 12px; }\nlabel { display: block; margin-bottom: 8px; }\ninput, textarea { display: block; width: 100%; padding: 12px; margin-bottom: 16px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }\n#save-btn { width: 100%; background: #4f46e5; color: white; border: 0; padding: 12px; border-radius: 8px; cursor: pointer; }\n#inspiration-list { list-style: none; padding: 0; }"
+    },
+    "prompt": "检查 ~/Documents/inspiration-app 项目，今天只完成 CSS 选择器与视觉样式。创建 style.css 并用 link 引用；修改按钮颜色为 #059669；卡片圆角改为20px；修改标题字号，保存刷新。 保留已有文件与功能，缺失时使用参考代码创建，不引入新框架。展示 Diff、运行结果和未验证项。",
+    "done": false
+  },
+  {
+    "id": "03",
+    "title": "CSS 盒模型",
+    "date": "2026-12-27",
+    "duration": "30–45 分钟",
+    "principle": "Content、Padding、Border、Margin。content-box 的200px宽加两侧20px内边距及2px边框得到244px；border-box 则仍为200px。",
+    "steps": "统一 border-box；页面边距24px、卡片20px、卡片间距12px；临时将 input 和 textarea 的 box-sizing 改为 content-box 观察溢出，再恢复；在 Computed 面板检查盒模型。",
+    "quiz": "增加卡片内部留白用什么？（padding）",
+    "checks": [
+      "文件正常运行",
+      "理解四层盒模型",
+      "调整内外边距",
+      "切换 box-sizing",
+      "恢复对齐",
+      "检查 Computed"
+    ],
+    "code": {
+      "index.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>我的灵感库</title><link rel=\"stylesheet\" href=\"./style.css\"></head><body><main><h1>我的灵感库</h1><p>记录每一个值得实现的想法</p><section class=\"card form\"><h2>记录灵感</h2><label for=\"title\">标题</label><input id=\"title\" placeholder=\"请输入标题\"><label for=\"content\">内容</label><textarea id=\"content\" rows=\"4\" placeholder=\"请输入内容\"></textarea><button id=\"save-btn\" type=\"button\">保存灵感</button></section><h2>我的收藏</h2><ul id=\"inspiration-list\"><li class=\"card inspiration-item\"><span>AI 自动整理灵感</span></li><li class=\"card inspiration-item\"><span>优秀 UI 设计案例</span></li><li class=\"card inspiration-item\"><span>个人开发者变现模式</span></li></ul></main></body></html>",
+      "style.css": "* { box-sizing: border-box; }\nbody { margin: 0; padding: 24px; background: #f5f6f8; color: #18181b; font-family: -apple-system, sans-serif; }\nmain { max-width: 640px; margin: 0 auto; }\nh1 { font-size: 28px; }\nh2 { font-size: 18px; }\n.card { background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 12px; }\nlabel { display: block; margin-bottom: 8px; }\ninput, textarea { display: block; width: 100%; padding: 12px; margin-bottom: 16px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }\n#save-btn { width: 100%; background: #4f46e5; color: white; border: 0; padding: 12px; border-radius: 8px; cursor: pointer; }\n#inspiration-list { list-style: none; padding: 0; }\nmain { width: 100%; }\nh1 { margin: 0 0 8px; }\nh2 { margin: 0 0 16px; }\n.card { width: 100%; }\ntextarea { resize: vertical; }"
+    },
+    "prompt": "检查 ~/Documents/inspiration-app 项目，今天只完成 CSS 盒模型。统一 border-box；页面边距24px、卡片20px、卡片间距12px；临时将 input 和 textarea 的 box-sizing 改为 content-box 观察溢出，再恢复；在 Computed 面板检查盒模型。 保留已有文件与功能，缺失时使用参考代码创建，不引入新框架。展示 Diff、运行结果和未验证项。",
+    "done": false
+  },
+  {
+    "id": "04",
+    "title": "Flexbox 弹性布局",
+    "date": "2026-12-28",
+    "duration": "30–45 分钟",
+    "principle": "display:flex 类似 Auto Layout；row 横向、column 纵向；justify-content 控制主轴，align-items 控制交叉轴；gap 控制间距。",
+    "steps": "顶部标题栏横排；分类导航横排；卡片标题和标签两端对齐。将分类 gap 改为20px，再试 column；卡片 justify-content 改为 flex-start，观察后恢复。",
+    "quiz": "两端对齐使用什么？（justify-content: space-between）",
+    "checks": [
+      "HTML CSS 已运行",
+      "标题栏横排居中",
+      "分类间距一致",
+      "卡片两端对齐",
+      "完成三项实验",
+      "理解主轴交叉轴"
+    ],
+    "code": {
+      "index.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>我的灵感库</title><link rel=\"stylesheet\" href=\"./style.css\"></head><body><main><header class=\"header\"><span>💡</span><div class=\"header-info\"><h1>我的灵感库</h1><p>记录每一个值得实现的想法</p></div></header><section class=\"card form\"><h2>记录灵感</h2><label for=\"title\">标题</label><input id=\"title\" placeholder=\"请输入标题\"><label for=\"content\">内容</label><textarea id=\"content\" rows=\"4\" placeholder=\"请输入内容\"></textarea><button id=\"save-btn\" type=\"button\">保存灵感</button></section><h2>我的收藏</h2><nav class=\"categories\"><button>全部</button><button>产品</button><button>设计</button><button>商业</button></nav><ul id=\"inspiration-list\"><li class=\"card inspiration-item\"><span>AI 自动整理灵感</span><span class=\"tag\">产品</span></li><li class=\"card inspiration-item\"><span>优秀 UI 设计案例</span><span class=\"tag\">设计</span></li><li class=\"card inspiration-item\"><span>个人开发者变现模式</span><span class=\"tag\">商业</span></li></ul></main></body></html>",
+      "style.css": "* { box-sizing: border-box; }\nbody { margin: 0; padding: 24px; background: #f5f6f8; color: #18181b; font-family: -apple-system, sans-serif; }\nmain { max-width: 640px; margin: 0 auto; }\nh1 { font-size: 28px; }\nh2 { font-size: 18px; }\n.card { background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 12px; }\nlabel { display: block; margin-bottom: 8px; }\ninput, textarea { display: block; width: 100%; padding: 12px; margin-bottom: 16px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }\n#save-btn { width: 100%; background: #4f46e5; color: white; border: 0; padding: 12px; border-radius: 8px; cursor: pointer; }\n#inspiration-list { list-style: none; padding: 0; }\nmain { width: 100%; }\nh1 { margin: 0 0 8px; }\nh2 { margin: 0 0 16px; }\n.card { width: 100%; }\ntextarea { resize: vertical; }\n.header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }\n.header-info { flex: 1; min-width: 0; }\n.form { display: flex; flex-direction: column; gap: 12px; }\n.form label, .form input, .form textarea { margin: 0; }\n.categories { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }\n.categories button { border: 0; background: white; padding: 10px 14px; border-radius: 8px; }\n#inspiration-list { display: flex; flex-direction: column; gap: 12px; }\n.inspiration-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; }\n.tag { flex-shrink: 0; background: #eef2ff; color: #4f46e5; padding: 4px 8px; border-radius: 4px; }"
+    },
+    "prompt": "检查 ~/Documents/inspiration-app 项目，今天只完成 Flexbox 弹性布局。顶部标题栏横排；分类导航横排；卡片标题和标签两端对齐。将分类 gap 改为20px，再试 column；卡片 justify-content 改为 flex-start，观察后恢复。 保留已有文件与功能，缺失时使用参考代码创建，不引入新框架。展示 Diff、运行结果和未验证项。",
+    "done": false
+  }
+]
