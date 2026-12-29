@@ -1,368 +1,1417 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fullstack Lab · 每日全栈实战</title>
-  <style>
-* { box-sizing: border-box; }
-:root {
-  --sidebar-width: 286px;
-  --ink: #202436;
-  --muted: #586174;
-  --line: #e1e5ee;
-  --accent: #3c368f;
-  --soft: #efeffb;
-  color-scheme: light;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全栈每日实战计划</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--side:clamp(265px,22vw,338px);--line:#e3e3e3;--muted:#626262;--accent:#16804c;color:#111;background:#fcfcfc;font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+body{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button,summary,label:has(input[type=checkbox]),label:has(input[type=radio]){cursor:pointer}
+button{border:0;background:none;padding:5px 10px;border-radius:10px;font-size:14px}
+button:hover:enabled,nav a:hover{background-color:#eee}
+button:disabled{color:#888;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+header,#backdrop{display:none}
+aside{position:fixed;inset:0 auto 0 0;width:var(--side);border-right:1px solid var(--line);background:#f8f8f8;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600;padding:24px 20px 18px}
+nav{position:relative;min-height:0;overflow-y:auto;padding:0 12px 20px;scrollbar-width:thin}
+nav>small{margin:4px 10px 10px}
+nav a{display:flex;gap:9px;align-items:baseline;line-height:1.5;font-size:14px;padding:11px 10px;text-decoration:none;color:inherit;border-radius:10px;text-wrap:pretty}
+nav a>small{flex:none;min-width:56px;font-size:12px;font-variant-numeric:tabular-nums}
+nav a[aria-current]{background:#eaeaea;font-weight:600}
+nav a[aria-current] small{color:#111}
+nav a .done{margin-left:auto}
+.sections{border-left:1px solid #dcdcdc;margin:5px 0 6px 21px}
+.sections a{color:#666;padding:6px 8px 6px 16px;font-size:13px}
+.sections .reading{box-shadow:-2px 0 currentColor;border-radius:0;color:#141414;font-weight:550}
+footer{margin-top:auto;padding:12px 22px 18px;border-top:1px solid var(--line);font-size:13px}
+footer summary{padding-block:5px}footer input{width:100%;font-size:12px}footer button{border:1px solid #ccc;margin-top:8px}
+#feedback,#count{color:var(--muted);margin-top:4px}
+main{max-width:832px;width:calc(100% - var(--side));padding:40px 32px 130px;margin-left:calc(var(--side) + max(0px,(100% - var(--side) - 832px)/2));outline:none}
+h1,h2,h3,strong,legend,b{font-weight:600}
+h1,h2,h3{line-height:1.5;text-wrap:pretty}
+h1{font-size:20px;margin:0 0 14px}
+h2{font-size:18px;margin:26px 0 8px;scroll-margin-top:24px}
+h3{font-size:16px;margin:22px 0 8px}
+p{margin:0 0 16px;white-space:pre-line}
+li{margin:5px 0}ul{padding-left:30px}
+small{display:block;color:var(--muted);font-size:14px;line-height:1.55}
+main>small,main>.between{margin:8px 0 14px}
+main>strong{display:block;margin-block:16px}
+hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+progress{display:block;appearance:none;width:100%;height:6px;border:0;border-radius:6px;background:#eee;accent-color:var(--accent)}
+progress::-webkit-progress-bar{background:#eee;border-radius:6px}
+progress::-webkit-progress-value{background:#159855;border-radius:6px}
+.between,.layers,.id-line,.phase,.space,.change{display:flex;gap:12px;align-items:center}
+.between{justify-content:space-between}
+.between small{flex-shrink:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.panel,.snippet{border:1px solid var(--line);background:#fff;border-radius:16px;padding:16px;min-width:0;margin:18px 0}
+.panel>.between:first-child{margin-top:0}
+.panel>:last-child{margin-bottom:0}
+.two>.panel{margin:0}
+main>.two{margin:18px 0}
+code,pre,.diff{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+code{color:#262626;padding:2px 4px;background:#00000009;border-radius:5px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin:8px 0 0;line-height:1.6;tab-size:4}
+.snippet{background:#f0f0f0;border:0;border-radius:20px;padding:10px 19px 16px;font-size:14px}
+.snippet .between button{font-weight:500}
+.snippet pre{color:#413575}
+.snippet.prompt{background:#fff;border:1px solid var(--line);border-radius:16px}
+.prompt pre,.lab pre{color:#161616;line-height:1.65}
+.prompt pre{font-family:inherit;font-size:16px}
+.lab .snippet{background:#f9f9f9;padding:12px;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 24px;line-height:1.6}
+th,td{text-align:left;padding:8px 12px 8px 0;vertical-align:top}
+tr:not(:last-child){border-bottom:1px solid #ececec}
+td:first-child{width:34%}
+tr:has(td:nth-child(3)) td:first-child{width:23%}
+tr:has(td:nth-child(3)) td:nth-child(2){width:46%}
+.phase>strong{font-size:22px;color:#4f46e5;min-width:36px}
+.phase>div{flex:1}
+.phase,.status>.between,.layers,.status>div{padding:17px 4px}
+.phase:first-child,.layers:first-child,.status>div:first-child{padding-top:3px}
+.phase:last-child,.layers:last-child,.status>div:last-child{padding-bottom:3px}
+.phase+.phase,.layers+.layers,.status>div+div,fieldset+fieldset{border-top:1px solid var(--line)}
+.phase small,.layers small{margin-top:4px}
+.layers>code{min-width:90px;text-align:center}
+.layers>div{font-size:14px}.layers strong{display:block;font-size:16px;margin-bottom:3px}.layers:first-child small{color:var(--accent)}
+.mini{flex:0 0 96px;background:#eef2ff;border-radius:7px;padding:7px;text-align:center;line-height:14px}
+.mini i{display:block;margin-bottom:5px;background:white;height:14px;border-radius:4px}
+.mini i:first-child{width:65%;height:7px;background:#334155}
+.mini i:nth-child(3){height:23px}.mini i:last-child,.m2 i:first-child{background:#6366f1;color:white;font:normal 8px/14px sans-serif;margin-bottom:0}
+.mini.m0,.m0 i,.m0 i:last-child{background:white;border:1px solid #aaa;border-radius:2px}
+.m0 i:first-child{background:#666}.m0 i:last-child{width:46%;color:transparent}
+.m2 i:first-child{height:16px;width:100%}.m2 i:nth-child(2){background:#dcfce7;color:#15803d;font:normal 8px/14px sans-serif}.m2 i:last-child{background:white}
+.mini.m2{min-height:88px}
+.mock{background:#f5f6f8;color:#18181b}.mock .panel{border:0;border-radius:12px;margin:12px 0}.mock>strong:first-child{font-size:22px}
+.mock small{color:#64748b}.mock .between small{padding:3px 9px;background:#eef2ff;color:#4f46e5;border-radius:9px}
+.field,.native{margin:9px 0;padding:8px 11px;border:1px solid #d1d5db;border-radius:9px;font-size:14px;color:#64748b;background:white}
+.primary{background:#4f46e5;text-align:center;border-radius:9px;color:white;padding:9px;margin:12px 0;font-size:14px}
+.chips,.options,.key{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips span{padding:4px 14px;background:white;border-radius:20px;font-size:14px}.chips span:first-child{background:#4f46e5;color:white}
+.raw h3:first-of-type,.raw>strong:first-child{font-size:24px;margin-top:4px}
+.raw h3{font-size:18px}
+.raw .field,.native{border-radius:3px;border-color:#aaa;padding:4px;width:68%}
+.native{background:#eee;color:#111;width:fit-content;margin:10px 0}
+.raw .field+.field,.raw .field:nth-of-type(4){min-height:64px}
+.level0,.level1,.level2{padding:5px 0}.level1{margin-left:19px}.level2{margin-left:38px}
+.level1:before,.level2:before{content:'└  ';color:#aaa}
+.tree .between{padding:8px 0}
+.tags{display:flex;justify-content:space-around;text-align:center;background:#f2f3f4;padding-block:26px}
+.tags strong{font-size:clamp(17px,3vw,42px)}.tags>div:not(:nth-child(2)) strong,.id-line code{color:#3376df}
+.tags small:before{content:'';display:block;border-left:2px dashed #aaa;height:35px;width:1px;margin:8px auto}
+.flow{text-align:center}.flow div{border:1px solid #bbb;background:#f5f6f8;padding:16px;border-radius:14px;width:85%;margin:auto}.flow strong{font-size:20px}.flow span{font-size:24px;color:#888}
+.id-demo,.syntax{background:#f5f6f8;padding:4%;border-radius:16px;margin-bottom:10px}
+.id-line .field,.id-line .native{width:52%;min-height:40px}
+.id-line .field:empty{height:72px}
+.id-line code{background:none;position:relative}.id-line code:before{content:"";width:14px;border-top:1px dashed currentColor;position:absolute;left:-13px;top:50%}
+.devtools{padding:0;overflow:hidden}.devtools pre{padding:5%;color:#8e2747}.devtools a{color:#555;font-size:12px;padding:8px;display:block}.toolbar{padding:10px;background:#eaf0fa;font-size:13px;color:#38538e}mark{background:#cfdefb}
+.diff .minus,.diff .plus{padding:10px;margin:8px 0}.minus{background:#fee2e2;color:#991b1b}.plus{background:#dcfce7;color:#166534}
+.bulb{width:48px;height:48px;vertical-align:middle;margin-right:12px}.mock>.bulb,.raw>.bulb{float:left}.relative{font-family:monospace;padding:12px;background:#eef2ff;border-radius:8px}
+.syntax{font:clamp(12px,2vw,30px)/2 ui-monospace,monospace}
+.syntax span,.syntax small{color:#8351e9}.syntax b,.syntax div:nth-child(2) small{color:#2563eb;font-weight:500}.syntax em,.syntax div:nth-child(3) small{color:#12804d;font-style:normal}
+.syntax small{float:right;font: .72em/2.8 -apple-system,sans-serif}
+.change{gap:8px;font-size:14px}.change i{display:block;background:#4f46e5;height:32px;width:44px;border-radius:7px}.change i:last-child{background:#059669}
+.status>div:nth-child(2) .change i{background:#eef2ff;text-align:center;border-radius:0;font:13px/32px sans-serif}
+.status>div:nth-child(2) .change i:last-child{border-radius:20px}
+.change strong{font-size:24px}
+.model,.model div{padding:4px 6% 4%;background:#f7d5b1;text-align:center;font-size:14px;border:1px dashed #ac7349}
+.model>div{background:#f8e3a3}.model>div>div{background:#bfdda6}.model>div>div>div{background:#aacdec;padding:22px 0;border-color:#4587b5}
+.key{justify-content:space-around}.key div{margin:6px 0}
+.calc{overflow-x:auto;padding:12px 0;margin-top:15px}
+.calc>div{margin:auto;width:fit-content;background:#f7d5b1}
+.calc>div>div{background:#bfdda6}
+.calc>div>div>div{background:#aacdec;text-align:center;font-size:13px;padding:14px 0}
+.metrics{font-size:13px;color:var(--muted)}.metrics strong{display:block;font-size:20px;color:#111}
+.compare h3{font-size:23px;margin:8px 0}.compare>div:first-child h3,.compare>div:first-child small:last-child,.wrong{color:#b52629}
+.box-model{border:2px solid #c7925d;background:#badb98;padding:6%;text-align:center;width:87%;margin:12px auto}
+.compare>div:first-child .box-model{width:100%}
+.box-model>div{background:#a8ccec;padding:15px 0}
+.space{margin:14px 0}.space code{min-width:45px}.space i{height:16px;background:#818cf8;border-radius:3px}.space small{flex:1}
+.overflow{margin:8px 5% 14px;padding:6%;background:#f4f4f4;border-radius:8px}
+.overflow i{display:block;height:32px;border-radius:6px;border:1px solid #bbb;margin:10px 0;background:white}
+.overflow i:last-child{background:#4f46e5;border:0}.compare>div:first-child .overflow i:not(:last-child){width:115%;border-color:#e55}
+.blocks{display:flex;position:relative;justify-content:center;align-items:center;gap:7%;background:#f5f5ff;border:2px dashed #8a93ee;border-radius:12px;margin:14px 0;aspect-ratio:1.3}
+.blocks i{display:block;background:#818cf8;border-radius:10px;width:24%;aspect-ratio:1}
+.blocks.col{flex-direction:column}
+.col i{width:44%;aspect-ratio:2.6}
+.blocks.row:after,.blocks.col:after{content:'';position:absolute;background:#686868;height:20px;width:80%;clip-path:polygon(0 45%,94% 45%,91% 5%,92% 0,100% 50%,92% 100%,91% 95%,94% 55%,0 55%);bottom:13%}
+.blocks.col:after{transform:rotate(90deg);width:59%;bottom:46%;left:52%}
+.lab label,.lab>.between{display:block;font-size:14px;margin:12px 0;color:#505050}
+.lab>.between,.lab .checkline{display:flex}
+.lab>.between:first-child{font-size:16px;color:#111;margin:0 0 10px}
+.lab>.between label{flex:1}
+.lab input[type=text],textarea{display:block;width:100%;margin-top:9px;border:1px solid #d7d7d7;border-radius:23px;padding:7px 16px;font-size:16px;color:#111;min-width:0}
+textarea{min-height:100px;border-radius:12px}
+input[type=range]{display:block;width:100%;appearance:none;height:23px;background:#f5f5f5;border-radius:15px;margin:12px 0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;height:20px;width:20px;border:1px solid #ddd;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0001}
+.lab pre{background:#f9f9f9;padding:9px;border-radius:9px;margin-bottom:10px}
+.lab .snippet pre{padding:0}
+.options button,.wide,.submit,.help{padding:6px 15px;border-radius:24px}
+.options button{color:#666}
+.options button[aria-pressed=true]{background:#f1f1f1;color:#111;font-weight:600}
+.options .swatch{width:36px;height:36px;padding:0;border:1px solid #0002}
+.swatch[aria-pressed=true]{outline:2px solid #6366f1;outline-offset:-2px}
+.swatch[aria-pressed=true]:before{content:'✓'}
+.lab>.options:nth-of-type(5) .swatch:before{color:#fff}
+.inspector button{display:block;text-align:left;white-space:pre-line;padding:9px;width:100%;margin:4px 0}
+.inspector.raw button:first-child{font-size:22px;font-weight:600}
+.inspector.raw button:nth-child(n+2):nth-child(-n+4){border:1px solid #bbb}
+.inspector.raw button:nth-child(3){min-height:80px}
+.inspector button[aria-pressed=true]{background:#e7efff;box-shadow:inset 0 0 0 2px #6386ed;color:#163b8b}
+.inspector code,.lab>strong{display:block}
+.lab .two{margin-bottom:14px}
+input:is([type=radio],[type=checkbox]){appearance:none;width:19px;height:19px;flex:none;margin:3px 10px 0 0;border:1px solid #ccc;border-radius:50%;background:#fff;cursor:pointer}
+input:checked[type=checkbox],input:checked[type=radio]{background:#171717;border-color:#171717}
+input:checked[type=checkbox]:before{display:block;content:"✓";color:white;text-align:center;font:13px/17px sans-serif}
+input:checked[type=radio]{box-shadow:inset 0 0 0 6px #171717;background:white}
+.checks label,.quiz label,.checkline{display:flex;align-items:flex-start;padding:6px 2px}
+.checks progress{margin:14px 0 6px}
+.wide,.submit,.help{display:block;width:100%;border:1px solid #ddd;margin:10px 0;padding:7px}
+.submit{background:#151515;color:white}
+.submit:enabled:hover{background:#333}.submit:disabled{background:#f4f4f4;border-color:transparent;color:#808080}
+fieldset{border:0;min-width:0;padding:0;margin:0}
+fieldset+fieldset{margin-top:14px;padding-top:12px}
+legend{float:left;width:100%;font-weight:500;margin-bottom:6px}legend+label{clear:left}
+.done{color:var(--accent)}
+@media(max-width:980px){
+ .between small{flex-shrink:1}.two .between{flex-wrap:wrap;gap:3px}.metrics{gap:6px}
 }
-body {
-  margin: 0;
-  color: var(--ink);
-  background: #fbfcff;
-  font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+@media(max-width:760px){
+ header{display:flex;position:sticky;top:0;height:52px;background:#fcfcfcf5;align-items:center;gap:15px;z-index:2;border-bottom:1px solid #eee;padding:0 8px;font-size:14px}
+ aside{display:none;width:min(335px,90vw)}
+ .opened aside{display:flex}.opened #backdrop{display:block;position:fixed;inset:0;background:#0004;z-index:3;border-radius:0}
+ .opened{overflow:hidden}
+ main{margin:0;width:100%;padding:20px 18px 85px}
+ h2{scroll-margin-top:67px}
+ .syntax{font-size:clamp(11px,3.1vw,20px)}
 }
-aside {
-  position: fixed;
-  inset: 0 auto 0 0;
-  width: var(--sidebar-width);
-  overflow: auto;
-  padding: 30px 20px;
-  background: #f4f6fb;
-  border-right: 1px solid var(--line);
+@media(max-width:550px){
+ .panel{padding:12px;border-radius:13px}.two{gap:8px}.two>.panel{padding:9px;font-size:13px}.two small{font-size:12px}
+ .panel .two:has(.inspector){grid-template-columns:minmax(0,1fr)}
+ .layers{gap:10px;padding-inline:0}.layers>code{min-width:71px;font-size:12px}
+ .mini{flex-basis:72px;padding:5px}
+ .mini i:last-child{line-height:14px}
+ .lab .options{gap:4px}.options button:not(.swatch){padding-inline:9px}
+ .between{gap:6px}.status>.between{flex-wrap:wrap}
+ .tree,.key{font-size:13px}.key div{width:46%}
+ .blocks i{border-radius:5px}.blocks.row:after,.blocks.col:after{height:9px}
+ .metrics strong{font-size:16px}
+ .syntax{padding:3%}
+ .syntax small{font-size:10px;line-height:2.25}
+ .id-line code{font-size:11px}
+ .tags small{font-size:12px}.tags strong{font-size:16px}
+ .flow div{width:95%;padding:10px}.flow strong{font-size:17px}
+ .phase .between{flex-wrap:wrap}.phase{gap:6px}.phase>strong{min-width:24px;font-size:17px}
+ .two .level2{margin-left:15px}.two .level1{margin-left:8px}
+ td,th{font-size:13px;padding-right:5px}
 }
-.brand { display: block; font-size: 19px; letter-spacing: -.02em; }
-.brand-note, .muted, .lesson-status { color: var(--muted); }
-.brand-note { margin: 3px 0 18px; font-size: 14px; }
-#progressText { display: block; font-size: 13px; font-weight: 600; }
-progress { display: block; width: 100%; height: 9px; margin: 8px 0 26px; accent-color: var(--accent); }
-aside details { margin: 14px 0; }
-aside summary { font-size: 14px; font-weight: 650; }
-aside label { display: block; margin-top: 12px; }
-aside input[type=file] { width: 100%; margin: 5px 0 9px; }
-nav { display: grid; gap: 4px; max-height: 50vh; overflow: auto; padding: 5px 0; }
-nav button {
-  width: 100%;
-  padding: 10px 11px;
-  border: 0;
-  border-radius: 9px;
-  text-align: left;
-  background: transparent;
-  color: var(--ink);
-  font-size: 14px;
+@media(max-width:385px){
+ main{padding-inline:13px}.two{grid-template-columns:minmax(0,1fr)}
+ .syntax small{display:block;float:none}
+ .lab .options{gap:2px}
 }
-nav button:hover { background: #e9edf7; }
-nav button.active { background: #e5e5fa; color: var(--accent); font-weight: 650; }
-hr { margin: 16px 0; border: 0; border-top: 1px solid var(--line); }
-main {
-  max-width: 1050px;
-  min-width: 0;
-  margin-left: var(--sidebar-width);
-  padding: 42px clamp(24px, 5vw, 76px) 68px;
-}
-.lesson-header {
-  padding: clamp(18px, 3.5vw, 34px);
-  border: 1px solid #dddff5;
-  border-radius: 17px;
-  background: #f0f0fc;
-}
-.lesson-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
-.lesson-meta small { font-size: 13px; font-weight: 650; color: var(--accent); }
-.lesson-status { margin: 0; font-size: 13px; }
-h1 { margin: 9px 0 8px; font-size: clamp(27px, 4vw, 38px); line-height: 1.25; letter-spacing: -.03em; }
-h2 { margin: 0 0 8px; font-size: 21px; line-height: 1.3; }
-h3 { margin: 0 0 5px; font-size: 17px; line-height: 1.4; }
-p { margin: 0; }
-.lesson-goal { font-size: clamp(16px, 2vw, 19px); font-weight: 560; }
-.lesson-section { margin-top: 25px; }
-li + li { margin-top: 8px; }
-.step-list { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; counter-reset: steps; }
-.step {
-  counter-increment: steps;
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  column-gap: 12px;
-  margin: 0;
-  padding: 15px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #fff;
-}
-.step::before {
-  content: counter(steps);
-  display: grid;
-  place-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: var(--soft);
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 700;
-}
-.step-result { margin-top: 10px; padding: 8px 10px; background: #f0f6f3; border-radius: 7px; font-size: 14px; }
-.step-result strong { color: #27523b; }
-.lesson-concept { margin-top: 20px; }
-.lesson-concept p { margin-top: 6px; }
-.snippet { margin-top: 9px; }
-.snippet-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 5px; }
-.snippet-title { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
-pre {
-  margin: 0;
-  padding: 11px;
-  overflow: auto;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  border-radius: 8px;
-  color: #e8eaf5;
-  background: #202438;
-  font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-button { font: inherit; cursor: pointer; }
-button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.copy, #export {
-  flex-shrink: 0;
-  border: 1px solid #cbd1e0;
-  border-radius: 6px;
-  padding: 2px 8px;
-  background: white;
-  color: var(--ink);
-  font-size: 13px;
-}
-summary { cursor: pointer; color: var(--accent); font-weight: 650; }
-.references { margin-top: 22px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
-.checklist { padding: 9px 14px; background: white; border: 1px solid var(--line); border-radius: 10px; }
-.checklist label { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; cursor: pointer; }
-.checklist input { flex: 0 0 auto; margin: 6px 0 0; accent-color: var(--accent); }
-.checklist-note { margin-top: 7px; font-size: 13px; }
-.quiz-answer { margin-top: 5px; }
-.quiz-answer p { margin-top: 6px; }
-#feedback { margin: 6px 0 0; overflow-wrap: anywhere; font-size: 13px; }
-@media (max-width: 760px) {
-  aside { position: static; width: auto; padding: 13px 18px 7px; border: 0; border-bottom: 1px solid var(--line); }
-  aside progress { margin-bottom: 11px; }
-  aside hr { margin: 7px 0; }
-  aside details { margin: 7px 0; }
-  main { margin: 0; padding: 16px 16px 38px; }
-  .step { padding: 11px; column-gap: 9px; }
-}
-:root {
-  --sidebar-width: 265px;
-  --ink: #172821;
-  --muted: #52655c;
-  --line: #dce5dd;
-  --accent: #0d694c;
-  --soft: #e1f1e5;
-}
-body { background: #faf9f3; font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; }
-aside { background: #eff3ea; padding: 26px 17px; }
-.brand { font-family: "Avenir Next", "PingFang SC", sans-serif; letter-spacing: -.04em; }
-nav button:hover { background: #e7eee4; }
-nav button.active { background: #dcebe0; color: #164d3c; }
-.sidebar-tools { border-top: 1px solid var(--line); padding-top: 10px; }
-.sidebar-tools details { margin: 8px 0 0 10px; }
-main { max-width: 1200px; padding-top: 31px; }
-.lesson-header { padding: 0; border: 0; border-radius: 0; background: transparent; }
-.lesson-header h1 { font-family: "Songti SC", "Noto Serif CJK SC", serif; letter-spacing: -.035em; }
-.lesson-goal { font-size: 16px; font-weight: 450; color: var(--muted); }
-.lesson-lab {
-  margin-top: 20px;
-  min-width: 0;
-  padding: clamp(12px, 2.3vw, 19px);
-  border: 1px solid #d3e3d6;
-  border-radius: 16px;
-  background: #eef6ed;
-}
-.lab-heading { margin: 0 0 11px; font-size: 20px; }
-.lab-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
-.lab-stage {
-  min-width: 0;
-  min-height: 232px;
-  padding: 14px;
-  border: 1px solid #c9daca;
-  border-radius: 11px;
-  background-color: #e8f2e7;
-  background-image: radial-gradient(#bbd2c0 1px, transparent 1px);
-  background-size: 13px 13px;
-}
-.stage-caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-  color: #365b49;
-  font: 650 12px/1.4 "Avenir Next", "PingFang SC", sans-serif;
-}
-.lab-controls { min-width: 0; }
-.lab-panel { display: grid; gap: 9px; }
-.lab-control { display: grid; gap: 4px; font-size: 14px; font-weight: 650; }
-.lab-control input[type=text] {
-  width: 100%;
-  min-width: 0;
-  padding: 7px 9px;
-  font: inherit;
-  color: var(--ink);
-  background: white;
-  border: 1px solid #a9c0ac;
-  border-radius: 7px;
-}
-.lab-control input[type=range] { width: 100%; margin: 2px 0 0; accent-color: var(--accent); }
-.lab-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-.lab-choice, .lab-action {
-  padding: 4px 9px;
-  color: #143f30;
-  background: #fff;
-  border: 1px solid #a9c0ac;
-  border-radius: 7px;
-  font-size: 13px;
-  font-weight: 650;
-}
-.lab-choice[aria-pressed=true] { background: #145c46; color: white; border-color: #145c46; }
-.lab-action { justify-self: start; background: #e4f2e7; }
-.lab-toggle { display: flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 600; }
-.lab-toggle input { accent-color: var(--accent); }
-.lab-outcome { margin: 9px 0 10px; color: #244f3a; font-size: 14px; min-height: 24px; }
-.lab-code-title { display: block; margin-bottom: 4px; color: #436052; font-size: 12px; font-weight: 700; }
-.lab-code { padding: 8px 10px; background: #172b23; border-radius: 8px; color: #e6f4e9; }
-.mini-page {
-  display: grid;
-  gap: 7px;
-  min-width: 0;
-  padding: 11px;
-  border: 1px solid #b7cab8;
-  border-radius: 9px;
-  background: #fff;
-}
-.mini-title { margin: 0; font: 700 16px/1.36 "PingFang SC", sans-serif; overflow-wrap: anywhere; }
-.mini-card { display: grid; align-content: start; gap: 5px; padding: 7px; min-width: 0; background: #f5f7f2; border: 1px solid #d7e0d5; border-radius: 3px; }
-.mini-label { font-size: 12px; }
-.mini-textfield {
-  width: 100%;
-  min-width: 0;
-  padding: 3px 6px;
-  color: var(--ink);
-  border: 1px solid #c7d3c7;
-  border-radius: 4px;
-  background: white;
-  font: 12px/1.5 "PingFang SC", sans-serif;
-}
-.mini-save {
-  justify-self: start;
-  padding: 2px 8px;
-  border: 1px solid #becabf;
-  border-radius: 4px;
-  color: #263f31;
-  background: #ebefea;
-  font-size: 12px;
-  font-weight: 650;
-}
-.mini-ideas { display: grid; grid-template-columns: repeat(2,minmax(0, 1fr)); gap: 6px; }
-.mini-ideas .mini-card { min-height: 42px; }
-.mini-card strong { font-size: 12px; }
-.lab-match { outline: 2px solid #18835f; outline-offset: 1px; }
-.box-board { display: grid; min-height: 188px; align-content: center; justify-items: center; overflow-x: auto; }
-.box-margin { padding: 5px; background: #f6e3c9; border: 1px solid #d7ad75; }
-.box-measure { min-height: 90px; border: 2px solid #345f48; background: #c2e3ba; }
-.box-content { display: grid; place-content: center; min-height: 58px; padding: 5px; text-align: center; background: #d7e9f4; color: #1d435b; font-size: 12px; font-weight: 650; }
-.box-ruler { justify-self: center; margin-top: 8px; border-inline: 1px solid #355c4a; border-top: 1px solid #355c4a; text-align: center; font: 700 12px/1.5 ui-monospace, monospace; }
-.box-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 8px; margin-top: 6px; color: #334d40; font-size: 11px; }
-.box-legend i { display: inline-block; width: 8px; height: 8px; margin-right: 4px; border: 1px solid #8c9f8f; border-radius: 2px; }
-.flex-board {
-  display: flex;
-  padding: 10px;
-  min-height: 170px;
-  border: 1px dashed #83a58c;
-  border-radius: 7px;
-  background: #fafffa;
-}
-.flex-item { align-self: flex-start; padding: 7px 5px; border: 1px solid #68a88a; border-radius: 6px; background: #d5f0df; color: #204738; font-size: 11px; font-weight: 650; white-space: nowrap; }
-.flex-item:nth-child(2) { background: #f7e8c6; border-color: #cda765; }
-.flex-item:nth-child(3) { background: #dceaf4; border-color: #89adc5; }
-.practice-jump { display: inline-block; margin-top: 11px; color: var(--accent); font-weight: 650; font-size: 14px; text-underline-offset: 3px; }
-.practice-jump:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.prerequisite { margin-bottom: 12px; color: var(--muted); }
-@media (min-width: 761px) and (max-width: 1000px) {
-  :root { --sidebar-width: 224px; }
-  main { padding-inline: 18px; }
-  .lab-layout { grid-template-columns: 1fr; }
-}
-@media (max-width: 760px) {
-  aside {
-    display: grid;
-    grid-template-columns: minmax(0,1fr) auto auto;
-    gap: 2px 10px;
-    padding: 9px 14px 8px;
-    align-items: baseline;
-  }
-  .brand-note, aside progress, aside hr { display: none; }
-  .progress-block { grid-row: 2; grid-column: 1; }
-  aside #course-menu, aside .sidebar-tools { margin: 0; padding: 0; border: 0; min-width: 0; }
-  #course-menu { grid-row: 1; grid-column: 2; }
-  .sidebar-tools { grid-row: 1; grid-column: 3; }
-  aside details[open] { z-index: 1; }
-  aside .course-nav, .sidebar-tool-panel {
-    position: absolute;
-    z-index: 2;
-    top: 59px;
-    inset-inline: 12px;
-    margin: 0;
-    padding: 8px;
-    border: 1px solid #c9daca;
-    border-radius: 8px;
-    background: #fcfef8;
-    box-shadow: 0 5px 14px #17392318;
-  }
-  aside { position: relative; overflow: visible; }
-  #feedback { grid-column: 1 / -1; margin: 0; }
-  main { padding: 13px 13px 36px; }
-  .lesson-header h1 { margin-block: 3px; font-size: clamp(24px, 7vw, 31px); }
-  .lesson-goal { font-size: 14px; }
-  .lesson-lab { margin-top: 12px; padding: 9px; }
-  .lab-heading { font-size: 17px; margin-bottom: 7px; }
-  .lab-layout { grid-template-columns: 1fr; gap: 8px; }
-  .lab-stage { min-height: 0; padding: 8px; }
-  .box-board { min-height: 172px; }
-  .flex-board { min-height: 150px; }
-  .lab-choice, .lab-action { min-height: 34px; }
-}
-@media (max-width: 360px) {
-  .lab-stage { padding-inline: 6px; }
-  .box-margin { padding: 2px; }
-}
-  </style>
+.arch span{display:block;position:relative;line-height:2;color:#161616}
+.arch span small{display:inline;position:absolute;top:30%;padding-left:5px}
+.arch>div:nth-of-type(2){border-color:#4285f4;background:#e7f0ff}
+.arch>div:nth-of-type(3){border-color:#895efa;background:#f2ecff}
+.arch>div:last-child{border-color:#11a685;background:#e3f7ef}
+.folders,.folders div{background:#f6f7f9;padding:4%;border:2px solid #ccd1d6;border-radius:14px;margin:10px 0}
+.folders>div:first-of-type{background:#faf0e9;border-color:#e99c66}
+.folders>div:last-child{position:relative;background:#edeef1;margin-top:28px}
+.folders>div:last-child:after{content:"";position:absolute;right:12%;top:-31px;bottom:36%;width:30%;border:2px dashed #2563eb;border-width:0 2px 2px 0}
+.folders>div:last-child:before{content:"";position:absolute;right:42%;bottom:36%;width:10px;height:10px;border:2px solid #2563eb;border-width:0 0 2px 2px;transform:translate(80%,42%) rotate(45deg)}
+.folders div div{width:53%;background:#dceee6;border-color:#67b792}
+.vector .bulb:not([hidden]){display:block;width:100%;height:auto;margin:12px 0}
+.spacing,.align{display:flex;align-items:center;gap:3%;margin:18px 0}
+.spacing i{width:13%;aspect-ratio:1.5;background:#818cf8;border-radius:6px}
+.spacing span{margin-left:auto;width:18%}
+.spacing.more{gap:6%}
+.align{border:1px solid #9aa6b4;border-radius:10px;justify-content:space-between;padding:14px}
+.align span{background:#e0e7ff;color:#4338ca;padding:3px 8px;border-radius:6px}
+.align.left{justify-content:flex-start;gap:7%}
+.trial{aspect-ratio:1.43;min-height:245px;width:90%;margin:36px auto;background:#fafaff}
+.trial i{width:20%;height:20%;display:grid;place-items:center;font-size:clamp(15px,2vw,30px);font-weight:bold;color:white;background:#6366f1;font-style:normal;aspect-ratio:auto}
+.trial i:nth-child(2){width:25%;height:29%;background:#818cf8}
+.trial i:last-child{width:17%;height:17%;background:#a5b4fc}
+.css-demo{padding:16px;border-radius:7px;margin-top:10px}
+.css-demo>strong:first-child{display:block;margin:10px 0}
+@media(max-width:550px){.trial{width:100%;margin:18px 0}.align{padding:9px;font-size:13px}}
+
+</style>
 </head>
 <body>
-  <aside>
-    <div>
-      <b class="brand">Fullstack Lab</b>
-      <p class="brand-note">灵感收藏助手</p>
-    </div>
-    <div class="progress-block">
-      <strong id="progressText"></strong>
-      <progress id="progress" max="60" aria-label="课程验收进度"></progress>
-    </div>
-    <details id="course-menu" open>
-      <summary>课程目录</summary>
-      <nav id="nav" class="course-nav" aria-label="课程目录"></nav>
-    </details>
-    <details class="sidebar-tools">
-      <summary>课程工具</summary>
-      <div class="sidebar-tool-panel">
-        <details>
-          <summary>后续路线</summary>
-          <p class="muted">响应式布局 → JavaScript → React → Node.js API → SQLite / SQL → 登录权限与联调 → Git 部署与 AI 接口</p>
-        </details>
-        <details>
-          <summary>导入与备份</summary>
-          <label for="import">导入课程或进度备份</label>
-          <input type="file" id="import" accept=".json,application/json">
-          <button type="button" id="export">导出课程与进度</button>
-        </details>
-      </div>
-    </details>
-    <p id="feedback" role="status"></p>
-  </aside>
-  <main id="main"></main>
-  <script id="initial" type="application/json">
+<header><button id="menu" aria-controls="sidebar" aria-expanded="false">☰　课程目录</button><b>全栈每日实战计划</b></header>
+<aside id="sidebar">
+  <div class="brand"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><rect x="2" y="3" width="20" height="18" rx="4"/><path d="M9 3v18M5 8h1M5 12h1"/></svg>全栈每日实战计划</div>
+  <nav id="nav" aria-label="课程目录"></nav>
+  <footer><details><summary>导入与备份</summary>
+    <label>导入课程或进度<input type="file" accept=".json" id="import"></label>
+    <button id="export">导出进度备份</button>
+  </details>
+  <div id="feedback" role="status"></div>
+  <div id="count"></div></footer>
+</aside>
+<button id="backdrop" aria-label="收起目录"></button>
+<main id="page" tabindex="-1"></main>
+<!-- 分享课程的正文快照。目录及验收勾选由当前浏览器生成。 -->
+<template id="lesson-plan">
+<h1>AI 辅助全栈开发 · 每日实战计划</h1>
+<p>结合你已有的产品经理和 UI 设计经验，以及零编程基础的情况，我会采用<strong>项目驱动式学习</strong>，而不是让你从头背诵编程语法。</p>
+<p>你的最终目标不是脱离 AI 手写所有代码，而是具备独立完成产品设计、技术选型、开发、调试、部署和迭代的能力，并且能够判断 AI 生成的代码是否正确。</p>
+<h2>一、实战项目：灵感收藏助手</h2>
+<p>建议以你之前想做的灵感收藏工具作为第一个全栈项目。既能学习技术，又能解决自己的实际需求。</p>
+<div class="panel mock"><strong>Inspiration · 灵感库</strong><div class="field">搜索你的灵感...</div><div class="chips"><span>全部</span><span>产品</span><span>设计</span><span>商业</span></div><div class="panel "><strong>AI 自动整理灵感</strong><div>将手机收藏的内容自动归类并生成摘要。</div><small>产品 · 12月20日</small></div><div class="panel "><strong>极简信息卡片设计</strong><div>研究信息层级与内容展示方式。</div><small>设计 · 12月20日</small></div><div class="panel "><strong>个人开发者变现模式</strong><div>探索小型工具的订阅付费模式。</div><small>商业 · 12月20日</small></div><div class="primary">＋ 记录新灵感</div><small>产品目标界面示意</small></div>
+<p>后续逐步实现灵感记录、编辑删除、分类标签、搜索、数据库存储、用户登录、云端同步和 AI 自动归类。</p>
+<h2>二、60 天学习路线</h2>
+<p>每天建议投入 30～60 分钟，每天只解决一个核心问题。</p>
+<div class="panel "><div class="phase"><strong>01</strong><div><div class="between"><strong>前端基础</strong><small>第 1～10 天</small></div><small>HTML、CSS、JavaScript、页面交互</small></div></div><div class="phase"><strong>02</strong><div><div class="between"><strong>前端工程化</strong><small>第 11～20 天</small></div><small>React、组件、状态管理、页面路由</small></div></div><div class="phase"><strong>03</strong><div><div class="between"><strong>后端开发</strong><small>第 21～30 天</small></div><small>Node.js、API 接口、请求与响应</small></div></div><div class="phase"><strong>04</strong><div><div class="between"><strong>数据库</strong><small>第 31～40 天</small></div><small>SQLite、数据表、SQL、增删改查</small></div></div><div class="phase"><strong>05</strong><div><div class="between"><strong>完整业务闭环</strong><small>第 41～50 天</small></div><small>登录、权限、前后端联调、异常处理</small></div></div><div class="phase"><strong>06</strong><div><div class="between"><strong>上线与 AI 能力</strong><small>第 51～60 天</small></div><small>Git、部署、AI 接口、产品迭代</small></div></div></div>
+<p>60 天是初步规划，实际进度根据你的实战完成情况调整，不会为了赶进度而跳过关键知识。</p>
+<h2>三、你需要理解的全栈架构</h2>
+<div class="panel flow arch"><div><strong>用户</strong><small>点击「保存灵感」</small></div><span>↓</span><div><strong>前端 Frontend</strong><small>页面展示、输入、按钮交互</small></div><span>↓　↑　<small>API 接口</small></span><div><strong>后端 Backend</strong><small>业务逻辑、数据校验、权限</small></div><span>↓　↑</span><div><strong>数据库 Database</strong><small>永久保存灵感及用户数据</small></div></div>
+<table><tr><th>技术</th><th>通俗理解</th></tr><tr><td>HTML</td><td>产品页面的骨架</td></tr><tr><td>CSS</td><td>UI 视觉设计规范</td></tr><tr><td>JavaScript</td><td>页面交互逻辑</td></tr><tr><td>React</td><td>将页面拆成可复用组件</td></tr><tr><td>API</td><td>前后端沟通的桥梁</td></tr><tr><td>Node.js</td><td>执行后端业务逻辑</td></tr><tr><td>SQL</td><td>操作数据库的语言</td></tr><tr><td>Git</td><td>代码版本管理</td></tr><tr><td>部署</td><td>让其他人也能访问你的产品</td></tr></table>
+<h2>四、每日教学机制</h2>
+<p>每天固定包含以下内容：</p>
+<ul><li><strong>学习目标：</strong> 今天只掌握一个核心知识点。</li><li><strong>原理解释：</strong> 使用产品经理能理解的语言。</li><li><strong>实战任务：</strong> 在同一个项目上增加一项能力。</li><li><strong>操作步骤：</strong> 明确在哪个软件、哪个文件进行操作。</li><li><strong>完整代码：</strong> 提供可运行的示例，并解释关键代码。</li><li><strong>AI 协作：</strong> 教你如何使用 Codex 生成、修改和排查代码。</li><li><strong>验收标准：</strong> 明确怎样才算完成。</li><li><strong>学习复盘：</strong> 检查你是否真正理解，再推进下一课。</li></ul>
+<p>不会每天重新创建项目，也不会反复讲解已经掌握的知识。</p>
+<h2>五、每日定时推送</h2>
+
+<p>已成功创建每日学习任务。</p>
+<ul><li><strong>推送时间：</strong> 每天下午 15:00 左右，北京时间。</li><li><strong>开始日期：</strong> 2026年12月21日。</li><li><strong>学习时长：</strong> 每天30～60分钟。</li><li><strong>开发环境：</strong> Mac + Codex。</li><li><strong>第一课：</strong> 创建并运行你的第一个 HTML 页面。</li></ul>
+<p>考虑到你之前安排下午学习技术，我暂定下午推送。课程时间、实战项目及技术栈均可后续调整。</p>
+<p>每次完成任务后，把运行结果、截图或者报错发给我，我会根据实际完成情况安排下一课。</p>
+<p><strong>最终验收目标：你能够从一个产品灵感出发，借助 AI 独立开发并上线一个真正可用的产品。</strong></p>
+
+</template>
+<template id="lesson-01">
+<h1>Day 01 · 创建你的第一个网页</h1>
+<div class="between"><small>前端基础阶段</small><small>2026.12.21 · 预计30分钟</small></div>
+<div class="between"><small>60天全栈开发计划</small><strong>1 / 60</strong></div><progress value="1" max="60"></progress><small>当前为第1课，尚未验收</small>
+<p><strong>今日目标：理解 HTML，并使用 Codex 创建一个可以在浏览器打开的灵感收藏页面。</strong></p>
+<p>今天不学习 CSS、JavaScript，也不需要安装额外的开发环境。</p>
+<h2>01. 理解核心原理</h2>
+<p>作为产品经理和 UI 设计师，你可以将网页的三项基础技术理解为三个不同的工作层。</p>
+<div class="panel "><div class="layers"><div class="mini m0"><i></i><i></i><i></i><i>保存灵感</i></div><div><strong>HTML · 结构层</strong><div>决定页面有什么：标题、输入框、按钮、列表。</div><small>今日学习</small></div></div><div class="layers"><div class="mini m1"><i></i><i></i><i></i><i>保存灵感</i></div><div><strong>CSS · 表现层</strong><div>决定页面长什么样：颜色、字体、间距、圆角、布局。</div><small>后续学习</small></div></div><div class="layers"><div class="mini m2"><i>保存灵感</i>↓<i>保存成功 ✓</i><i></i></div><div><strong>JavaScript · 行为层</strong><div>决定页面如何交互：点击保存、删除、搜索、校验。</div><small>后续学习</small></div></div></div>
+<p>HTML 类似于你在 Figma 中搭建的页面结构，但它通过代码告诉浏览器应该展示哪些元素。</p>
+<h2>02. 今日实战效果</h2>
+<p>今天我们只实现以下页面结构，不追求视觉效果。</p>
+<div class="panel raw"><small>file:///…/index.html</small><h3>我的灵感库</h3><div>随时记录你的产品、设计和商业灵感。</div><h3>记录灵感</h3>灵感标题<div class="field">请输入灵感标题</div>灵感内容<div class="field">请输入灵感内容</div><div class="native">保存灵感</div><hr><h3>我的收藏</h3><div>• AI 自动整理灵感</div><div>• 优秀 UI 设计案例</div><div>• 个人开发者变现模式</div></div>
+<small>静态页面效果示意，保存按钮暂不具备实际功能。</small>
+<h2>03. 操作步骤</h2>
+<p><strong>第一步：创建项目文件夹</strong></p>
+<p>打开 Mac 的访达（Finder），在「文稿」目录下新建一个文件夹，命名为 <code>inspiration-app</code>。</p>
+<p>后续所有课程都在这个项目中进行。</p>
+<div class="panel tree"><div class="level0">Documents（文稿）</div><div class="level1">inspiration-app</div><div class="level2"><div class="between">index.html<small>今日创建</small></div></div></div>
+<p><strong>第二步：打开 Codex</strong></p>
+<p>选择刚才创建的 <code>inspiration-app</code> 文件夹作为项目工作目录，然后将以下提示词发送给 Codex。</p>
+<div class="panel snippet prompt"><div class="between"><strong>Codex 实战提示词</strong><button data-copy>复制</button></div><pre>
+我是零编程基础的产品经理，正在学习全栈开发。请在当前项目目录创建 index.html，实现一个简单的灵感收藏页面，包含页面标题、简介、灵感标题输入框、灵感内容多行输入框、保存按钮，以及三条示例收藏记录。
+
+使用标准 HTML5，设置 UTF-8 编码。今天只学习 HTML，不要使用 CSS、JavaScript、框架或第三方库，不要创建额外文件。完成后告诉我文件路径、如何在 Mac 浏览器打开，以及各个 HTML 标签的作用。</pre></div>
+<p><strong>第三步：阅读完整代码</strong></p>
+<p>Codex 生成的代码不一定完全一致，但页面结构应当与以下示例基本相同。</p>
+<div class="panel snippet"><div class="between"><strong>HTML</strong><button data-copy>复制</button></div><pre>
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;我的灵感库&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;h1&gt;我的灵感库&lt;/h1&gt;
+    &lt;p&gt;随时记录你的产品、设计和商业灵感。&lt;/p&gt;
+
+    &lt;h2&gt;记录灵感&lt;/h2&gt;
+
+    &lt;p&gt;
+        &lt;label for=&quot;title&quot;&gt;灵感标题&lt;/label&gt;&lt;br&gt;
+        &lt;input id=&quot;title&quot; type=&quot;text&quot; placeholder=&quot;请输入灵感标题&quot;&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;
+        &lt;label for=&quot;content&quot;&gt;灵感内容&lt;/label&gt;&lt;br&gt;
+        &lt;textarea id=&quot;content&quot; rows=&quot;4&quot; placeholder=&quot;请输入灵感内容&quot;&gt;&lt;/textarea&gt;
+    &lt;/p&gt;
+
+    &lt;button type=&quot;button&quot;&gt;保存灵感&lt;/button&gt;
+
+    &lt;hr&gt;
+
+    &lt;h2&gt;我的收藏&lt;/h2&gt;
+    &lt;ul&gt;
+        &lt;li&gt;AI 自动整理灵感&lt;/li&gt;
+        &lt;li&gt;优秀 UI 设计案例&lt;/li&gt;
+        &lt;li&gt;个人开发者变现模式&lt;/li&gt;
+    &lt;/ul&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<p>今天不需要背诵代码，只需要看懂下面这些常用标签。</p>
+<table><tr><th>HTML 标签</th><th>对应的 UI 元素</th></tr><tr><td><code>&lt;h1&gt;</code></td><td>一级标题</td></tr><tr><td><code>&lt;h2&gt;</code></td><td>二级标题</td></tr><tr><td><code>&lt;p&gt;</code></td><td>文本段落</td></tr><tr><td><code>&lt;label&gt;</code></td><td>表单字段名称</td></tr><tr><td><code>&lt;input&gt;</code></td><td>单行输入框</td></tr><tr><td><code>&lt;textarea&gt;</code></td><td>多行输入框</td></tr><tr><td><code>&lt;button&gt;</code></td><td>按钮</td></tr><tr><td><code>&lt;ul&gt;</code></td><td>无序列表</td></tr><tr><td><code>&lt;li&gt;</code></td><td>列表项</td></tr><tr><td><code>&lt;hr&gt;</code></td><td>分割线</td></tr></table>
+<p>HTML 标签通常由开始标签、内容和结束标签组成。</p>
+<div class="panel tags"><div><strong>&lt;h1&gt;</strong><small>开始标签</small></div><div><strong>我的灵感库</strong><small>文本内容</small></div><div><strong>&lt;/h1&gt;</strong><small>结束标签</small></div></div>
+<p><strong>第四步：运行网页</strong></p>
+<p>在访达中找到 <code>index.html</code> 文件，双击即可通过浏览器打开。</p>
+<p>也可以打开 Mac 的终端，执行：</p>
+<div class="panel snippet"><div class="between"><strong>Bash</strong><button data-copy>复制</button></div><pre>
+open ~/Documents/inspiration-app/index.html</pre></div>
+<p>这条命令的作用只是打开网页文件，不需要启动服务器。</p>
+<h2>04. 动手修改，理解代码与页面的关系</h2>
+<p>下面是一个交互练习。你可以修改标题、简介和按钮文案，观察 HTML 代码与页面之间的对应关系。</p>
+<div class="panel lab" data-lab="html"></div>
+<p>完成上述练习后，在 Mac 上实际修改 <code>index.html</code> 中的一级标题，将「我的灵感库」改为「我的创意空间」，保存文件并刷新浏览器。</p>
+<p>这就是最基础的开发闭环：<strong>修改代码 → 保存文件 → 运行查看 → 验证效果。</strong></p>
+<h2>05. 今日验收标准</h2>
+<div class="panel checks"><div class="between"><strong>Day 01 验收清单</strong><output></output></div><progress max="6" value="0"></progress><label><input type="checkbox">成功创建 inspiration-app 项目文件夹</label><label><input type="checkbox">成功使用 Codex 创建 index.html</label><label><input type="checkbox">能在 Mac 浏览器中打开页面</label><label><input type="checkbox">标题、输入框、按钮和列表均正常显示</label><label><input type="checkbox">修改 HTML 标题后，刷新页面能看到变化</label><label><input type="checkbox">理解 HTML 负责页面结构，而非视觉和业务逻辑</label><button class="submit">提交今日验收</button><small role="status"></small></div>
+<p>如果页面打开后显示的是代码而非网页，优先检查文件是否被错误命名为 <code>index.html.txt</code>。如果中文乱码，检查是否包含 UTF-8 编码声明。</p>
+<h2>06. 今日知识复盘</h2>
+<div class="panel quiz"><fieldset data-answer="0"><legend>1. HTML 主要负责什么？</legend><label><input type="radio" name="q0">页面结构</label><label><input type="radio" name="q0">页面颜色和圆角</label><label><input type="radio" name="q0">数据库存储</label><small role="status"></small></fieldset><fieldset data-answer="1"><legend>2. 哪个标签用于创建按钮？</legend><label><input type="radio" name="q1">&lt;input&gt;</label><label><input type="radio" name="q1">&lt;button&gt;</label><label><input type="radio" name="q1">&lt;h1&gt;</label><small role="status"></small></fieldset><fieldset data-answer="2"><legend>3. 为什么今天点击保存按钮不会新增收藏？</legend><label><input type="radio" name="q2">浏览器不支持 HTML</label><label><input type="radio" name="q2">必须先购买服务器</label><label><input type="radio" name="q2">尚未编写保存相关的业务逻辑</label><small role="status"></small></fieldset></div>
+<h2>07. 下一课预告</h2>
+<p>Day 02：CSS 视觉样式。</p>
+<div class="two"><div class="panel raw"><strong>我的灵感库</strong><div>记录灵感</div><div>保存灵感</div><div>我的收藏</div><div>• AI 自动整理灵感</div><div>• 优秀 UI 设计案例</div><small>今天：原始 HTML</small></div><div class="panel mock"><strong>我的灵感库</strong><h3>记录灵感</h3><div class="field">灵感标题</div><div class="primary">＋ 保存灵感</div><div class="panel "><div>AI 自动整理灵感</div><div>优秀 UI 设计案例</div></div><small>下一阶段：加入 CSS</small></div></div>
+<p>下一课将在同一个项目中加入 CSS，把原始网页变成具有清晰信息层级、合理留白和卡片布局的产品界面。</p>
+<p><strong>当前进度说明：</strong> 本课已提供完整示例代码，但尚未在你的 Mac 上创建文件或验证运行结果。下一课以实际验收情况为准，不会默认你已经完成。</p>
+
+</template>
+<template id="lesson-01.5">
+<h1>Day 01.5 · 学会检查和修改 AI 生成的代码</h1>
+<div class="between"><small>2026.12.22 · 前端基础阶段</small><small>预计30分钟</small></div>
+<p>昨天学习了 HTML 页面结构与本地运行，目前尚未收到实战验收结果。因此，今天暂不进入 CSS，而是补充一项非常重要的 AI 辅助开发能力：<strong>检查代码、定位元素、精准修改。</strong></p>
+<p>这项能力尤其适合你目前的产品经理和 UI 设计师身份。</p>
+<h2>01. 今日核心知识：DOM</h2>
+<p>DOM（Document Object Model，文档对象模型）是浏览器将 HTML 解析后形成的树状结构。</p>
+<p>你可以把它理解为 Figma 左侧的图层面板。</p>
+<div class="two"><div class="panel tree"><strong>Figma 图层结构</strong><div class="level0">页面</div><div class="level1">标题</div><div class="level1">表单</div><div class="level2">输入框</div><div class="level2">按钮</div></div><div class="panel tree"><strong>浏览器 DOM 结构</strong><div class="level0">body</div><div class="level1">h1</div><div class="level1">section</div><div class="level2">input</div><div class="level2">button</div></div></div><small>两者都具有父级、子级和同级的层级关系。</small>
+<p>理解 DOM 之后，你就可以准确地告诉 Codex 修改哪个元素，而不是每次都让 AI 重新生成整个页面。</p>
+<h2>02. 今日实战：给页面元素建立唯一标识</h2>
+<p>HTML 中的 <code>id</code> 属性可以为元素设置唯一标识，相当于给页面元素分配一个身份证号码。</p>
+<div class="panel "><div class="id-demo"><h3>我的灵感库</h3>灵感标题<div class="id-line"><div class="field">请输入标题</div><code>id="title"</code></div>灵感内容<div class="id-line"><div class="field"></div><code>id="content"</code></div><div class="id-line"><div class="native">保存灵感</div><code>id="save-btn"</code></div></div><small>通过 ID 精准定位页面元素，为后续 JavaScript 交互做准备。</small></div>
+<h2>03. Mac 实际操作</h2>
+<p><strong>第一步：检查昨天的项目是否存在。</strong></p>
+<p>打开 Mac 终端，输入：</p>
+<div class="panel snippet"><div class="between"><strong>Bash</strong><button data-copy>复制</button></div><pre>
+ls ~/Documents/inspiration-app</pre></div>
+<p>如果显示 <code>index.html</code>，说明文件存在。如果提示 <code>No such file or directory</code>，说明需要先完成昨天的项目创建步骤。</p>
+<p><strong>第二步：打开浏览器开发者工具。</strong></p>
+<p>使用 Chrome 打开 <code>index.html</code>，按下 <code>Option + Command + I</code>，进入开发者工具，选择 Elements（元素）面板。</p>
+<div class="panel devtools"><div class="toolbar">◩　 <b>Elements</b>　 Console　 Sources　 Network</div><pre>&lt;body&gt;
+    &lt;h1&gt;我的灵感库&lt;/h1&gt;
+    &lt;input id="title"&gt;
+    &lt;textarea id="content"&gt;&lt;/textarea&gt;
+<mark>    &lt;button id="save-btn"&gt;保存灵感&lt;/button&gt;</mark>
+&lt;/body&gt;</pre><div class="toolbar">Styles　 Computed　 Layout　 Event Listeners</div><a href="https://developer.chrome.com/docs/devtools/dom" target="_blank" rel="noreferrer">developer.chrome.com</a></div>
+<small>Chrome 开发者工具界面参考。</small>
+<p>点击开发者工具左上角的元素选择器，再点击网页中的「保存灵感」按钮，就可以找到该按钮对应的 HTML 代码。</p>
+<p><strong>第三步：在 Codex 中修改现有文件。</strong></p>
+<div class="panel snippet prompt"><div class="between"><strong>Codex 提示词</strong><button data-copy>复制</button></div><pre>
+检查当前 inspiration-app 项目中的 index.html。
+
+给保存灵感按钮增加 id=&quot;save-btn&quot;，给收藏列表增加 id=&quot;inspiration-list&quot;。
+
+保留其他已有内容、结构和功能，不要重写整个页面，不要添加 CSS 或 JavaScript。完成后告诉我修改了哪些代码以及原因。如果文件不存在，请先告知我。</pre></div>
+<h2>04. 完整参考代码</h2>
+<p>文件路径：<code>~/Documents/inspiration-app/index.html</code></p>
+<div class="panel snippet"><div class="between"><strong>HTML</strong><button data-copy>复制</button></div><pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot;
+          content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;我的灵感库&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;我的灵感库&lt;/h1&gt;
+    &lt;p&gt;随时记录你的产品、设计和商业灵感。&lt;/p&gt;
+
+    &lt;h2&gt;记录灵感&lt;/h2&gt;
+
+    &lt;p&gt;
+        &lt;label for=&quot;title&quot;&gt;灵感标题&lt;/label&gt;&lt;br&gt;
+        &lt;input id=&quot;title&quot; type=&quot;text&quot;
+               placeholder=&quot;请输入灵感标题&quot;&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;
+        &lt;label for=&quot;content&quot;&gt;灵感内容&lt;/label&gt;&lt;br&gt;
+        &lt;textarea id=&quot;content&quot; rows=&quot;4&quot;
+                  placeholder=&quot;请输入灵感内容&quot;&gt;&lt;/textarea&gt;
+    &lt;/p&gt;
+
+    &lt;button id=&quot;save-btn&quot; type=&quot;button&quot;&gt;
+        保存灵感
+    &lt;/button&gt;
+
+    &lt;hr&gt;
+
+    &lt;h2&gt;我的收藏&lt;/h2&gt;
+
+    &lt;ul id=&quot;inspiration-list&quot;&gt;
+        &lt;li&gt;AI 自动整理灵感&lt;/li&gt;
+        &lt;li&gt;优秀 UI 设计案例&lt;/li&gt;
+        &lt;li&gt;个人开发者变现模式&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+<p>如果昨天的文件已经创建，今天只需要增加两个 ID，不需要替换全部代码。</p>
+<h2>05. 交互实验：模拟浏览器元素检查</h2>
+<p>点击下方页面中的任意元素，查看它对应的 HTML 代码。</p>
+<div class="panel lab" data-lab="dom"></div>
+<h2>06. AI 协作技巧</h2>
+<p>从今天开始，尽量养成精准描述修改范围的习惯。</p>
+<table><tr><th>不够精准的指令</th><th>推荐的指令</th></tr><tr><td>帮我改一下按钮</td><td>修改 <code>save-btn</code> 的文案</td></tr><tr><td>帮我优化页面</td><td>仅修改收藏列表区域</td></tr><tr><td>怎么又乱改了</td><td>保留其他元素及功能不变</td></tr><tr><td>帮我重新做一版</td><td>在现有文件上进行最小范围修改</td></tr></table>
+<p>这样可以降低 AI 修改代码时引入其他问题的概率，也方便你验收。</p>
+<h2>07. 今日验收</h2>
+<div class="panel checks"><div class="between"><strong>实战验收清单</strong><output></output></div><progress max="5" value="0"></progress><label><input type="checkbox">确认昨天的 index.html 已创建并能打开</label><label><input type="checkbox">成功打开 Chrome 开发者工具</label><label><input type="checkbox">能定位网页按钮对应的 HTML 标签</label><label><input type="checkbox">为按钮和列表添加唯一 ID</label><label><input type="checkbox">确认修改后其他页面内容保持不变</label><button class="submit">提交实战验收</button><small role="status"></small></div>
+<h2>08. 知识复盘</h2>
+<div class="panel quiz"><fieldset data-answer="1"><legend>1. DOM 最接近 Figma 中的哪个概念？</legend><label><input type="radio" name="q0">颜色规范</label><label><input type="radio" name="q0">图层树</label><label><input type="radio" name="q0">导出切图</label><small role="status"></small></fieldset><fieldset data-answer="1"><legend>2. 同一个 HTML 页面中，两个按钮应该使用相同的 ID 吗？</legend><label><input type="radio" name="q1">可以</label><label><input type="radio" name="q1">不应该</label><small role="status"></small></fieldset><fieldset data-answer="1"><legend>3. 仅添加 ID 后，保存按钮是否具备保存数据的能力？</legend><label><input type="radio" name="q2">具备</label><label><input type="radio" name="q2">不具备</label><small role="status"></small></fieldset></div>
+<h2>学习进度</h2>
+<div class="panel status"><div class="between">HTML 页面结构<small>已授课，待验收</small></div><div class="between">DOM 与元素定位<small>今日实战</small></div><div class="between">CSS 视觉样式<small>下一课</small></div><div class="between">JavaScript 页面交互<small>待学习</small></div><div class="between">React 组件化开发<small>待学习</small></div><div class="between">后端与数据库<small>待学习</small></div></div>
+<p>今天的代码尚未在你的 Mac 上实际运行验证。由于昨天的课程还未验收，我将今天安排为 HTML 巩固课，不占用后续 CSS 的学习内容。</p>
+
+</template>
+<template id="lesson-01.6">
+<h1>Day 01.6 · 学会调试网页</h1>
+<div class="between"><small>2026.12.23 · 前端基础阶段</small><small>预计30分钟</small></div>
+<p><strong>今日核心知识：Debug（调试）。</strong></p>
+<p>前两次课程已经介绍了 HTML 页面结构、DOM 和元素定位，但目前尚未收到你的实战验收结果。因此今天先学习一个小型调试实验，不增加新的技术栈，也不重复之前的课程。</p>
+<p>作为 AI 辅助开发者，你需要具备一个重要能力：当产品出现问题时，能够定位问题所在，而不是单纯地告诉 AI「这个功能有问题」。</p>
+<h2>01. 理解开发调试</h2>
+<p>你可以将 Debug 理解为产品测试与问题定位的结合。</p>
+<div class="panel flow"><div><strong>发现问题</strong><small>页面显示不符合预期</small></div><span aria-hidden="true">↓</span><div><strong>定位原因</strong><small>检查页面元素及源代码</small></div><span aria-hidden="true">↓</span><div><strong>修复代码</strong><small>自己修改或让 Codex 修改</small></div><span aria-hidden="true">↓</span><div><strong>回归验证</strong><small>确认问题解决，其他功能正常</small></div></div>
+<p>你之前做产品时，通常负责发现问题、描述需求、验收结果。现在要逐渐掌握中间的技术定位环节。</p>
+<h2>02. 今日实验：浏览器修改与源代码修改</h2>
+<p>先理解一个非常重要的区别：<strong>在浏览器开发者工具中修改页面，不等于修改了项目文件。</strong></p>
+<p>下面模拟灵感收藏助手的运行环境。</p>
+<div class="panel lab" data-lab="debug"></div>
+<p>这个实验揭示了三个不同的概念：</p>
+<table><tr><th>概念</th><th>通俗解释</th></tr><tr><td>源代码</td><td>产品的原始设计文件</td></tr><tr><td>浏览器运行结果</td><td>产品实际呈现的界面</td></tr><tr><td>开发者工具修改</td><td>临时预览和测试，不会自动保存到源文件</td></tr></table>
+<h2>03. 在 Mac 上完成真实实验</h2>
+<p>项目路径仍然是：</p>
+<p><code>~/Documents/inspiration-app/index.html</code></p>
+<p><strong>第一步：检查并打开项目。</strong></p>
+<p>在 Mac 终端执行：</p>
+<div class="panel snippet"><div class="between"><strong>Bash</strong><button data-copy>复制</button></div><pre>
+open ~/Documents/inspiration-app/index.html</pre></div>
+<p>如果文件不存在，先通过 Codex 创建下方的完整参考文件，不需要重新学习前两课。</p>
+<p><strong>第二步：临时修改页面。</strong></p>
+<p>使用 Chrome 打开页面，右键点击「我的灵感库」标题，选择「检查」。在 Elements 面板中双击标题文本，将它改成「我的创意空间」。</p>
+<p>观察页面变化，然后按 <code>Command + R</code> 刷新浏览器。正常情况下，标题会恢复。</p>
+<p><strong>第三步：通过 Codex 修改源文件。</strong></p>
+<p>将下面的提示词发送给 Codex。</p>
+<div class="panel snippet prompt"><div class="between"><strong>Codex 提示词</strong><button data-copy>复制</button></div><pre>
+检查 ~/Documents/inspiration-app/index.html 是否存在。如果不存在，先报告缺失情况，不要覆盖其他项目。
+
+如果存在，仅将页面 h1 标题修改为「我的创意空间」，保留其他代码不变。
+
+修改后展示修改前后的代码差异，并解释如何刷新浏览器验证修改结果。</pre></div>
+<p>Codex 修改完成后，再次刷新浏览器。这一次，标题应该不会恢复成原来的内容。</p>
+<h2>04. 完整参考代码</h2>
+<p>如果前两天尚未创建项目，可以直接使用以下代码作为当前版本的 <code>index.html</code>。如果已经创建，则只修改标题即可。</p>
+<div class="panel snippet"><div class="between"><strong>HTML</strong><button data-copy>复制</button></div><pre>
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot;
+          content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;我的灵感库&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;我的创意空间&lt;/h1&gt;
+    &lt;p&gt;随时记录你的产品、设计和商业灵感。&lt;/p&gt;
+
+    &lt;h2&gt;记录灵感&lt;/h2&gt;
+
+    &lt;p&gt;
+        &lt;label for=&quot;title&quot;&gt;灵感标题&lt;/label&gt;&lt;br&gt;
+        &lt;input id=&quot;title&quot; type=&quot;text&quot;
+               placeholder=&quot;请输入灵感标题&quot;&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;
+        &lt;label for=&quot;content&quot;&gt;灵感内容&lt;/label&gt;&lt;br&gt;
+        &lt;textarea id=&quot;content&quot; rows=&quot;4&quot;
+                  placeholder=&quot;请输入灵感内容&quot;&gt;&lt;/textarea&gt;
+    &lt;/p&gt;
+
+    &lt;button id=&quot;save-btn&quot; type=&quot;button&quot;&gt;
+        保存灵感
+    &lt;/button&gt;
+
+    &lt;hr&gt;
+
+    &lt;h2&gt;我的收藏&lt;/h2&gt;
+
+    &lt;ul id=&quot;inspiration-list&quot;&gt;
+        &lt;li&gt;AI 自动整理灵感&lt;/li&gt;
+        &lt;li&gt;优秀 UI 设计案例&lt;/li&gt;
+        &lt;li&gt;个人开发者变现模式&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<h2>05. AI 开发必备：看懂 Diff</h2>
+<p>Diff 是代码修改前后的差异对比。以后使用 Codex 开发产品，你会频繁接触这个概念。</p>
+<div class="panel diff"><div class="between"><strong>index.html</strong>+1 −1</div><div class="minus">- &lt;h1&gt;我的灵感库&lt;/h1&gt;</div><div class="plus">＋ &lt;h1&gt;我的创意空间&lt;/h1&gt;</div><small>红色表示删除的代码，绿色表示新增的代码。</small></div>
+<p>你不需要马上看懂所有代码，但至少应该能够判断 AI 是否修改了不该修改的地方。</p>
+<p>例如，你只要求修改按钮文案，结果 Codex 修改了几十个文件，就应该先检查修改范围是否合理。</p>
+<h2>06. 今日验收</h2>
+<div class="panel checks"><div class="between"><strong>实战验收清单</strong><output></output></div><progress max="5" value="0"></progress><label><input type="checkbox">项目文件存在且能正常打开</label><label><input type="checkbox">能通过开发者工具临时修改标题</label><label><input type="checkbox">刷新后临时修改消失</label><label><input type="checkbox">通过 Codex 修改源代码后，刷新仍保留修改</label><label><input type="checkbox">能看懂简单的代码 Diff</label><button class="submit">提交验收，进入 CSS 阶段</button><small role="status"></small></div>
+<h2>07. 知识复盘</h2>
+<div class="panel quiz"><fieldset data-answer="0"><legend>1. 在 Chrome 开发者工具中修改标题，刷新后为什么会恢复？</legend><label><input type="radio" name="q0">没有修改源文件</label><label><input type="radio" name="q0">HTML 不支持修改</label><label><input type="radio" name="q0">浏览器发生故障</label><small role="status"></small></fieldset><fieldset data-answer="1"><legend>2. Diff 的主要作用是什么？</legend><label><input type="radio" name="q1">美化页面</label><label><input type="radio" name="q1">查看代码修改前后的差异</label><label><input type="radio" name="q1">保存数据库</label><small role="status"></small></fieldset><fieldset data-answer="1"><legend>3. 只修改一个标题时，应该如何要求 AI 操作？</legend><label><input type="radio" name="q2">重新生成整个项目</label><label><input type="radio" name="q2">仅修改目标元素，保留其他代码</label><label><input type="radio" name="q2">删除旧文件和全部功能</label><small role="status"></small></fieldset></div>
+<h2>08. 全栈学习进度</h2>
+<div class="panel status"><div class="between">HTML 页面结构<small>待验收</small></div><div class="between">DOM 与元素定位<small>待验收</small></div><div class="between">Debug 与代码差异<small>今日实战</small></div><div class="between">CSS 视觉样式<small>下一课</small></div><div class="between">JavaScript 交互逻辑<small>待学习</small></div><div class="between">React 组件化<small>待学习</small></div><div class="between">Node.js 后端接口<small>待学习</small></div><div class="between">SQLite 数据库<small>待学习</small></div><div class="between">登录与权限<small>待学习</small></div><div class="between">Git 部署与 AI 接口<small>待学习</small></div></div>
+<p><strong>今天最值得掌握的开发习惯：每次修改代码，都检查修改范围、实际运行结果和是否影响原有功能。</strong></p>
+<p>目前尚未验证你 Mac 上的实际项目状态，因此今天安排的是一个低门槛调试实验，而非直接推进 CSS。上述代码为完整参考版本，并未写入你的本地项目。</p>
+
+</template>
+<template id="lesson-01.7">
+<h1>Day 01.7 · 认识项目文件与文件路径</h1>
+<div class="between"><small>2026.12.24 · 前端基础阶段</small><small>预计30分钟</small></div>
+<p><strong>今日目标：理解项目目录、文件路径和文件之间的引用关系。</strong></p>
+<p>目前还没有收到前几课的实战验收结果。今天先解决一个零基础开发者容易遇到的问题：为什么 AI 明明生成了代码，浏览器却没有显示正确的内容？</p>
+<p>掌握文件引用关系后，就可以顺利进入 CSS、JavaScript 和后续的多文件工程开发。</p>
+<h2>01. 理解项目目录</h2>
+<p>你可以将一个开发项目理解为一个 Figma 设计工程，只不过里面存放的是不同职责的代码文件。</p>
+<div class="panel status"><strong>inspiration-app</strong><div class="between"><code>index.html</code> 页面结构<small>已授课</small></div><div class="between"><code>style.css</code> 视觉样式<small>即将创建</small></div><div class="between"><code>script.js</code> 交互逻辑<small>后续创建</small></div><div class="between"><code>assets/</code> 图片、图标等静态资源<small>今日创建</small></div><div class="between"><code>server.js</code> 后端业务逻辑<small>后续创建</small></div><div class="between"><code>database.db</code> 数据库文件<small>后续创建</small></div></div>
+<p>这些文件不是各自独立运行的，它们需要通过路径建立引用关系。</p>
+<h2>02. 核心知识：绝对路径与相对路径</h2>
+<table><tr><th>类型</th><th>示例</th><th>特点</th></tr><tr><td>绝对路径</td><td><code>/Users/你的用户名/Documents/inspiration-app/index.html</code></td><td>从文件系统根目录开始定位</td></tr><tr><td>相对路径</td><td><code>./assets/logo.svg</code></td><td>从当前文件所在目录开始定位</td></tr></table>
+<p>实际开发中，项目内部资源通常使用相对路径。这样即使将项目上传到 GitHub，或者移动到另一台电脑，也不需要重新修改每个文件的引用地址。</p>
+<div class="panel "><div class="folders"><strong>📁 inspiration-app</strong><div><strong>index.html</strong><small>引用图片：./assets/logo.svg</small></div><div>📁 assets<div>logo.svg</div></div></div><small>HTML 通过相对路径找到 assets 文件夹中的 Logo 图片。</small></div>
+<h2>03. 今日实战：为灵感收藏助手添加 Logo</h2>
+<p>今天只增加一个本地图片资源，并让 HTML 正确引用它，不调整其他页面样式。</p>
+<div class="panel raw"><img class="bulb" alt="Logo"><h3>我的灵感库</h3>随时记录你的产品、设计和商业灵感。<h3>记录灵感</h3><div class="field">请输入灵感标题</div><div class="field">请输入灵感内容</div><div class="native">保存灵感</div></div>
+<small>目标效果示意。实际 HTML 尚未添加 CSS，Logo 与标题默认不会自动横向对齐。</small>
+<h3>第一步：检查项目</h3>
+<p>打开 Mac 终端，执行：</p>
+<div class="panel snippet"><div class="between"><strong>Bash</strong><button data-copy>复制</button></div><pre>
+ls ~/Documents/inspiration-app</pre></div>
+<p>如果能够看到 <code>index.html</code>，直接继续。如果提示目录不存在，则让 Codex 按下方参考代码创建基础项目。</p>
+<h3>第二步：让 Codex 添加图片资源</h3>
+<div class="panel snippet prompt"><div class="between"><strong>Codex 实战提示词</strong><button data-copy>复制</button></div><pre>
+检查 ~/Documents/inspiration-app 项目。如果目录或 index.html 不存在，先报告缺失情况，并根据我提供的基础代码创建缺失文件，不覆盖已有内容。
+
+在项目内创建 assets 文件夹，并创建一个 48×48 的紫色灯泡图标 logo.svg。
+
+在 index.html 的 h1 标题前通过 img 标签引用 ./assets/logo.svg，设置宽高为48，添加 alt 属性。
+
+保留其他代码不变，不使用 CSS、JavaScript 或外部图片链接。完成后展示文件目录、代码修改差异及浏览器验证方法。</pre></div>
+<h3>第三步：阅读参考代码</h3>
+<p>文件一：<code>~/Documents/inspiration-app/assets/logo.svg</code></p>
+<div class="panel vector"><div class="between">svg<button>代码</button></div><img class="bulb" alt="灵感库Logo"><div class="panel snippet"><div class="between"><strong>svg</strong><button data-copy>复制</button></div><pre>
+&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot;
+     width=&quot;48&quot; height=&quot;48&quot; viewBox=&quot;0 0 48 48&quot;&gt;
+  &lt;rect width=&quot;48&quot; height=&quot;48&quot;
+        rx=&quot;12&quot; fill=&quot;#4f46e5&quot;/&gt;
+  &lt;g stroke=&quot;white&quot; stroke-width=&quot;2.5&quot;
+     fill=&quot;none&quot; stroke-linecap=&quot;round&quot;&gt;
+    &lt;path d=&quot;M17 21a7 7 0 1 1 12 5
+             c-2 2-2 3-2 5h-6
+             c0-2 0-3-2-5a7 7 0 0 1-2-5Z&quot;/&gt;
+    &lt;path d=&quot;M21 35h6 M24 7v3
+             M10 21h3 M35 21h3
+             M14 11l2 2 M32 13l2-2&quot;/&gt;
+  &lt;/g&gt;
+&lt;/svg&gt;</pre></div></div>
+<p>SVG 是一种矢量图片格式，可以通过代码描述图形。你今天不需要理解其中的绘图指令。</p>
+<p>文件二：<code>~/Documents/inspiration-app/index.html</code></p>
+<div class="panel snippet"><div class="between"><strong>HTML</strong><button data-copy>复制</button></div><pre>
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot;
+          content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;我的灵感库&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;img src=&quot;./assets/logo.svg&quot;
+         width=&quot;48&quot;
+         height=&quot;48&quot;
+         alt=&quot;灵感库Logo&quot;&gt;
+
+    &lt;h1&gt;我的灵感库&lt;/h1&gt;
+    &lt;p&gt;随时记录你的产品、设计和商业灵感。&lt;/p&gt;
+
+    &lt;h2&gt;记录灵感&lt;/h2&gt;
+
+    &lt;p&gt;
+        &lt;label for=&quot;title&quot;&gt;灵感标题&lt;/label&gt;&lt;br&gt;
+        &lt;input id=&quot;title&quot; type=&quot;text&quot;
+               placeholder=&quot;请输入灵感标题&quot;&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;
+        &lt;label for=&quot;content&quot;&gt;灵感内容&lt;/label&gt;&lt;br&gt;
+        &lt;textarea id=&quot;content&quot; rows=&quot;4&quot;
+                  placeholder=&quot;请输入灵感内容&quot;&gt;&lt;/textarea&gt;
+    &lt;/p&gt;
+
+    &lt;button id=&quot;save-btn&quot; type=&quot;button&quot;&gt;
+        保存灵感
+    &lt;/button&gt;
+
+    &lt;hr&gt;
+
+    &lt;h2&gt;我的收藏&lt;/h2&gt;
+    &lt;ul id=&quot;inspiration-list&quot;&gt;
+        &lt;li&gt;AI 自动整理灵感&lt;/li&gt;
+        &lt;li&gt;优秀 UI 设计案例&lt;/li&gt;
+        &lt;li&gt;个人开发者变现模式&lt;/li&gt;
+    &lt;/ul&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<p>重点理解新增的 <code>img</code> 标签即可。</p>
+<table><tr><th>属性</th><th>作用</th></tr><tr><td><code>src</code></td><td>图片文件的地址</td></tr><tr><td><code>width</code></td><td>图片显示宽度</td></tr><tr><td><code>height</code></td><td>图片显示高度</td></tr><tr><td><code>alt</code></td><td>图片的替代文字描述</td></tr></table>
+<h2>04. 交互实验：故意写错文件路径</h2>
+<p>下面模拟浏览器加载本地图片的过程。尝试修改文件路径，观察不同结果。</p>
+<div class="panel lab" data-lab="path"></div>
+<p>在真实项目中，故意将 <code>logo.svg</code> 改成 <code>logo.png</code>，保存并刷新网页，然后恢复正确路径。</p>
+<p>这是一种主动制造错误、观察现象、验证原因的学习方法。</p>
+<h2>05. 遇到图片加载失败怎么办？</h2>
+<table><tr><th>问题</th><th>排查方法</th></tr><tr><td>图片不显示</td><td>检查 src 引用路径</td></tr><tr><td>文件找不到</td><td>检查文件所在目录</td></tr><tr><td>文件名正确但仍失败</td><td>检查大小写及文件后缀</td></tr><tr><td>修改后没有变化</td><td>确认文件已保存并刷新</td></tr><tr><td>移动项目后图片失效</td><td>检查是否错误使用绝对路径</td></tr></table>
+<p>以后遇到类似问题，可以要求 Codex 先检查文件是否存在、引用路径是否正确，再进行修改，而不是直接重写页面。</p>
+<h2>06. 今日验收</h2>
+<div class="panel checks"><div class="between"><strong>实战验收清单</strong><output></output></div><progress max="6" value="0"></progress><label><input type="checkbox">确认 index.html 能在浏览器正常打开</label><label><input type="checkbox">成功创建 assets 文件夹</label><label><input type="checkbox">成功创建 logo.svg 文件</label><label><input type="checkbox">通过相对路径在页面显示 Logo</label><label><input type="checkbox">故意修改错误路径并观察加载失败</label><label><input type="checkbox">恢复正确路径后图片重新显示</label><button class="submit">提交实战验收</button><small role="status"></small></div>
+<h2>07. 知识复盘</h2>
+<div class="panel quiz"><fieldset data-answer="1"><legend>1. HTML 引用图片主要使用哪个属性？</legend><label><input type="radio" name="q0">id</label><label><input type="radio" name="q0">src</label><label><input type="radio" name="q0">alt</label><small role="status"></small></fieldset><fieldset data-answer="0"><legend>2. 为什么项目内部推荐使用相对路径？</legend><label><input type="radio" name="q1">方便项目迁移和部署</label><label><input type="radio" name="q1">可以自动压缩图片</label><label><input type="radio" name="q1">可以自动生成图片</label><small role="status"></small></fieldset><fieldset data-answer="2"><legend>3. 图片无法显示时，优先检查什么？</legend><label><input type="radio" name="q2">重新安装开发环境</label><label><input type="radio" name="q2">数据库是否正常</label><label><input type="radio" name="q2">文件是否存在及引用路径是否正确</label><small role="status"></small></fieldset></div>
+<h2>08. 当前学习进度</h2>
+<table><tr><th>学习模块</th><th>状态</th></tr><tr><td>HTML 页面结构</td><td>已授课，待验收</td></tr><tr><td>DOM 与元素定位</td><td>已授课，待验收</td></tr><tr><td>Debug 与 Diff</td><td>已授课，待验收</td></tr><tr><td>项目目录与资源引用</td><td>今日实战</td></tr><tr><td>CSS 视觉样式</td><td>下一阶段</td></tr><tr><td>JavaScript 页面交互</td><td>待学习</td></tr><tr><td>React 组件化</td><td>待学习</td></tr><tr><td>Node.js 与数据库</td><td>待学习</td></tr><tr><td>登录、部署与 AI 接口</td><td>待学习</td></tr></table>
+<p><strong>学习建议：</strong> 前几天的基础课程已经足够，不必继续积累理论知识。现阶段最重要的是打开 Mac 和 Codex，真正把项目运行起来。</p>
+<p>今天的代码为参考实现，尚未在你的 Mac 上写入或验证。后续课程将依据实际验收推进，而不是按照日期强行增加难度。</p>
+
+</template>
+<template id="lesson-01.8">
+<h1>Day 01.8 · 完成第一个开发里程碑</h1>
+<div class="between"><small>2026.12.25 · 前端基础阶段</small><small>预计30分钟</small></div>
+<p>前四天已经讲解了 HTML、DOM、Debug、Diff 和文件路径，但尚未收到你的实际运行反馈。</p>
+<p>今天不再增加理论知识，而是完成一次<strong>项目基线验收（Baseline Verification）</strong>，确保我们有一个可以持续迭代的项目。</p>
+<h2>01. 今日核心知识：最小可运行版本</h2>
+<p>作为产品经理，你应该熟悉 MVP 的概念。软件开发同样需要先建立一个最小可运行版本，再逐步增加功能。</p>
+<div class="panel status"><div class="between"><div><strong>V0.1 · 静态页面</strong><small>HTML 页面、输入框、按钮、收藏列表</small></div><small>当前验收</small></div><div class="between"><div><strong>V0.2 · 视觉界面</strong><small>CSS 样式、卡片布局、响应式设计</small></div><small>下一阶段</small></div><div class="between"><div><strong>V0.3 · 可交互产品</strong><small>JavaScript 新增、删除、搜索</small></div><small>待开发</small></div><div class="between"><div><strong>V0.4 · 本地存储</strong><small>关闭网页后仍能保留数据</small></div><small>待开发</small></div><div class="between"><div><strong>V1.0 · 全栈产品</strong><small>后端、数据库、登录、云端部署</small></div><small>待开发</small></div></div>
+<p>这里的版本号是我们自行制定的学习里程碑，不是正式的软件发布版本规范。</p>
+<h2>02. 今日实战：让 Codex 检查现有项目</h2>
+<p>打开 Mac 上的 Codex，进入灵感收藏助手项目。</p>
+<p>项目路径：<code>~/Documents/inspiration-app/</code></p>
+<p>今天第一次尝试让 AI 扮演<strong>开发工程师兼测试工程师</strong>，而不仅仅是代码生成工具。</p>
+<div class="panel snippet prompt"><div class="between"><strong>Codex 项目验收提示词</strong><button data-copy>复制</button></div><pre>
+请对 ~/Documents/inspiration-app 项目进行基础验收。
+
+检查项目目录和 index.html 是否存在。
+
+检查 HTML 编码、标题、输入框、保存按钮、收藏列表及元素 ID。
+
+如果存在 Logo，检查图片引用路径是否正确。
+
+如果文件缺失，先报告缺失情况，再创建最小可运行版本，不覆盖已有文件。
+
+如果文件正常，不要修改任何代码。
+
+使用浏览器打开页面；如果无法操作浏览器，请提供打开命令。
+
+输出验收报告，分别标记通过、失败、未验证。
+
+禁止引入 CSS、JavaScript、框架或额外依赖。</pre></div>
+<h2>03. 完整代码与运行方法</h2>
+<p>如果之前还没有创建项目，可以直接使用以下最小版本完成验收。如果已有文件，则无需覆盖。</p>
+<p>文件：<code>index.html</code></p>
+<div class="panel snippet"><div class="between"><strong>HTML</strong><button data-copy>复制</button></div><pre>
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot;
+          content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;我的灵感库&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;我的灵感库&lt;/h1&gt;
+    &lt;p&gt;记录每一个值得实现的想法。&lt;/p&gt;
+
+    &lt;h2&gt;记录灵感&lt;/h2&gt;
+
+    &lt;p&gt;
+        &lt;label for=&quot;title&quot;&gt;标题&lt;/label&gt;&lt;br&gt;
+        &lt;input id=&quot;title&quot; placeholder=&quot;输入灵感标题&quot;&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;
+        &lt;label for=&quot;content&quot;&gt;内容&lt;/label&gt;&lt;br&gt;
+        &lt;textarea id=&quot;content&quot; rows=&quot;4&quot;
+                  placeholder=&quot;输入灵感内容&quot;&gt;&lt;/textarea&gt;
+    &lt;/p&gt;
+
+    &lt;button id=&quot;save-btn&quot; type=&quot;button&quot;&gt;
+        保存灵感
+    &lt;/button&gt;
+
+    &lt;hr&gt;
+
+    &lt;h2&gt;我的收藏&lt;/h2&gt;
+    &lt;ul id=&quot;inspiration-list&quot;&gt;
+        &lt;li&gt;AI 自动整理灵感&lt;/li&gt;
+        &lt;li&gt;优秀 UI 设计案例&lt;/li&gt;
+        &lt;li&gt;个人开发者变现模式&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<p>打开 Mac 终端，执行：</p>
+<div class="panel snippet"><div class="between"><strong>Bash</strong><button data-copy>复制</button></div><pre>
+open ~/Documents/inspiration-app/index.html</pre></div>
+<p>今天不要求安装 Node.js，不要求启动服务器，也不要求配置数据库。Logo 属于可选资源，不影响基础版本验收。</p>
+<h2>04. 理解产品当前的能力边界</h2>
+<p>下面是一个可操作的模拟页面。你可以输入标题和内容，点击保存，观察为什么有了 UI 并不意味着有了功能。</p>
+<div class="panel lab" data-lab="baseline"></div>
+<small>交互模拟，仅用于理解当前项目的功能边界，不代表本地项目已经运行。</small>
+<p>站在产品验收角度，我们需要明确哪些功能应该正常工作，哪些功能还没有进入开发范围。</p>
+<table><tr><th>验收项目</th><th>当前预期</th></tr><tr><td>页面正常显示</td><td>应通过</td></tr><tr><td>输入框可以输入</td><td>应通过</td></tr><tr><td>按钮正常显示</td><td>应通过</td></tr><tr><td>点击保存后新增收藏</td><td>暂未实现</td></tr><tr><td>刷新后保留输入数据</td><td>暂未实现</td></tr><tr><td>页面精致美观</td><td>下一阶段实现</td></tr></table>
+<p><strong>没有实现的功能不等于 Bug。</strong> 这也是你以后管理 AI 开发项目时需要建立的判断标准。</p>
+<h2>05. 今日实战验收</h2>
+<div class="panel checks"><div class="between"><strong>V0.1 项目验收</strong><output></output></div><progress max="6" value="0"></progress><label><input type="checkbox">已在 Mac 上找到项目文件夹</label><label><input type="checkbox">已通过 Codex 检查 index.html</label><label><input type="checkbox">已在浏览器实际打开网页</label><label><input type="checkbox">标题和输入框正常显示</label><label><input type="checkbox">保存按钮及示例收藏列表正常显示</label><label><input type="checkbox">理解当前版本尚未实现数据保存</label><button class="submit">验收通过，进入 CSS</button><button class="help">尚未通过，需要排障</button><small role="status"></small></div>
+<h2>06. 知识复盘</h2>
+<div class="panel quiz"><fieldset data-answer="1"><legend>1. Codex 检查项目发现代码正常，应该怎么做？</legend><label><input type="radio" name="q0">重新生成所有代码</label><label><input type="radio" name="q0">保留现有代码</label><label><input type="radio" name="q0">升级全部技术栈</label><small role="status"></small></fieldset><fieldset data-answer="1"><legend>2. HTML 页面点击保存没有新增数据，当前是否属于 Bug？</legend><label><input type="radio" name="q1">属于</label><label><input type="radio" name="q1">不属于，因为尚未实现保存逻辑</label><small role="status"></small></fieldset><fieldset data-answer="2"><legend>3. 进入下一阶段开发的合理依据是什么？</legend><label><input type="radio" name="q2">课程日期到了</label><label><input type="radio" name="q2">AI 声称已经完成</label><label><input type="radio" name="q2">实际运行结果通过验收</label><small role="status"></small></fieldset></div>
+<h2>07. 下一阶段：CSS</h2>
+<p>通过今天的验收后，我们就可以利用你的 UI 设计经验，开始将设计规范转化为真实代码。</p>
+<div class="two"><div class="panel raw"><strong>我的灵感库</strong><div>记录灵感</div><div>保存灵感</div><div>我的收藏</div><div>• AI 自动整理灵感</div><div>• 优秀 UI 设计案例</div><small>V0.1 · 当前结构</small></div><div class="panel mock"><strong>我的灵感库</strong><div class="field">灵感标题</div><div class="primary">＋ 保存灵感</div><div class="panel "><div>AI 自动整理灵感</div><div>产品 · 灵感</div><div>优秀 UI 设计案例</div></div><small>V0.2 · 后续设计目标</small></div></div>
+<p>后续你将发现，Figma 中的字体、颜色、圆角、Auto Layout、间距等设计概念，在 CSS 中都有对应的实现方式。</p>
+<p><strong>当前进度说明：</strong> 由于尚未收到前几课的验收反馈，今天采用项目基线验收，而非继续增加知识点。我没有直接访问或修改你的 Mac 本地文件，因此项目是否已经创建、是否正常运行，仍需实际确认。</p>
+
+</template>
+<template id="lesson-02">
+<h1>Day 02 · 将 UI 设计转化为 CSS</h1>
+<div class="between"><small>2026.12.26 · 前端基础阶段</small><small>预计30～45分钟</small></div>
+<p>前五次课程已经覆盖 HTML、元素定位、调试、文件路径和项目验收。今天不再增加 HTML 巩固课程，而是提供一个可独立运行的 CSS 实验。</p>
+<p>如果之前的项目尚未创建，可以直接使用今天的完整代码建立基础版本；如果已经创建，则在原有项目上继续修改。</p>
+<p><strong>今日核心知识：CSS 选择器与样式属性。</strong></p>
+<h2>01. 从 Figma 到 CSS</h2>
+<p>你在 Figma 中设置的视觉属性，基本都有对应的 CSS 实现方式。</p>
+<table><tr><th>Figma 设计属性</th><th>CSS 属性</th></tr><tr><td>Fill 填充</td><td><code>background</code></td></tr><tr><td>字体颜色</td><td><code>color</code></td></tr><tr><td>字号</td><td><code>font-size</code></td></tr><tr><td>字重</td><td><code>font-weight</code></td></tr><tr><td>圆角</td><td><code>border-radius</code></td></tr><tr><td>描边</td><td><code>border</code></td></tr><tr><td>内边距</td><td><code>padding</code></td></tr><tr><td>外边距</td><td><code>margin</code></td></tr><tr><td>阴影</td><td><code>box-shadow</code></td></tr></table>
+<p>CSS 的基本语法由三部分组成：选择器、属性、属性值。</p>
+<div class="panel "><div class="syntax"><div><span>#save-btn</span> {<small>选择器：改谁</small></div><div>　<b>background:</b> <em>#4f46e5;</em><small>改什么</small></div><div>　<b>border-radius:</b> <em>8px;</em><small>改成什么</small></div>}</div></div>
+<p>这段代码的意思是：找到 ID 为 <code>save-btn</code> 的按钮，将背景设置为紫色，圆角设置为 8px。</p>
+<h2>02. 今日实战：CSS 视觉实验室</h2>
+<p>你可以像操作 Figma 属性面板一样，调整下面的参数，观察界面与代码的实时变化。</p>
+<div class="panel lab" data-lab="css"></div>
+<p>上面是教学模拟器，阴影采用简化示意，实际浏览器效果以 CSS 渲染结果为准。</p>
+<h2>03. 认识三种常用选择器</h2>
+<p>选择器决定一段 CSS 样式应用到哪些元素。</p>
+<div class="panel "><div class="layers"><code>h1</code><div><strong>标签选择器</strong><small>修改所有同类型的 HTML 标签，例如所有一级标题。</small></div></div><div class="layers"><code>.card</code><div><strong>Class 类选择器</strong><small>修改具有相同 class 的元素，可以用于多个卡片，类似 Figma 的共享样式。</small></div></div><div class="layers"><code>#save-btn</code><div><strong>ID 选择器</strong><small>精准定位具有指定 ID 的元素，例如保存按钮。</small></div></div></div>
+<p>记住：<code>.</code> 对应 class，<code>#</code> 对应 id。</p>
+<h2>04. Mac + Codex 实际操作</h2>
+<h3>第一步：建立两个文件</h3>
+<p>今天开始，将页面结构与视觉样式分离。</p>
+<div class="panel tree"><strong>inspiration-app/</strong><div class="between"><code>index.html</code><small>页面结构</small></div><div class="between"><code>style.css</code><small>今日新增</small></div><div class="between"><code>assets/</code><small>已有则保留</small></div></div>
+<p>项目路径仍为 <code>~/Documents/inspiration-app/</code>。</p>
+<h3>第二步：将任务交给 Codex</h3>
+<div class="panel snippet prompt"><div class="between"><strong>Codex 实战提示词</strong><button data-copy>复制</button></div><pre>
+检查 ~/Documents/inspiration-app 项目。若不存在，使用我提供的 HTML 和 CSS 参考代码建立项目；若已存在，在现有 index.html 上进行最小范围修改。
+
+新增独立 style.css，并通过 link 标签引用。为记录表单和收藏项添加 card 类名，保留现有元素 ID、Logo 和页面内容。
+
+采用浅灰背景、白色卡片、紫色主按钮、12px 圆角的简洁工具型设计。不引入 JavaScript、React 或第三方库。
+
+完成后展示文件路径、代码 Diff、运行方法及验收结果，解释 CSS 选择器如何匹配 HTML 元素。</pre></div>
+<h3>第三步：完整参考代码</h3>
+<p><strong>文件一：index.html</strong></p>
+<div class="panel snippet"><div class="between"><strong>HTML</strong><button data-copy>复制</button></div><pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot;
+          content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;我的灵感库&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;./style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;main&gt;
+        &lt;h1&gt;我的灵感库&lt;/h1&gt;
+        &lt;p class=&quot;subtitle&quot;&gt;记录每一个值得实现的想法。&lt;/p&gt;
+
+        &lt;section class=&quot;card&quot;&gt;
+            &lt;h2&gt;记录灵感&lt;/h2&gt;
+
+            &lt;label for=&quot;title&quot;&gt;灵感标题&lt;/label&gt;
+            &lt;input id=&quot;title&quot; placeholder=&quot;请输入标题&quot;&gt;
+
+            &lt;label for=&quot;content&quot;&gt;灵感内容&lt;/label&gt;
+            &lt;textarea id=&quot;content&quot; rows=&quot;4&quot;
+                      placeholder=&quot;请输入内容&quot;&gt;&lt;/textarea&gt;
+
+            &lt;button id=&quot;save-btn&quot; type=&quot;button&quot;&gt;
+                ＋ 保存灵感
+            &lt;/button&gt;
+        &lt;/section&gt;
+
+        &lt;h2&gt;我的收藏&lt;/h2&gt;
+
+        &lt;ul id=&quot;inspiration-list&quot;&gt;
+            &lt;li class=&quot;card&quot;&gt;AI 自动整理灵感&lt;/li&gt;
+            &lt;li class=&quot;card&quot;&gt;优秀 UI 设计案例&lt;/li&gt;
+            &lt;li class=&quot;card&quot;&gt;个人开发者变现模式&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+<p><strong>文件二：style.css</strong></p>
+<div class="panel snippet"><div class="between"><strong>CSS</strong><button data-copy>复制</button></div><pre>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #f5f6f8;
+    color: #18181b;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    margin: 0;
+    padding: 24px;
+}
+
+main {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+h2 {
+    font-size: 18px;
+}
+
+.subtitle {
+    color: #64748b;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font: inherit;
+}
+
+#save-btn {
+    width: 100%;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#inspiration-list {
+    list-style: none;
+    padding: 0;
+}</pre></div>
+<p>今天不需要理解全部布局属性，重点观察 <code>h1</code>、<code>.card</code> 和 <code>#save-btn</code> 如何控制不同元素。</p>
+<p>其中，HTML 里最关键的新增代码是：</p>
+<div class="panel snippet"><div class="between"><strong>HTML</strong><button data-copy>复制</button></div><pre>
+&lt;link rel=&quot;stylesheet&quot; href=&quot;./style.css&quot;&gt;</pre></div>
+<p>它告诉浏览器加载同一目录下的 CSS 文件。</p>
+<h3>第四步：运行网页</h3>
+<p>在 Mac 终端执行：</p>
+<div class="panel snippet"><div class="between"><strong>Bash</strong><button data-copy>复制</button></div><pre>
+open ~/Documents/inspiration-app/index.html</pre></div>
+<p>如果网页没有样式，优先检查 <code>style.css</code> 是否存在，以及 HTML 中的 <code>href</code> 路径是否正确。</p>
+<h2>05. 独立修改练习</h2>
+<p>不要让 Codex 代替你完成下面三个修改。尝试自己打开 <code>style.css</code>，找到对应属性并修改。</p>
+<div class="panel status"><div class="between"><div><strong>练习 A：更换品牌色</strong><small>修改 background</small></div><div class="change"><i></i>→<i></i></div></div><div class="between"><div><strong>练习 B：调整卡片圆角</strong><small>修改 border-radius</small></div><div class="change"><i>0px</i>→<i>20px</i></div></div><div class="between"><div><strong>练习 C：调整标题字号</strong><small>修改 font-size</small></div><div class="change">Aa → <strong>Aa</strong></div></div></div>
+<p>每次修改后，保存文件并刷新浏览器。观察哪些元素发生变化、哪些元素保持不变。</p>
+<h2>06. 今日验收</h2>
+<div class="panel checks"><div class="between"><strong>Day 02 实战验收</strong><output></output></div><progress max="6" value="0"></progress><label><input type="checkbox">确认基础 HTML 页面已经在 Mac 上运行</label><label><input type="checkbox">成功创建独立的 style.css 文件</label><label><input type="checkbox">HTML 正确加载 CSS 样式</label><label><input type="checkbox">能够独立修改按钮背景色</label><label><input type="checkbox">能够独立修改卡片圆角和标题字号</label><label><input type="checkbox">理解标签、Class、ID 三种选择器的区别</label><button class="submit">提交今日验收</button><button class="help">未完成，进入排障</button><small role="status"></small></div>
+<h2>07. 知识复盘</h2>
+<div class="panel quiz"><fieldset data-answer="1"><legend>1. 想让所有收藏卡片拥有相同圆角，应该使用哪种选择器？</legend><label><input type="radio" name="q0">#save-btn</label><label><input type="radio" name="q0">.card</label><label><input type="radio" name="q0">h1</label><small role="status"></small></fieldset><fieldset data-answer="0"><legend>2. 只想修改保存按钮的背景颜色，应该修改什么？</legend><label><input type="radio" name="q1">#save-btn 的 background</label><label><input type="radio" name="q1">.card 的 padding</label><label><input type="radio" name="q1">body 的 font-size</label><small role="status"></small></fieldset><fieldset data-answer="2"><legend>3. 删除 HTML 中引用 style.css 的 link 标签，会发生什么？</legend><label><input type="radio" name="q2">收藏数据全部删除</label><label><input type="radio" name="q2">网页无法打开</label><label><input type="radio" name="q2">页面仍能打开，但失去该 CSS 文件提供的样式</label><small role="status"></small></fieldset></div>
+<h2>08. 全栈学习路线</h2>
+<div class="panel status"><div class="between">HTML 页面结构<small>待实战确认</small></div><div class="between">CSS 选择器与样式<small>今日课程</small></div><div class="between">CSS 盒模型与布局<small>下一课</small></div><div class="between">JavaScript 交互逻辑<small>待学习</small></div><div class="between">React 组件化开发<small>待学习</small></div><div class="between">Node.js API<small>待学习</small></div><div class="between">SQLite / SQL<small>待学习</small></div><div class="between">登录权限与联调<small>待学习</small></div><div class="between">Git 部署与 AI 接口<small>待学习</small></div></div>
+<p><strong>下一课：CSS 盒模型。</strong> 重点理解 Padding、Margin、Border 与元素实际尺寸之间的关系，这也是 Figma 设计稿还原为真实网页时非常重要的知识。</p>
+<p>今天采用紫色主色与极简卡片作为教学设计方案，并非最终产品视觉规范。由于此前课程尚未验收，本课采用可独立运行的参考实现，不代表 HTML 阶段已经通过，也没有实际修改或验证你的 Mac 本地文件。</p>
+
+</template>
+<template id="lesson-03">
+<h1>Day 03 · CSS 盒模型</h1>
+<div class="between"><small>2026.12.27 · 前端基础阶段</small><small>预计30～40分钟</small></div>
+<p><strong>今日目标：掌握网页元素的尺寸与间距控制，将 Figma 中的设计尺寸准确转化为代码。</strong></p>
+<p>昨天介绍了 CSS 选择器，今天只学习一个核心概念：Box Model（盒模型）。</p>
+<p>这也是解决 AI 生成的页面间距不准确、元素超出容器、设计稿还原度不足的重要基础。</p>
+<h2>01. 理解盒模型</h2>
+<p>浏览器会将每个 HTML 元素视为一个矩形盒子。无论是按钮、输入框还是卡片，都由以下四个部分组成。</p>
+<div class="panel "><div class="model">Margin<div>Border<div>Padding<div>Content</div></div></div></div><div class="key"><div><strong>Content</strong><small>元素的实际内容</small></div><div><strong>Padding</strong><small>内容与边框的距离</small></div><div><strong>Border</strong><small>元素自身的边框</small></div><div><strong>Margin</strong><small>元素与外部的间距</small></div></div></div>
+<p>结合你的 UI 设计经验，可以这样理解：</p>
+<table><tr><th>Figma</th><th>CSS</th></tr><tr><td>Frame 内部内容</td><td>Content</td></tr><tr><td>Auto Layout 内边距</td><td>Padding</td></tr><tr><td>Stroke 描边</td><td>Border</td></tr><tr><td>元素之间的外部距离</td><td>Margin</td></tr><tr><td>Frame 尺寸</td><td>Width / Height</td></tr></table>
+<h2>02. 交互实验：盒模型计算器</h2>
+<p>调整下面的参数，观察一个卡片的实际宽度如何变化。</p>
+<div class="panel lab" data-lab="box"></div>
+<h3>为什么推荐 border-box？</h3>
+<p>假设你的 Figma 设计稿中有一个宽度为 300px 的卡片，内边距为 20px，边框为 1px。</p>
+<div class="two compare"><div class="panel "><strong>content-box</strong><h3>342px</h3><div class="box-model"><div><div>300px</div></div></div><small>300 + 40 + 2</small><div>实际宽度超出设计尺寸。</div></div><div class="panel "><strong>border-box</strong><h3>300px</h3><div class="box-model"><div><div>258px</div></div></div><small>258 + 40 + 2</small><div>元素宽度与设计稿一致。</div></div></div>
+<p>这就是昨天的 CSS 代码开头为什么写了：</p>
+<div class="panel snippet"><div class="between"><strong>CSS</strong><button data-copy>复制</button></div><pre>
+* {
+    box-sizing: border-box;
+}</pre></div>
+<p>它让普通元素的尺寸控制更符合 UI 设计习惯。</p>
+<h2>03. 今日实战：优化灵感收藏卡片</h2>
+<p>今天为灵感收藏助手建立一套简单的间距规范。</p>
+<div class="panel "><strong>Spacing · 间距规范</strong><div class="space"><code>4px</code><i style="width:min(4%,128px)"></i><small>微小间距</small></div><div class="space"><code>8px</code><i style="width:min(8%,128px)"></i><small>标签与输入框间距</small></div><div class="space"><code>12px</code><i style="width:min(12%,128px)"></i><small>收藏卡片之间的间距</small></div><div class="space"><code>16px</code><i style="width:min(16%,128px)"></i><small>表单元素间距</small></div><div class="space"><code>20px</code><i style="width:min(20%,128px)"></i><small>卡片内边距</small></div><div class="space"><code>24px</code><i style="width:min(24%,128px)"></i><small>页面边距</small></div><div class="space"><code>32px</code><i style="width:min(32%,128px)"></i><small>模块间距</small></div></div>
+<p>这些尺寸采用 4px 基础网格，是今天暂定的教学设计规范，并非必须遵守的 CSS 标准。</p>
+<h3>第一步：检查项目状态</h3>
+<p>打开 Mac 终端：</p>
+<div class="panel snippet"><div class="between"><strong>Bash</strong><button data-copy>复制</button></div><pre>
+ls ~/Documents/inspiration-app</pre></div>
+<p>预期能够看到：</p>
+<div class="panel snippet"><div class="between"><strong>纯文本</strong><button data-copy>复制</button></div><pre>
+index.html
+style.css</pre></div>
+<p>如果缺少文件，先使用昨天 Day 02 的完整代码建立基础页面。如果文件存在，则继续今天的修改，不要重新创建项目。</p>
+<h3>第二步：使用 Codex</h3>
+<div class="panel snippet prompt"><div class="between"><strong>Codex 实战提示词</strong><button data-copy>复制</button></div><pre>
+检查 ~/Documents/inspiration-app 项目中的 index.html 和 style.css。
+
+若文件缺失，报告缺失情况，先完成基础页面，不覆盖已有文件。
+
+若文件存在，今天只优化 CSS 盒模型和间距：统一使用 border-box，页面边距24px，卡片内边距20px，卡片间距12px，表单元素间距16px，输入框内边距12px。
+
+确保输入框不会超出卡片边界。保留现有颜色、字体、圆角、HTML 内容及功能，不引入 JavaScript 或新框架。
+
+展示修改差异，并解释 width、padding、border、margin 的关系。</pre></div>
+<h3>第三步：完整 CSS 参考代码</h3>
+<p>文件路径：<code>~/Documents/inspiration-app/style.css</code></p>
+<p>搭配昨天的 <code>index.html</code> 即可运行。</p>
+<div class="panel snippet"><div class="between"><strong>CSS</strong><button data-copy>复制</button></div><pre>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    background: #f5f6f8;
+    color: #18181b;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+main {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 28px;
+    margin: 0 0 8px;
+}
+
+h2 {
+    font-size: 18px;
+    margin: 0 0 16px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin: 0 0 24px;
+}
+
+.card {
+    width: 100%;
+    padding: 20px;
+    margin-bottom: 12px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+input, textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+#save-btn {
+    width: 100%;
+    padding: 12px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#inspiration-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+</pre></div>
+<p>如果你的项目已经有自己的视觉设计，不必直接覆盖整个文件，只修改相关尺寸属性。</p>
+<h2>04. 独立调试练习</h2>
+<p>今天做一次故意制造布局错误的实验。</p>
+<p>在 <code>style.css</code> 最下方临时加入：</p>
+<div class="panel snippet"><div class="between"><strong>CSS</strong><button data-copy>复制</button></div><pre>
+input, textarea {
+    box-sizing: content-box;
+}</pre></div>
+<p>保存并刷新浏览器。</p>
+<div class="two compare"><div class="panel "><div class="overflow"><i></i><i></i><i></i></div><small>错误：输入框超出内容区域</small></div><div class="panel "><div class="overflow"><i></i><i></i><i></i></div><small>正确：所有表单元素对齐</small></div></div>
+<p>观察完成后，删除刚才新增的代码，再刷新浏览器。</p>
+<p>然后在 Chrome 中右键点击输入框，选择「检查」，在开发者工具的 Computed（计算后样式）面板中找到盒模型，查看浏览器实际计算出的宽度、边框和内边距。</p>
+<p>这就是以后遇到 UI 布局问题时，可以使用的技术排查方法。</p>
+<h2>05. 今日验收</h2>
+<div class="panel checks"><div class="between"><strong>Day 03 实战验收</strong><output></output></div><progress max="6" value="0"></progress><label><input type="checkbox">确认 HTML 和 CSS 文件存在且能够运行</label><label><input type="checkbox">理解 Content、Padding、Border、Margin 的区别</label><label><input type="checkbox">成功调整卡片内边距和外边距</label><label><input type="checkbox">通过切换 box-sizing 观察布局变化</label><label><input type="checkbox">恢复正确样式，确保输入框和按钮对齐</label><label><input type="checkbox">通过浏览器开发者工具查看实际盒模型</label><button class="submit">提交今日验收</button><button class="help">未完成，针对性排障</button><small role="status"></small></div>
+<h2>06. 知识复盘</h2>
+<div class="panel quiz"><fieldset data-answer="1"><legend>1. 想增加卡片文字与卡片边缘的距离，应修改什么？</legend><label><input type="radio" name="q0">margin</label><label><input type="radio" name="q0">padding</label><label><input type="radio" name="q0">font-size</label><small role="status"></small></fieldset><fieldset data-answer="2"><legend>2. width: 200px，padding: 20px，border: 2px，采用 content-box 时，元素实际宽度是多少？</legend><label><input type="radio" name="q1">200px</label><label><input type="radio" name="q1">240px</label><label><input type="radio" name="q1">244px</label><small role="status"></small></fieldset><fieldset data-answer="0"><legend>3. 相同条件下，采用 border-box 时，元素实际宽度是多少？</legend><label><input type="radio" name="q2">200px</label><label><input type="radio" name="q2">244px</label><label><input type="radio" name="q2">156px</label><small role="status"></small></fieldset></div>
+<h2>07. 学习进度</h2>
+<table><tr><th>学习内容</th><th>当前状态</th></tr><tr><td>HTML 页面结构与调试</td><td>已授课，待验收</td></tr><tr><td>CSS 选择器</td><td>已授课，待验收</td></tr><tr><td>CSS 盒模型</td><td>今日课程</td></tr><tr><td>CSS Flexbox 布局</td><td>下一课</td></tr><tr><td>JavaScript 交互</td><td>待学习</td></tr><tr><td>React 组件化</td><td>待学习</td></tr><tr><td>Node.js API</td><td>待学习</td></tr><tr><td>SQLite / SQL</td><td>待学习</td></tr><tr><td>登录权限、联调</td><td>待学习</td></tr><tr><td>Git 部署、AI 接口</td><td>待学习</td></tr></table>
+<p><strong>下一课：Flexbox 弹性布局。</strong> 它与 Figma 的 Auto Layout 非常接近，我们将学习横向排列、纵向排列、元素对齐和自动分配空间。</p>
+<p>目前尚未收到你在 Mac 上的实际运行反馈，因此今天的课程属于可选的下一小步，不代表此前课程已经通过验收。参考代码也尚未写入你的本地项目。</p>
+
+</template>
+<template id="lesson-04">
+<h1>Day 04 · Flexbox 弹性布局</h1>
+<div class="between"><small>2026.12.28 · 前端基础阶段</small><small>预计30～45分钟</small></div>
+<p><strong>今日目标：将 Figma 的 Auto Layout 转化为真实的网页布局。</strong></p>
+<p>今天只学习 Flexbox，不涉及 JavaScript。完成后，你将能够更准确地控制 AI 生成页面的元素排列、对齐方式和空间分配。</p>
+<p>此前课程尚未收到实际验收反馈，因此今天提供独立可运行的实验，并保留原项目的恢复路径。</p>
+<h2>01. 理解 Flexbox</h2>
+<p>Flexbox 是 CSS 的一种布局方式，其核心思想与 Figma 的 Auto Layout 非常相似：通过设置父容器的布局规则，控制内部子元素的排列。</p>
+<div class="two"><div class="panel "><strong>横向布局</strong><div class="blocks row"><i></i><i></i><i></i></div><code>flex-direction: row</code><small>对应 Horizontal Auto Layout</small></div><div class="panel "><strong>纵向布局</strong><div class="blocks col"><i></i><i></i><i></i></div><code>flex-direction: column</code><small>对应 Vertical Auto Layout</small></div></div>
+<table><tr><th>Figma Auto Layout</th><th>CSS Flexbox</th></tr><tr><td>启用自动布局</td><td><code>display: flex</code></td></tr><tr><td>横向排列</td><td><code>flex-direction: row</code></td></tr><tr><td>纵向排列</td><td><code>flex-direction: column</code></td></tr><tr><td>元素间距</td><td><code>gap</code></td></tr><tr><td>主轴对齐</td><td><code>justify-content</code></td></tr><tr><td>交叉轴对齐</td><td><code>align-items</code></td></tr><tr><td>Fill container（主轴方向）</td><td><code>flex: 1</code></td></tr></table>
+<p>最重要的是理解：<strong>布局规则通常设置在父容器上，而不是分别设置每一个子元素的位置。</strong></p>
+<h2>02. Flexbox 交互实验室</h2>
+<p>下面模拟一个 Auto Layout 属性面板。调整布局参数，观察三个子元素的位置变化。</p>
+<div class="panel lab" data-lab="flex"></div>
+<p>特别注意：当排列方向从 <code>row</code> 改为 <code>column</code> 时，主轴与交叉轴的方向也会发生变化。</p>
+<h2>03. 今日实战：升级灵感收藏助手</h2>
+<p>今天将 Flexbox 应用于三个真实的产品模块：顶部标题栏、分类导航、收藏卡片。</p>
+<div class="panel mock"><img class="bulb" alt="Logo"><h3>我的灵感库</h3><small>记录每一个值得实现的想法</small><div class="panel "><strong>记录灵感</strong><div class="field">请输入灵感标题</div><div class="field">请输入灵感内容</div><div class="primary">＋ 保存灵感</div></div><div class="between"><strong>我的收藏</strong><small>共 3 条</small></div><div class="chips"><span>全部</span><span>产品</span><span>设计</span><span>商业</span></div><div class="panel "><div class="between"><strong>AI 自动整理灵感</strong><small>产品</small></div></div><div class="panel "><div class="between"><strong>优秀 UI 设计案例</strong><small>设计</small></div></div><div class="panel "><div class="between"><strong>个人开发者变现模式</strong><small>商业</small></div></div></div>
+<small>今日产品界面目标示意。分类、设置和保存功能暂不实现业务逻辑。</small>
+<p>三个模块分别使用以下布局规则：</p>
+<table><tr><th>模块</th><th>布局方式</th></tr><tr><td>顶部标题栏</td><td>横向排列、垂直居中</td></tr><tr><td>分类导航</td><td>横向排列、固定间距</td></tr><tr><td>收藏卡片</td><td>标题与标签两端对齐</td></tr></table>
+<h2>04. Mac + Codex 操作步骤</h2>
+<h3>第一步：检查项目</h3>
+<p>在 Mac 终端执行：</p>
+<div class="panel snippet"><div class="between"><strong>Bash</strong><button data-copy>复制</button></div><pre>
+ls ~/Documents/inspiration-app</pre></div>
+<p>如果 HTML 和 CSS 文件尚未创建，直接使用本课的完整参考代码建立基础版本。如果已经存在，则只进行增量修改。</p>
+<h3>第二步：发送 Codex 实战提示词</h3>
+<div class="panel snippet prompt"><div class="between"><strong>Codex 实战提示词</strong><button data-copy>复制</button></div><pre>
+检查 ~/Documents/inspiration-app 项目，今天只学习 Flexbox。若项目文件缺失，先报告并使用我提供的参考代码创建缺失文件。若文件存在，在原项目上增量修改：
+1. 顶部标题栏使用 Flexbox 横向排列、垂直居中。
+2. 新增静态分类导航：全部、产品、设计、商业，使用 gap 控制间距。
+3. 收藏卡片标题与分类标签使用 justify-content: space-between 实现两端对齐。
+4. 保留原有视觉规范、元素 ID 和已有功能。
+5. 不引入 JavaScript、React 或第三方库，不实现分类筛选功能。
+6. 展示代码 Diff、运行结果及每个 Flexbox 属性的作用。</pre></div>
+<h3>第三步：完整参考代码</h3>
+<p>文件一：<code>~/Documents/inspiration-app/index.html</code></p>
+<div class="panel snippet"><div class="between"><strong>HTML</strong><button data-copy>复制</button></div><pre>
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot;
+          content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;我的灵感库&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;./style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;main&gt;
+        &lt;header class=&quot;header&quot;&gt;
+            &lt;div class=&quot;logo&quot;&gt;💡&lt;/div&gt;
+            &lt;div class=&quot;header-info&quot;&gt;
+                &lt;h1&gt;我的灵感库&lt;/h1&gt;
+                &lt;p class=&quot;subtitle&quot;&gt;
+                    记录每一个值得实现的想法
+                &lt;/p&gt;
+            &lt;/div&gt;
+            &lt;button class=&quot;settings&quot; type=&quot;button&quot;
+                    aria-label=&quot;设置&quot;&gt;⚙&lt;/button&gt;
+        &lt;/header&gt;
+
+        &lt;section class=&quot;card form&quot;&gt;
+            &lt;h2&gt;记录灵感&lt;/h2&gt;
+
+            &lt;label for=&quot;title&quot;&gt;灵感标题&lt;/label&gt;
+            &lt;input id=&quot;title&quot; placeholder=&quot;请输入标题&quot;&gt;
+
+            &lt;label for=&quot;content&quot;&gt;灵感内容&lt;/label&gt;
+            &lt;textarea id=&quot;content&quot; rows=&quot;4&quot;
+                      placeholder=&quot;请输入内容&quot;&gt;&lt;/textarea&gt;
+
+            &lt;button id=&quot;save-btn&quot; type=&quot;button&quot;&gt;
+                ＋ 保存灵感
+            &lt;/button&gt;
+        &lt;/section&gt;
+
+        &lt;div class=&quot;section-header&quot;&gt;
+            &lt;h2&gt;我的收藏&lt;/h2&gt;
+            &lt;span&gt;共 3 条&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;nav class=&quot;categories&quot; aria-label=&quot;灵感分类&quot;&gt;
+            &lt;button class=&quot;active&quot;&gt;全部&lt;/button&gt;
+            &lt;button&gt;产品&lt;/button&gt;
+            &lt;button&gt;设计&lt;/button&gt;
+            &lt;button&gt;商业&lt;/button&gt;
+        &lt;/nav&gt;
+
+        &lt;ul id=&quot;inspiration-list&quot;&gt;
+            &lt;li class=&quot;card inspiration-item&quot;&gt;
+                &lt;span&gt;AI 自动整理灵感&lt;/span&gt;
+                &lt;span class=&quot;tag product&quot;&gt;产品&lt;/span&gt;
+            &lt;/li&gt;
+            &lt;li class=&quot;card inspiration-item&quot;&gt;
+                &lt;span&gt;优秀 UI 设计案例&lt;/span&gt;
+                &lt;span class=&quot;tag design&quot;&gt;设计&lt;/span&gt;
+            &lt;/li&gt;
+            &lt;li class=&quot;card inspiration-item&quot;&gt;
+                &lt;span&gt;个人开发者变现模式&lt;/span&gt;
+                &lt;span class=&quot;tag business&quot;&gt;商业&lt;/span&gt;
+            &lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div>
+<p>文件二：<code>~/Documents/inspiration-app/style.css</code></p>
+<div class="panel snippet"><div class="between"><strong>CSS</strong><button data-copy>复制</button></div><pre>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    background: #f5f6f8;
+    color: #18181b;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+main {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+/* 顶部标题栏：横向排列 */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.logo {
+    flex-shrink: 0;
+    background: #4f46e5;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.header-info {
+    flex: 1;
+    min-width: 0;
+}
+
+h1 {
+    font-size: 24px;
+    margin: 0 0 4px;
+}
+
+h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+/* 表单：纵向排列 */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+label {
+    font-size: 14px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    background: white;
+    font: inherit;
+}
+
+#save-btn, .active {
+    background: #4f46e5;
+    color: white;
+}
+
+/* 模块标题：两端对齐 */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.section-header span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* 分类导航：横向排列 */
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+/* 收藏列表：纵向排列 */
+#inspiration-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* 卡片内部：两端对齐 */
+.inspiration-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.inspiration-item &gt; span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.tag {
+    flex-shrink: 0;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+}
+
+.product {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.design {
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.business {
+    background: #fff7ed;
+    color: #c2410c;
+}
+</pre></div>
+<p>不需要背诵全部代码。今天只重点阅读带有 <code>display: flex</code> 的部分，其他代码主要负责延续之前的视觉样式。</p>
+<h3>第四步：运行项目</h3>
+<div class="panel snippet"><div class="between"><strong>Bash</strong><button data-copy>复制</button></div><pre>
+open ~/Documents/inspiration-app/index.html</pre></div>
+<p>保存文件后刷新浏览器即可，无需安装新的开发工具。</p>
+<h2>05. 独立修改练习</h2>
+<p>今天尝试不借助 Codex，自己完成以下三个布局修改。</p>
+<div class="panel status"><div><strong>练习 A：修改分类导航间距</strong><div>将 <code>.categories</code> 的 <code>gap: 8px</code> 改成 <code>gap: 20px</code>。</div><div class="spacing"><i></i><i></i><i></i><i></i><span>8px</span></div><div class="spacing more"><i></i><i></i><i></i><i></i><span>20px</span></div></div><div><strong>练习 B：修改收藏卡片对齐方式</strong><div>将 <code>justify-content: space-between</code> 改成 <code>flex-start</code>。</div><div class="align">AI 自动整理灵感<span>产品</span></div><div class="align left">AI 自动整理灵感<span>产品</span></div></div><div><strong>练习 C：修改分类导航方向</strong><div>为 <code>.categories</code> 添加 <code>flex-direction: column</code>，观察分类按钮如何从横向排列变成纵向排列。</div></div></div>
+<p>实验完成后，将代码恢复为原始状态。</p>
+<h2>06. 今日验收</h2>
+<div class="panel checks"><div class="between"><strong>Day 04 实战验收</strong><output></output></div><progress max="6" value="0"></progress><label><input type="checkbox">HTML 和 CSS 文件已在 Mac 上实际运行</label><label><input type="checkbox">顶部标题栏横向排列且垂直居中</label><label><input type="checkbox">分类按钮横向排列且间距一致</label><label><input type="checkbox">收藏标题与分类标签实现两端对齐</label><label><input type="checkbox">独立完成三个布局修改实验</label><label><input type="checkbox">理解主轴与交叉轴的区别</label><button class="submit">提交今日验收</button><button class="help">未完成，进入排障</button><small role="status"></small></div>
+<h2>07. 知识复盘</h2>
+<div class="panel quiz"><fieldset data-answer="0"><legend>1. CSS 中哪个属性相当于开启 Figma Auto Layout？</legend><label><input type="radio" name="q0">display: flex</label><label><input type="radio" name="q0">position: absolute</label><label><input type="radio" name="q0">border-radius</label><small role="status"></small></fieldset><fieldset data-answer="1"><legend>2. 希望卡片标题靠左、标签靠右，应该使用什么？</legend><label><input type="radio" name="q1">gap: 0</label><label><input type="radio" name="q1">justify-content: space-between</label><label><input type="radio" name="q1">align-items: center</label><small role="status"></small></fieldset><fieldset data-answer="1"><legend>3. 当 flex-direction 为 column 时，主轴是什么方向？</legend><label><input type="radio" name="q2">水平方向</label><label><input type="radio" name="q2">垂直方向</label><label><input type="radio" name="q2">对角线方向</label><small role="status"></small></fieldset></div>
+<h2>08. 全栈学习进度</h2>
+<div class="panel status"><div class="between">HTML 页面结构<small>已授课，待验收</small></div><div class="between">CSS 选择器<small>已授课，待验收</small></div><div class="between">CSS 盒模型<small>已授课，待验收</small></div><div class="between">CSS Flexbox<small>今日课程</small></div><div class="between">响应式布局<small>下一课</small></div><div class="between">JavaScript 交互逻辑<small>待学习</small></div><div class="between">React 组件化<small>待学习</small></div><div class="between">Node.js API<small>待学习</small></div><div class="between">SQLite / SQL<small>待学习</small></div><div class="between">登录权限与联调<small>待学习</small></div><div class="between">Git 部署与 AI 接口<small>待学习</small></div></div>
+<p><strong>下一课：响应式布局（Responsive Design）。</strong> 让同一个灵感收藏助手同时适配 Mac 和 iPhone 的屏幕尺寸，为后续手机端使用打好基础。</p>
+<p>当前代码属于教学参考实现，尚未写入或验证你的 Mac 本地项目。分类标签、设置入口和紫色视觉方案均为暂定教学设计，不是最终产品需求。实际学习进度仍以验收结果为准。</p>
+
+</template>
+<script id="initial" type="application/json">
 [
   {
     "id": "01",
@@ -624,12 +1673,12 @@ main { max-width: 1200px; padding-top: 31px; }
   }
 ]
   </script>
-  <script>
+<script>
 const initial = JSON.parse(document.getElementById('initial').textContent);
 const textFields = ['title', 'date', 'duration', 'principle', 'steps', 'quiz', 'prompt'];
 const byId = (id) => document.getElementById(id);
 const narrowScreen = matchMedia('(max-width: 760px)');
-byId('course-menu').open = !narrowScreen.matches;
+
 
 function validatedCourses(items) {
   const valid = Array.isArray(items) && items.length > 0 && items.every((course) =>
@@ -658,7 +1707,7 @@ function readStorage(key) {
 function validatedProgress(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
   return Object.fromEntries(Object.entries(value).filter(([id, checks]) =>
-    /^\d{2,}$/.test(id) && Array.isArray(checks) && checks.every((check) => typeof check === 'boolean')
+    /^\d{2,}(?:\.[05-8])?$/.test(id) && Array.isArray(checks) && checks.every((check) => typeof check === 'boolean')
   ));
 }
 
@@ -690,8 +1739,6 @@ try {
   // Use the bundled courses when browser storage is unavailable or empty.
 }
 let state = validatedProgress(readStorage('labState'));
-let selected = (courses.find((course) => !isDone(course)) || courses[0]).id;
-
 function persist() {
   try {
     localStorage.setItem('labCourses', JSON.stringify(courses));
@@ -706,448 +1753,498 @@ function feedback(message) {
   byId('feedback').textContent = message;
 }
 
-function checksFor(course) {
-  return course.checks.map((_, index) => state[course.id]?.[index] ?? course.done);
-}
-
-function isDone(course) {
-  return checksFor(course).every(Boolean);
-}
-
-function add(parent, tag, text) {
-  const element = document.createElement(tag);
-  if (text !== undefined) element.textContent = text;
-  parent.append(element);
-  return element;
-}
-
-function renderNav() {
-  const done = courses.filter(isDone).length;
-  byId('progress').max = courses.length;
-  byId('progress').value = done;
-  byId('progressText').textContent = `已验收 ${done} / ${courses.length} 节`;
-
-  const nav = byId('nav');
-  const currentButtons = new Map(Array.from(nav.children, (button) => [button.dataset.course, button]));
-  for (const [index, course] of courses.entries()) {
-    const button = currentButtons.get(course.id) || add(nav, 'button');
-    button.type = 'button';
-    button.dataset.course = course.id;
-    button.textContent = `${isDone(course) ? '✓' : '○'} Day ${course.id} · ${course.title}`;
-    button.classList.toggle('active', course.id === selected);
-    if (course.id === selected) button.setAttribute('aria-current', 'true');
-    else button.removeAttribute('aria-current');
-    button.onclick = () => {
-      selected = course.id;
-      render();
-      if (narrowScreen.matches) {
-        byId('course-menu').open = false;
-        byId('main').scrollIntoView();
-      } else {
-        window.scrollTo(0, 0);
-      }
-    };
-    if (nav.children[index] !== button) nav.insertBefore(button, nav.children[index] || null);
-  }
-}
-
-function section(parent, title) {
-  const box = add(parent, 'section');
-  box.className = 'lesson-section';
-  add(box, 'h2', title);
-  return box;
-}
-
-function codeBlock(parent, title, value) {
-  const block = add(parent, 'div');
-  block.className = 'snippet';
-  const row = add(block, 'div');
-  row.className = 'snippet-header';
-  add(row, 'strong', title).className = 'snippet-title';
-  const button = add(row, 'button', '复制');
-  button.type = 'button';
-  button.className = 'copy';
-  button.setAttribute('aria-label', `复制 ${title}`);
-  button.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(value);
-      button.textContent = '已复制';
-    } catch {
-      button.textContent = '请手动复制';
-    }
-  };
-  add(block, 'pre', value);
-}
-
-function labGroup(parent, label, options, initialValue, change) {
-  const group = add(parent, 'div');
-  group.className = 'lab-group';
-  group.setAttribute('role', 'group');
-  group.setAttribute('aria-label', label);
-  const buttons = options.map(([value, text]) => {
-    const button = add(group, 'button', text);
-    button.type = 'button';
-    button.className = 'lab-choice';
-    button.setAttribute('aria-pressed', String(value === initialValue));
-    button.onclick = () => {
-      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
-      change(value);
-    };
-    return button;
-  });
-}
-
-function labRange(parent, name, value, maximum, change) {
-  const label = add(parent, 'label');
-  label.className = 'lab-control';
-  add(label, 'span', name);
-  const range = add(label, 'input');
-  range.type = 'range';
-  range.min = 0;
-  range.max = maximum;
-  range.value = value;
-  range.setAttribute('aria-valuetext', value + ' 像素');
-  range.oninput = () => {
-    range.setAttribute('aria-valuetext', range.value + ' 像素');
-    change(Number(range.value));
-  };
-}
-
-function labStatus(panel, code, text) {
-  panel.code.textContent = code;
-  panel.outcome.textContent = text;
-}
-
-function sampleDesk(stage) {
-  const page = add(stage, 'div');
-  page.className = 'mini-page';
-  const title = add(page, 'h1', '我的灵感收藏');
-  title.className = 'mini-title';
-  title.setAttribute('aria-level', '3');
-  const form = add(page, 'div');
-  form.className = 'mini-card';
-  const label = add(form, 'label', '灵感标题');
-  label.className = 'mini-label';
-  const input = add(label, 'input');
-  input.className = 'mini-textfield';
-  input.type = 'text';
-  input.placeholder = '例如：周末散步地图';
-  const save = add(form, 'button', '保存');
-  save.type = 'button';
-  save.className = 'mini-save';
-  save.id = 'save-btn';
-  const ideas = add(page, 'div');
-  ideas.className = 'mini-ideas';
-  for (const text of ['散步地图', '每周一问']) {
-    const card = add(ideas, 'div');
-    card.className = 'mini-card card';
-    add(card, 'strong', text);
-  }
-  return { page, title, save };
-}
-
-function htmlLab(panel) {
-  const { title, save } = sampleDesk(panel.stage);
-  title.classList.add('lab-match');
-  const label = add(panel.actions, 'label');
-  label.className = 'lab-control';
-  add(label, 'span', '改一改练习页标题');
-  const field = add(label, 'input');
-  field.type = 'text';
-  field.maxLength = 28;
-  field.value = title.textContent;
-  const example = add(panel.actions, 'button', '试试「我的灵感实验室」');
-  example.type = 'button';
-  example.className = 'lab-action';
-
-  function update(text) {
-    title.textContent = text;
-    const html = text.replace(/[&<>]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[character]);
-    labStatus(panel, '<h1>' + html + '</h1>', '绿色描边里的文字，就是 h1 标签中间的内容。');
-  }
-  field.oninput = () => update(field.value);
-  example.onclick = () => {
-    field.value = '我的灵感实验室';
-    update(field.value);
-  };
-  save.onclick = () => {
-    panel.outcome.textContent = '点了保存，列表还没有变化。这个按钮需要 JavaScript 才会存数据。';
-  };
-  update(field.value);
-}
-
-function cssLab(panel) {
-  const { page, save } = sampleDesk(panel.stage);
-  const rules = {
-    h1: {
-      styles: { fontSize: '24px' },
-      code: 'h1 { font-size: 24px; }',
-      label: '大标题变大了。',
-    },
-    '.card': {
-      styles: { borderRadius: '14px', backgroundColor: '#d9f0df' },
-      code: '.card {\n  border-radius: 14px;\n  background: #d9f0df;\n}',
-      label: '两张卡片同时变成圆角。',
-    },
-    '#save-btn': {
-      styles: { color: '#ffffff', backgroundColor: '#059669' },
-      code: '#save-btn {\n  background: #059669;\n  color: white;\n}',
-      label: '只有保存按钮变成绿色。',
-    },
-  };
-  let selector = '.card';
-  const label = add(panel.actions, 'label');
-  label.className = 'lab-toggle';
-  const enabled = document.createElement('input');
-  enabled.type = 'checkbox';
-  enabled.checked = true;
-  label.append(enabled, ' 应用样式');
-  const choice = add(panel.actions, 'div');
-  panel.actions.prepend(choice);
-  labGroup(choice, '选一个 CSS 选择器', [
-    ['h1', 'h1 标题'], ['.card', '.card 卡片'], ['#save-btn', '#save-btn 按钮'],
-  ], selector, (value) => {
-    selector = value;
-    update();
-  });
-  enabled.onchange = update;
-  save.onclick = () => {
-    panel.outcome.textContent = '这里只练习样式，点击按钮不会修改示例收藏。';
-  };
-
-  function update() {
-    for (const [target, rule] of Object.entries(rules)) {
-      for (const item of page.querySelectorAll(target)) {
-        item.classList.toggle('lab-match', target === selector);
-        for (const [style, value] of Object.entries(rule.styles)) {
-          item.style[style] = target === selector && enabled.checked ? value : '';
-        }
-      }
-    }
-    const count = page.querySelectorAll(selector).length;
-    const result = enabled.checked ? rules[selector].label : '绿色描边指出 CSS 会选到的位置。';
-    labStatus(panel, rules[selector].code, '选中 ' + count + ' 个元素。' + result);
-  }
-  update();
-}
-
-function boxLab(panel) {
-  const board = add(panel.stage, 'div');
-  board.className = 'box-board';
-  const outside = add(board, 'div');
-  outside.className = 'box-margin';
-  const box = add(outside, 'div');
-  box.className = 'box-measure';
-  const content = add(box, 'div');
-  content.className = 'box-content';
-  const ruler = add(board, 'div');
-  ruler.className = 'box-ruler';
-  const legend = add(board, 'div');
-  legend.className = 'box-legend';
-  for (const [label, color] of [
-    ['内容', '#d7e9f4'], ['内边距', '#c2e3ba'], ['边框', '#345f48'], ['外边距', '#f6e3c9'],
-  ]) {
-    const key = add(legend, 'span');
-    add(key, 'i').style.backgroundColor = color;
-    key.append(label);
-  }
-
-  let sizing = 'content-box';
-  let padding = 20;
-  labGroup(panel.actions, '宽度怎么算', [
-    ['content-box', '只算内容'], ['border-box', '连边框一起算'],
-  ], sizing, (value) => {
-    sizing = value;
-    update();
-  });
-  labRange(panel.actions, '拖动内边距', padding, 24, (value) => {
-    padding = value;
-    update();
-  });
-
-  function update() {
-    box.style.width = '200px';
-    box.style.boxSizing = sizing;
-    box.style.padding = padding + 'px';
-    const width = box.offsetWidth;
-    const contentWidth = content.offsetWidth;
-    content.textContent = '内容 ' + contentWidth + ' px';
-    ruler.style.width = width + 'px';
-    ruler.textContent = '从边框量起 ' + width + ' px';
-    const explanation = sizing === 'content-box'
-      ? '外宽 ' + width + ' px，内边距和边框加在 200 px 外面。'
-      : '外宽固定 200 px，内边距和边框算在这 200 px 里。';
-    labStatus(panel,
-      'width: 200px;\npadding: ' + padding + 'px;\nborder: 2px solid;\nbox-sizing: ' + sizing + ';',
-      explanation,
-    );
-  }
-  update();
-}
-
-function flexLab(panel) {
-  const board = add(panel.stage, 'div');
-  board.className = 'flex-board';
-  for (const title of ['散步地图', '每周一问', '学习卡片']) {
-    add(board, 'div', title).className = 'flex-item';
-  }
-  let direction = 'row';
-  let placement = 'flex-start';
-  let gap = 8;
-
-  labGroup(panel.actions, '排列方向', [['row', '横排'], ['column', '竖排']], direction, (value) => {
-    direction = value;
-    update();
-  });
-  labGroup(panel.actions, '主轴对齐', [['flex-start', '靠起点'], ['space-between', '两端分布']], placement, (value) => {
-    placement = value;
-    update();
-  });
-  labRange(panel.actions, '拖动元素间距', gap, 16, (value) => {
-    gap = value;
-    update();
-  });
-
-  function update() {
-    board.style.flexDirection = direction;
-    board.style.justifyContent = placement;
-    board.style.gap = gap + 'px';
-    labStatus(panel, 'display: flex;\nflex-direction: ' + direction + ';\njustify-content: ' + placement + ';\ngap: ' + gap + 'px;',
-      direction === 'row' ? '横排时，主轴从左到右。' : '竖排时，主轴从上到下。');
-  }
-  update();
-}
-
-const interactiveLessons = {
-  '01': ['HTML 基础与项目运行', '改一个标签里的文字', '灵感收藏页', htmlLab],
-  '02': ['CSS 选择器与视觉样式', '点一个选择器，看谁变了', '灵感收藏页', cssLab],
-  '03': ['CSS 盒模型', '拖动留白，看盒子有多宽', '盒模型', boxLab],
-  '04': ['Flexbox 弹性布局', '点横排或竖排，看卡片怎么站', '收藏卡片', flexLab],
+const page = byId('page');
+const originals = [...document.querySelectorAll('template[id^=lesson-]')].map(t => ({
+  id: t.id.slice(7), title: t.content.querySelector('h1').textContent, template: t
+}));
+const icon = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+  byId('lesson-01.7').content.querySelectorAll('.snippet:not(.prompt) pre')[1].textContent
+);
+const add = (parent, tag, text, className) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  parent.append(node);
+  return node;
 };
-
-function renderLab(parent, course) {
-  const definition = interactiveLessons[course.id];
-  if (!definition || course.title !== definition[0]) return false;
-
-  const lab = add(parent, 'section');
-  lab.className = 'lesson-lab';
-  lab.setAttribute('aria-labelledby', 'lab-title');
-  const heading = add(lab, 'h2', definition[1]);
-  heading.className = 'lab-heading';
-  heading.id = 'lab-title';
-  const layout = add(lab, 'div');
-  layout.className = 'lab-layout';
-  const stage = add(layout, 'div');
-  stage.className = 'lab-stage';
-  const caption = add(stage, 'div');
-  caption.className = 'stage-caption';
-  add(caption, 'span', '实时预览');
-  add(caption, 'span', definition[2]);
-  const controls = add(layout, 'div');
-  controls.className = 'lab-controls';
-  const actions = add(controls, 'div');
-  actions.className = 'lab-panel';
-  const outcome = add(controls, 'p');
-  outcome.className = 'lab-outcome';
-  outcome.setAttribute('role', 'status');
-  add(controls, 'strong', '对应代码').className = 'lab-code-title';
-  const code = add(controls, 'pre');
-  code.className = 'lab-code';
-  definition[3]({ stage, actions, outcome, code });
-  const link = add(lab, 'a', '到本机项目跟着做 ↓');
-  link.className = 'practice-jump';
-  link.href = '#practice';
-  return true;
+function book() {
+  const items = [...originals];
+  for (const course of courses) {
+    const existing = items.findIndex(item => item.id === course.id);
+    const original = initial.find(item => item.id === course.id);
+    if (existing !== -1 && original?.title === course.title) continue;
+    const entry = {id:course.id, title:'Day '+course.id+' · '+course.title, course};
+    if (existing !== -1) items[existing] = entry;
+    else items.push(entry);
+  }
+  return items;
 }
-
-function render() {
-  renderNav();
-  const course = courses.find((item) => item.id === selected) || courses[0];
-  const guide = lessonGuide(course);
-  const main = byId('main');
-  main.replaceChildren();
-  const header = add(main, 'header');
-  header.className = 'lesson-header';
-  const meta = add(header, 'div');
-  meta.className = 'lesson-meta';
-  add(meta, 'small', `Day ${course.id}`);
-  const status = add(meta, 'p');
-  status.className = 'lesson-status';
-  function updateStatus() {
-    status.textContent = `${course.duration} · ${isDone(course) ? '已验收' : '待验收'}`;
-  }
-  updateStatus();
-  add(header, 'h1', course.title);
-  if (guide) add(header, 'p', guide.goal).className = 'lesson-goal';
-
-  const hasLab = renderLab(main, course);
-  const concept = add(main, 'details');
-  concept.className = 'lesson-concept';
-  concept.open = !hasLab;
-  add(concept, 'summary', '这个现象是怎么来的');
-  add(concept, 'p', guide?.concept || course.principle);
-  const practice = section(main, '跟着做');
-  practice.id = 'practice';
-  add(practice, 'p', guide?.start || '在本机打开「文稿 → inspiration-app」，在练习文件里完成下面的修改。').className = 'prerequisite';
-  if (guide) {
-    const list = add(practice, 'ol');
-    list.className = 'step-list';
-    list.setAttribute('role', 'list');
-    for (const step of guide.steps) {
-      const item = add(list, 'li');
-      item.className = 'step';
-      const body = add(item, 'div');
-      add(body, 'h3', step.title);
-      add(body, 'p', step.action);
-      if (step.code) codeBlock(body, step.file, step.code);
-      const result = add(body, 'p');
-      result.className = 'step-result';
-      add(result, 'strong', '你会看到 ');
-      result.append(step.result);
+function progressId(item) {
+  if(item.template && item.id==='01')return '01.0';
+  return item.id==='01.8'?'01':item.id;
+}
+function checked(item) {
+  const n = item.course?.checks.length ?? item.template.content.querySelectorAll('.checks label').length;
+  // The former Day 01 checklist was the V0.1 milestone (01.8).
+  const key=progressId(item);
+  const fallback=state[key];
+  const done=item.course?.done ?? initial.find(c=>c.id===key)?.done;
+  return Array.from({length:n}, (_,i) => fallback?.[i] ?? !!done);
+}
+function completed(item) { return item.id !== 'plan' && checked(item).every(Boolean); }
+function route() {
+  const [id,section] = location.hash.slice(1).split('/');
+  return [book().find(item=>item.id===id) || originals[1], Number(section)||0];
+}
+function sidebar(open) {
+  document.body.classList.toggle('opened', open);
+  byId('menu').setAttribute('aria-expanded',open);
+  if(open)(byId('nav').querySelector('.reading') || byId('nav').querySelector('[aria-current]'))?.scrollIntoView({block:'nearest'});
+}
+byId('menu').onclick = () => sidebar(!document.body.classList.contains('opened'));
+byId('backdrop').onclick = () => sidebar(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')sidebar(false)});
+narrowScreen.addEventListener('change',()=>sidebar(false));
+function renderNav() {
+  const nav = byId('nav'), items = book(), [current] = route();
+  const prior = nav.scrollTop;
+  nav.replaceChildren();
+  add(nav,'small','课程目录');
+  for (const item of items) {
+    const link = add(nav,'a');
+    link.href = '#'+item.id;
+    if(item.id==='plan') add(link,'span',item.title);
+    else {
+      add(link,'small','Day '+item.id);
+      add(link,'span',item.title.replace(/^Day [\d.]+ · /,''));
+      if(completed(item)) add(link,'span','✓','done').title = '已验收';
     }
-  } else {
-    const list = add(practice, 'ol');
-    for (const step of course.steps.split(/[；;\n]+/).map((text) => text.trim()).filter(Boolean)) {
-      add(list, 'li', step);
+    if (item.id===current.id) {
+      link.setAttribute('aria-current','page');
+      const list = add(nav,'div',undefined,'sections');
+      page.querySelectorAll(':scope > h2').forEach((h,i)=>{
+        const a=add(list,'a',h.textContent);
+        a.href='#'+item.id+'/'+(i+1);
+      });
     }
   }
+  nav.scrollTop = prior;
+  const active = nav.querySelector('[aria-current]');
+  if(active.offsetTop < prior || active.offsetTop > prior + nav.clientHeight - 60)
+    nav.scrollTop=Math.max(active.offsetTop-100,0);
+  const count = items.slice(1).filter(completed).length;
+  byId('count').textContent='已验收 '+count+' / '+(items.length-1)+' 节';
+  highlight();
+}
+let activePart;
+function highlight(){
+  const headings=[...page.querySelectorAll(':scope > h2')];
+  const bottom=window.innerHeight+window.scrollY >= document.documentElement.scrollHeight-2;
+  const index=bottom ? headings.length-1 : headings.filter(h=>h.getBoundingClientRect().top<=105).length-1;
+  const active=byId('nav').querySelectorAll('.sections a')[index];
+  if(activePart===active)return;
+  activePart?.classList.remove('reading');
+  active?.classList.add('reading');
+  activePart=active;
+}
+window.addEventListener('scroll', highlight, {passive:true});
+function jump(){
+  const [,section]=route();
+  const h=page.querySelectorAll(':scope > h2')[section-1];
+  if(h)h.scrollIntoView(); else window.scrollTo(0,0);
+  highlight();
+}
+byId('nav').onclick=e=>{
+  const link=e.target.closest('a');
+  if(!link)return;
+  sidebar(false);
+  if(link.hash===location.hash)jump();
+};
+window.onhashchange=()=>{ if(route()[0].id===page.dataset.id)jump(); else render(); };
 
-  const checksSection = section(main, '做完后检查');
-  const checklist = add(checksSection, 'div');
-  checklist.className = 'checklist';
-  const checks = checksFor(course);
-  course.checks.forEach((text, index) => {
-    const label = add(checklist, 'label');
-    const checkbox = add(label, 'input');
-    checkbox.type = 'checkbox';
-    checkbox.checked = checks[index];
-    const guideCheck = Array.isArray(guide?.checks) && guide.checks.length === course.checks.length && guide.checks[index];
-    add(label, 'span', typeof guideCheck === 'string' ? guideCheck : text);
-    checkbox.onchange = () => {
-      checks[index] = checkbox.checked;
-      state[course.id] = checks;
-      if (!persist()) feedback('浏览器存储不可用，请导出进度备份。');
-      updateStatus();
+function wireChecks(item) {
+  const panel=page.querySelector('.checks');
+  if(!panel)return;
+  const values=checked(item), buttons=panel.querySelectorAll('input');
+  const submit=panel.querySelector('.submit'), help=panel.querySelector('.help'), note=panel.querySelector('small');
+  function update(){
+    const n=values.filter(Boolean).length;
+    panel.querySelector('output').textContent=n+'/'+values.length;
+    panel.querySelector('progress').value=n;
+    submit.disabled=n!==values.length;
+    note.textContent='';
+  }
+  buttons.forEach((input,i)=>{
+    input.checked=values[i];
+    input.onchange=()=>{
+      values[i]=input.checked;
+      state[progressId(item)]=values;
+      update();
+      if(!persist())note.textContent='浏览器存储不可用，请导出进度备份。';
       renderNav();
     };
   });
-  add(checksSection, 'p', '勾选保存在当前浏览器。').className = 'muted checklist-note';
-  const quiz = section(main, '用自己的话说一遍');
-  add(quiz, 'p', guide?.question || course.quiz);
-  if (guide) {
-    const answer = add(quiz, 'details');
-    answer.className = 'quiz-answer';
-    add(answer, 'summary', '查看参考答案');
-    add(answer, 'p', guide.answer);
-  }
-
-  const references = add(main, 'details');
-  references.className = 'references';
-  add(references, 'summary', '参考资料 · 完整代码与 Codex 提示词');
-  for (const [filename, code] of Object.entries(course.code)) codeBlock(references, filename, code);
-  codeBlock(references, '在 Mac 终端打开练习页', 'open ~/Documents/inspiration-app/index.html');
-  codeBlock(references, 'Codex 协作提示词', course.prompt);
+  submit.onclick=()=>{note.textContent=persist()?'已在此浏览器完成验收。':'请导出进度备份。'};
+  if(help)help.onclick=()=>{
+    const i=values.indexOf(false);
+    note.textContent=i<0?'请取消勾选没有通过的项目。':'先检查「'+buttons[i].parentElement.textContent+'」。';
+    if(i>=0)buttons[i].focus();
+  };
+  update();
 }
+function futureLesson(course) {
+  const guide=lessonGuide(course);
+  const title=t=>add(page,'h2',t);
+  const paragraph=t=>add(page,'p',t);
+  function snippet(label,code,prose=false){
+    const p=add(page,'div',undefined,'panel snippet'+(prose?' prompt':''));
+    const head=add(p,'div',undefined,'between');
+    add(head,'strong',label);
+    add(head,'button','复制').dataset.copy='';
+    add(p,'pre',code);
+  }
+  add(page,'h1','Day '+course.id+' · '+course.title);
+  add(page,'small',course.date+' · '+course.duration);
+  if(guide)add(page,'strong',guide.goal);
+  title('01. 理解核心原理');
+  paragraph(guide?.concept||course.principle);
+  title('02. 实战操作');
+  if(guide){
+    paragraph(guide.start);
+    for(const step of guide.steps){
+      add(page,'h3',step.title);
+      paragraph(step.action);
+      if(step.code)snippet(step.file,step.code);
+      paragraph(step.result);
+    }
+  }else paragraph(course.steps);
+  snippet('Codex 实战提示词',course.prompt,true);
+  title('03. 完整参考代码');
+  for(const [file,code] of Object.entries(course.code))snippet(file,code);
+  title('04. 今日验收');
+  const panel=add(page,'div',undefined,'panel checks');
+  add(panel,'output');
+  add(panel,'progress').max=course.checks.length;
+  course.checks.forEach((check,i)=>{
+    const label=add(panel,'label');
+    add(label,'input').type='checkbox';
+    label.append(guide?.checks?.length===course.checks.length && typeof guide.checks[i]==='string' ? guide.checks[i] : check);
+  });
+  add(panel,'button','提交今日验收','submit');
+  add(panel,'small');
+  title('05. 知识复盘');
+  paragraph(guide?.question||course.quiz);
+  if(guide){
+    const answer=add(page,'details');
+    add(answer,'summary','查看参考答案');
+    add(answer,'p',guide.answer);
+  }
+}
+function render(){
+  const [item]=route();
+  page.replaceChildren();
+  page.dataset.id=item.id;
+  document.title=item.title+' · 全栈每日实战计划';
+  if(item.course)futureLesson(item.course);
+  else page.append(item.template.content.cloneNode(true));
+  page.querySelectorAll('.bulb').forEach(img=>img.src=icon);
+  const vector=page.querySelector('.vector');
+  if(vector){
+    const button=vector.querySelector('button'), img=vector.querySelector('img'), snippet=vector.querySelector('.snippet');
+    snippet.hidden=true;
+    button.onclick=()=>{
+      img.hidden=!img.hidden;
+      snippet.hidden=!img.hidden;
+      button.textContent=img.hidden?'预览':'代码';
+    };
+  }
+  const lab=page.querySelector('[data-lab]');
+  if(lab) labs[lab.dataset.lab](lab);
+  wireChecks(item);
+  page.querySelectorAll('fieldset').forEach(group=>{
+    const choices=[...group.querySelectorAll('input')];
+    group.onchange=()=>{
+      const good=choices[Number(group.dataset.answer)].checked;
+      const reply=group.querySelector('small');
+      reply.className=good?'done':'wrong';
+      reply.textContent=good?'回答正确':'再试一次';
+    };
+  });
+  renderNav();
+  jump();
+}
+page.addEventListener('click',async e=>{
+  const btn=e.target.closest('[data-copy]');
+  if(!btn)return;
+  const pre=btn.closest('.snippet').querySelector('pre');
+  try{
+    await navigator.clipboard.writeText(pre.textContent);
+    btn.textContent='已复制';
+  }catch{
+    const range=document.createRange();
+    range.selectNodeContents(pre);
+    getSelection().removeAllRanges();
+    getSelection().addRange(range);
+    btn.textContent='请手动复制';
+  }
+  setTimeout(()=>btn.textContent='复制',1700);
+});
+
+// Only these built-in controls change a preview. Lesson code is displayed as text.
+function row(parent, label){
+  const r=add(parent,'div',undefined,'between');
+  add(r,'strong',label);
+  return r;
+}
+function button(parent, label, run, cls){
+  const b=add(parent,'button',label,cls);
+  b.onclick=run;
+  return b;
+}
+function input(parent,label,value){
+  const holder=add(parent,'label',label);
+  const field=add(holder,'input');
+  field.type='text';
+  field.value=value;
+  return field;
+}
+function liveCode(parent,label){
+  const snippet=add(parent,'div',undefined,'snippet');
+  button(row(snippet,label),'复制').dataset.copy='';
+  return add(snippet,'pre');
+}
+function range(parent,text,min,max,value,change){
+  const label=add(parent,'label');
+  const title=add(label,'div',text,'between');
+  const val=add(title,'output',value+'px');
+  const slider=add(label,'input');
+  Object.assign(slider,{type:'range',min,max,value});
+  slider.setAttribute('aria-label',text);
+  slider.oninput=()=>{val.textContent=slider.value+'px';change()};
+  return slider;
+}
+function options(parent,title,choices,initial,change,swatches=false){
+  const head=add(parent,'div',title,'between');
+  const output=swatches?add(head,'small',initial):null;
+  const bar=add(parent,'div',undefined,'options');
+  const state={value:initial};
+  for(const [value,label] of Object.entries(choices)){
+    const b=button(bar,label,()=>{
+      state.value=value;
+      for(const el of bar.children)el.setAttribute('aria-pressed',el===b);
+      if(output)output.textContent=value;
+      change();
+    });
+    b.setAttribute('aria-pressed',value===initial);
+    if(swatches){
+      b.className='swatch';
+      b.style.backgroundColor=value;
+      b.setAttribute('aria-label',title+' '+value);
+      b.title=value;
+    }
+  }
+  return state;
+}
+function resettable(parent,title){
+  button(row(parent,title),'↺ 重置',()=>{
+    parent.replaceChildren();
+    labs[parent.dataset.lab](parent);
+  });
+}
+function field(parent,text){return add(parent,'div',text,'field')}
+function blue(parent,text){return add(parent,'div',text,'primary')}
+function logo(parent){
+  const img=add(parent,'img',undefined,'bulb');
+  img.alt='灵感库Logo';
+  img.src=icon;
+  return img;
+}
+function htmlLab(p){
+  add(p,'strong','HTML 交互实验室');
+  const title=input(p,'页面标题','我的灵感库');
+  const subtitle=input(p,'页面简介','随时记录你的灵感');
+  const action=input(p,'按钮文案','保存灵感');
+  const pre=liveCode(p,'对应的 HTML 代码');
+  add(p,'small','实时页面预览');
+  const demo=add(p,'div',undefined,'panel raw');
+  const h=add(demo,'h3'), desc=add(demo,'p'), save=add(demo,'div',undefined,'native');
+  const encode=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  function update(){
+    h.textContent=title.value;
+    desc.textContent=subtitle.value;
+    save.textContent=action.value;
+    pre.textContent='<h1>'+encode(title.value)+'</h1>\n<p>'+encode(subtitle.value)+'</p>\n<button>'+encode(action.value)+'</button>';
+  }
+  for(const edit of [title,subtitle,action])edit.oninput=update;
+  button(p,'恢复初始内容',()=>{p.replaceChildren();htmlLab(p)},'wide');
+  update();
+}
+function domLab(p){
+  add(row(p,'元素检查器'),'small','模拟 DevTools');
+  const grid=add(p,'div',undefined,'two');
+  const preview=add(grid,'div',undefined,'inspector raw');
+  const tree=add(grid,'div',undefined,'inspector');
+  add(tree,'strong','DOM 树 · Elements');
+  add(tree,'code','<body>');
+  const labels=['页面标题','标题输入框','内容输入框','保存按钮','收藏列表'];
+  const tags=['h1','input','textarea','button','ul'];
+  const snippets=['<h1>我的灵感库</h1>','<input id="title" type="text" placeholder="请输入灵感标题">','<textarea id="content" placeholder="请输入灵感内容"></textarea>','<button id="save-btn">保存灵感</button>','<ul id="inspiration-list">\n  <li>AI 自动整理灵感</li>\n  <li>优秀 UI 设计案例</li>\n</ul>'];
+  const pairs=['我的灵感库','请输入灵感标题','请输入灵感内容','保存灵感','• AI 自动整理灵感\n• 优秀 UI 设计案例'].map((text,i)=>[
+    button(preview,text,()=>select(i)),button(tree,'<'+tags[i]+'>　'+labels[i],()=>select(i))
+  ]);
+  add(tree,'code','</body>');
+  const status=add(p,'strong'), code=add(p,'pre');
+  function select(i){
+    pairs.forEach((pair,k)=>pair.forEach(el=>el.setAttribute('aria-pressed',k===i)));
+    status.textContent='当前选中：'+labels[i];
+    code.textContent=snippets[i];
+  }
+  select(3);
+}
+function debugLab(p){
+  let saved='我的灵感库';
+  add(p,'strong','源代码 · index.html');
+  const line=add(p,'div',undefined,'between');
+  add(line,'code','<h1>');
+  const source=input(line,'',saved);
+  source.setAttribute('aria-label','源代码标题');
+  add(line,'code','</h1>');
+  button(p,'保存源代码',()=>{saved=source.value;status.textContent='文件中已保存的标题：'+saved},'wide');
+  const status=add(p,'small','文件中已保存的标题：'+saved);
+  const view=add(p,'div',undefined,'raw panel');
+  button(row(view,'浏览器运行效果'),'刷新',()=>h.textContent=saved);
+  const h=add(view,'h3',saved);
+  add(view,'p','随时记录你的产品、设计和商业灵感。');
+  field(view,'请输入灵感标题');
+  add(view,'div','保存灵感','native');
+  const temp=input(p,'开发者工具 · 临时修改','我的创意空间');
+  button(p,'临时修改浏览器标题',()=>h.textContent=temp.value,'wide');
+  add(p,'small','实验顺序：先临时修改，再刷新浏览器；然后修改源代码、保存文件，再刷新浏览器。观察两者的区别。');
+}
+function pathLab(p){
+  add(p,'strong','文件路径实验室');
+  add(p,'pre','inspiration-app\n├─ index.html\n└─ assets\n   └─ logo.svg');
+  const path=input(p,'修改 src 图片路径','./assets/logo.svg');
+  const bar=add(p,'div',undefined,'options');
+  for(const [label,value] of [['正确路径','./assets/logo.svg'],['缺少目录','./logo.svg'],['错误后缀','./assets/logo.png']]){
+    button(bar,label,()=>{path.value=value;update()});
+  }
+  const code=add(p,'pre');
+  add(p,'strong','模拟浏览器显示结果');
+  const view=add(p,'div',undefined,'panel');
+  const bulb=logo(view), status=add(view,'span');
+  function update(){
+    const ok=/^(?:\.\/)?assets\/logo\.svg$/.test(path.value.trim());
+    code.textContent='<img src="'+path.value+'" alt="灵感库Logo">';
+    bulb.hidden=!ok;
+    status.className=ok?'done':'wrong';
+    status.textContent=ok?'图片加载成功':'图片加载失败';
+  }
+  path.oninput=update;
+  update();
+  add(p,'small','此实验仅模拟当前目录下的几种常见路径，不是真实文件系统。');
+}
+function baseline(p){
+  p.classList.add('raw');
+  add(p,'small','index.html · V0.1');
+  add(p,'h3','我的灵感库');
+  add(p,'p','记录每一个值得实现的想法。');
+  add(p,'strong','记录灵感');
+  input(p,'标题','').placeholder='输入灵感标题';
+  add(add(p,'label','内容'),'textarea').placeholder='输入灵感内容';
+  button(p,'保存灵感',()=>message.textContent='点击保存后新增收藏：暂未实现','native');
+  const message=add(p,'small');
+  add(p,'h3','我的收藏');
+  for(const text of ['AI 自动整理灵感','优秀 UI 设计案例','个人开发者变现模式'])add(p,'div','• '+text);
+}
+function cssLab(p){
+  resettable(p,'设计属性面板');
+  const palette=(name,colors)=>options(p,name,Object.fromEntries(colors.map(c=>[c,''])),colors[0],update,true);
+  const bg=palette('页面背景色',['#f5f6f8','#ffffff','#eef2ff','#ecfdf5','#fff7ed']);
+  const brand=palette('品牌主色',['#4f46e5','#2563eb','#059669','#ea580c','#18181b']);
+  const size=range(p,'标题字号',16,36,24,update);
+  const radius=range(p,'圆角 Border radius',0,28,12,update);
+  const pad=range(p,'内边距 Padding',8,32,20,update);
+  const toggle=add(p,'label',undefined,'checkline');
+  const shadow=add(toggle,'input');
+  shadow.type='checkbox';
+  toggle.append('启用卡片阴影');
+  shadow.onchange=update;
+  add(p,'hr');
+  add(p,'small','实时界面预览');
+  const demo=add(p,'div',undefined,'mock css-demo');
+  const h=add(demo,'strong','我的灵感库');
+  add(demo,'small','记录每一个值得实现的想法。');
+  const form=add(demo,'div',undefined,'panel');
+  add(form,'strong','记录灵感');
+  field(form,'请输入灵感标题');
+  field(form,'请输入灵感内容');
+  const save=blue(form,'＋ 保存灵感');
+  add(demo,'strong','我的收藏');
+  for(const [name,desc] of [['AI 自动整理灵感','探索自动分类与摘要功能'],['优秀 UI 设计案例','收集值得参考的产品界面']]){
+    const card=add(demo,'div',undefined,'panel');
+    add(card,'strong',name);
+    add(card,'small',desc);
+  }
+  const code=liveCode(p,'对应 CSS 代码');
+  function update(){
+    const round=radius.value+'px',padding=pad.value+'px';
+    const shade=shadow.checked?'0 4px 12px rgba(0, 0, 0, 0.08)':'none';
+    demo.style.backgroundColor=bg.value;
+    h.style.fontSize=size.value+'px';
+    for(const card of demo.querySelectorAll('.panel'))Object.assign(card.style,{padding,borderRadius:round,boxShadow:shade});
+    Object.assign(save.style,{backgroundColor:brand.value,borderRadius:round});
+    code.textContent='body {\n  background: '+bg.value+';\n}\nh1 {\n  font-size: '+size.value+'px;\n}\n.card {\n  background: #ffffff;\n  border-radius: '+round+';\n  padding: '+padding+';\n  box-shadow: '+shade+';\n}\n#save-btn {\n  background: '+brand.value+';\n  color: white;\n  border-radius: '+round+';\n}';
+  }
+  update();
+}
+function boxLab(p){
+  add(p,'strong','Box Model 实验室');
+  const mode=options(p,'',{'content-box':'content-box','border-box':'border-box'},'content-box',update);
+  const width=range(p,'Width · 声明宽度',120,280,200,update);
+  const padding=range(p,'Padding · 内边距',0,40,20,update);
+  const border=range(p,'Border · 边框',0,8,2,update);
+  const margin=range(p,'Margin · 外边距',0,32,16,update);
+  const holder=add(p,'div',undefined,'calc');
+  const frame=add(holder,'div');
+  const card=add(frame,'div');
+  const area=add(card,'div');
+  const stats=add(p,'div',undefined,'between metrics');
+  const results=['内容宽度','元素宽度','含外边距'].map(t=>add(add(stats,'div',t),'strong'));
+  const code=liveCode(p,'实时 CSS 代码');
+  const note=add(p,'small');
+  function update(){
+    const w=+width.value,b=+border.value,m=+margin.value,pad=+padding.value;
+    const content=mode.value==='content-box'?w:w-2*b-2*pad;
+    const total=content+2*b+2*pad;
+    frame.style.padding=m+'px';
+    Object.assign(card.style,{boxSizing:mode.value,width:w+'px',padding:pad+'px',border:b+'px solid #dbac64'});
+    area.textContent=content+'px';
+    [content,total,total+2*m].forEach((v,i)=>results[i].textContent=v+'px');
+    code.textContent='.card {\n  box-sizing: '+mode.value+';\n  width: '+w+'px;\n  padding: '+pad+'px;\n  border: '+b+'px solid #d1d5db;\n  margin: '+m+'px;\n}';
+    note.textContent='当前模式：'+(mode.value==='content-box'?'声明宽度只包含内容，增加内边距和边框会使元素变宽。':'声明宽度包含内容、内边距和边框，增加内边距会使内容区域变窄。')+' 图中纵向尺寸为示意，横向计算为实际盒模型尺寸。';
+  }
+  update();
+}
+function flexLab(p){
+  resettable(p,'布局属性面板');
+  const ends={'flex-start':'起点',center:'居中','flex-end':'终点'};
+  const dir=options(p,'排列方向 Direction',{row:'↔ 横向',column:'↕ 纵向'},'row',update);
+  const main=options(p,'主轴对齐 Justify content',{...ends,'space-between':'两端'},'flex-start',update);
+  const cross=options(p,'交叉轴对齐 Align items',ends,'center',update);
+  const gap=range(p,'元素间距 Gap',0,32,12,update);
+  const demo=add(p,'div',undefined,'blocks trial');
+  for(const label of ['A','B','C'])add(demo,'i',label);
+  const note=add(p,'small');
+  const code=liveCode(p,'对应 CSS 代码');
+  function update(){
+    Object.assign(demo.style,{flexDirection:dir.value,justifyContent:main.value,alignItems:cross.value,gap:gap.value+'px'});
+    note.textContent='主轴方向：'+(dir.value==='row'?'从左到右':'从上到下')+' · 教学布局模拟';
+    code.textContent='.container {\n  display: flex;\n  flex-direction: '+dir.value+';\n  justify-content: '+main.value+';\n  align-items: '+cross.value+';\n  gap: '+gap.value+'px;\n}';
+  }
+  update();
+}
+const labs={html:htmlLab,dom:domLab,debug:debugLab,path:pathLab,baseline,css:cssLab,box:boxLab,flex:flexLab};
 
 byId('import').onchange = async (event) => {
   const input = event.currentTarget;
