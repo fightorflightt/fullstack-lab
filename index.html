@@ -5,44 +5,159 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fullstack Lab · 每日全栈实战</title>
   <style>
-*{box-sizing:border-box}
-:root{--sidebar-width:308px}
-body{margin:0;font:15px/1.8 -apple-system,BlinkMacSystemFont,sans-serif;color:#20232b;background:#fff}
-aside{position:fixed;inset:0 auto 0 0;width:var(--sidebar-width);background:#f7f8fa;border-right:1px solid #e4e6eb;padding:28px 20px;overflow:auto}
-main{margin-left:var(--sidebar-width);padding:48px 6vw;max-width:1250px}
-h1{font-size:32px;line-height:1.3}
-h2{font-size:20px;margin-top:32px}
-small,.muted{color:#717784}
-nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px;border-radius:7px;cursor:pointer;color:#454957}
-nav button.active{background:#e5e7f4;color:#383b85;font-weight:600}
-button{font:inherit;cursor:pointer}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#171923;color:#e2e8f0;padding:20px;border-radius:10px;font:13px/1.65 monospace}
-.copy{float:right;border:1px solid #d8dbe2;background:white;border-radius:6px;padding:3px 10px;font-size:12px}
-label{display:block;padding:5px 0}
-progress{width:100%;accent-color:#5145cd}
-.tag{font-size:12px;color:#5145cd;background:#efefff;padding:4px 9px;border-radius:5px}
-hr{border:0;border-top:1px solid #e5e7eb}
-details{margin:12px 0}
-input[type=file]{max-width:100%}
-@media(max-width:700px){aside{position:static;width:auto;border-right:0}
-main{margin:0;padding:24px}
-h1{font-size:26px}
+* { box-sizing: border-box; }
+:root {
+  --sidebar-width: 286px;
+  --ink: #202436;
+  --muted: #586174;
+  --line: #e1e5ee;
+  --accent: #3c368f;
+  --soft: #efeffb;
+  color-scheme: light;
 }
-nav { max-height: 42vh; overflow: auto; }
-button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid #5145cd; outline-offset: 2px; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fbfcff;
+  font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-width);
+  overflow: auto;
+  padding: 30px 20px;
+  background: #f4f6fb;
+  border-right: 1px solid var(--line);
+}
+.brand { display: block; font-size: 19px; letter-spacing: -.02em; }
+.brand-note, .muted, .lesson-status { color: var(--muted); }
+.brand-note { margin: 3px 0 18px; font-size: 14px; }
+#progressText { display: block; font-size: 13px; font-weight: 600; }
+progress { display: block; width: 100%; height: 9px; margin: 8px 0 26px; accent-color: var(--accent); }
+aside details { margin: 14px 0; }
+aside summary { font-size: 14px; font-weight: 650; }
+aside label { display: block; margin-top: 12px; }
+aside input[type=file] { width: 100%; margin: 5px 0 9px; }
+nav { display: grid; gap: 4px; max-height: 50vh; overflow: auto; padding: 5px 0; }
+nav button {
+  width: 100%;
+  padding: 10px 11px;
+  border: 0;
+  border-radius: 9px;
+  text-align: left;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+}
+nav button:hover { background: #e9edf7; }
+nav button.active { background: #e5e5fa; color: var(--accent); font-weight: 650; }
+hr { margin: 16px 0; border: 0; border-top: 1px solid var(--line); }
+main {
+  max-width: 1050px;
+  min-width: 0;
+  margin-left: var(--sidebar-width);
+  padding: 42px clamp(24px, 5vw, 76px) 68px;
+}
+.lesson-header {
+  padding: clamp(18px, 3.5vw, 34px);
+  border: 1px solid #dddff5;
+  border-radius: 17px;
+  background: #f0f0fc;
+}
+.lesson-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.lesson-meta small { font-size: 13px; font-weight: 650; color: var(--accent); }
+.lesson-status { margin: 0; font-size: 13px; }
+h1 { margin: 9px 0 8px; font-size: clamp(27px, 4vw, 38px); line-height: 1.25; letter-spacing: -.03em; }
+h2 { margin: 0 0 8px; font-size: 21px; line-height: 1.3; }
+h3 { margin: 0 0 5px; font-size: 17px; line-height: 1.4; }
+p { margin: 0; }
+.lesson-goal { font-size: clamp(16px, 2vw, 19px); font-weight: 560; }
+.lesson-section { margin-top: 25px; }
+li + li { margin-top: 8px; }
+.step-list { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; counter-reset: steps; }
+.step {
+  counter-increment: steps;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 12px;
+  margin: 0;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.step::before {
+  content: counter(steps);
+  display: grid;
+  place-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+.step-result { margin-top: 10px; padding: 8px 10px; background: #f0f6f3; border-radius: 7px; font-size: 14px; }
+.step-result strong { color: #27523b; }
+.lesson-concept { margin-top: 20px; }
+.lesson-concept p { margin-top: 6px; }
+.snippet { margin-top: 9px; }
+.snippet-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 5px; }
+.snippet-title { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+pre {
+  margin: 0;
+  padding: 11px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+  color: #e8eaf5;
+  background: #202438;
+  font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+button { font: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.copy, #export {
+  flex-shrink: 0;
+  border: 1px solid #cbd1e0;
+  border-radius: 6px;
+  padding: 2px 8px;
+  background: white;
+  color: var(--ink);
+  font-size: 13px;
+}
+summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+.references { margin-top: 22px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.checklist { padding: 9px 14px; background: white; border: 1px solid var(--line); border-radius: 10px; }
+.checklist label { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; cursor: pointer; }
+.checklist input { flex: 0 0 auto; margin: 6px 0 0; accent-color: var(--accent); }
+.checklist-note { margin-top: 7px; font-size: 13px; }
+.quiz-answer { margin-top: 5px; }
+.quiz-answer p { margin-top: 6px; }
 #feedback { margin: 6px 0 0; overflow-wrap: anywhere; font-size: 13px; }
-@media (max-width: 700px) { aside { border-bottom: 1px solid #e4e6eb; padding: 20px 24px; } }
+@media (max-width: 760px) {
+  aside { position: static; width: auto; padding: 13px 18px 7px; border: 0; border-bottom: 1px solid var(--line); }
+  aside progress { margin-bottom: 11px; }
+  aside hr { margin: 7px 0; }
+  aside details { margin: 7px 0; }
+  main { margin: 0; padding: 16px 16px 38px; }
+  .step { padding: 11px; column-gap: 9px; }
+}
   </style>
 </head>
 <body>
   <aside>
-    <b>◈ Fullstack Lab</b>
-    <p class="muted">灵感收藏助手 · 60 天参考路线</p>
+    <b class="brand">Fullstack Lab</b>
+    <p class="brand-note">灵感收藏助手 · 实战教程</p>
     <strong id="progressText"></strong>
     <progress id="progress" max="60" aria-label="课程验收进度"></progress>
     <hr>
-    <small>已发布课程</small>
-    <nav id="nav" aria-label="课程目录"></nav>
+    <details id="course-menu" open>
+      <summary>课程目录</summary>
+      <nav id="nav" aria-label="课程目录"></nav>
+    </details>
     <hr>
     <details>
       <summary>后续路线</summary>
@@ -79,7 +194,41 @@ button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px 
       "index.html": "\u003c!DOCTYPE html>\n\u003chtml lang=\"zh-CN\">\u003chead>\u003cmeta charset=\"UTF-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003ctitle>我的灵感库\u003c/title>\u003c/head>\u003cbody>\u003cmain>\u003ch1>我的灵感库\u003c/h1>\u003cp>记录每一个值得实现的想法\u003c/p>\u003csection class=\"card form\">\u003ch2>记录灵感\u003c/h2>\u003clabel for=\"title\">标题\u003c/label>\u003cinput id=\"title\" placeholder=\"请输入标题\">\u003clabel for=\"content\">内容\u003c/label>\u003ctextarea id=\"content\" rows=\"4\" placeholder=\"请输入内容\">\u003c/textarea>\u003cbutton id=\"save-btn\" type=\"button\">保存灵感\u003c/button>\u003c/section>\u003ch2>我的收藏\u003c/h2>\u003cul id=\"inspiration-list\">\u003cli class=\"card inspiration-item\">\u003cspan>AI 自动整理灵感\u003c/span>\u003c/li>\u003cli class=\"card inspiration-item\">\u003cspan>优秀 UI 设计案例\u003c/span>\u003c/li>\u003cli class=\"card inspiration-item\">\u003cspan>个人开发者变现模式\u003c/span>\u003c/li>\u003c/ul>\u003c/main>\u003c/body>\u003c/html>"
     },
     "prompt": "检查 ~/Documents/inspiration-app 项目，今天只完成 HTML 基础与项目运行。创建项目目录及 index.html；浏览器打开；修改标题并保存刷新；检查 DOM 和元素 ID；可选创建 assets/logo.svg 并引用；让 Codex 检查文件。 保留已有文件与功能，缺失时使用参考代码创建，不引入新框架。展示 Diff、运行结果和未验证项。",
-    "done": true
+    "done": true,
+    "guide": {
+      "goal": "打开自己的灵感收藏页，亲手改一行 HTML，再在浏览器里看见变化。",
+      "start": "在 Mac 访达里打开「文稿 → inspiration-app」。这里的 index.html 是你的练习文件。当前课程网页用来读说明，实际修改都在练习文件里做。",
+      "concept": "把 HTML 想成页面的内容清单。\u003ch1> 是页面主标题，\u003cinput> 是短输入框，\u003ctextarea> 是长输入框。浏览器把这些标签变成屏幕上的文字和控件。",
+      "steps": [
+        {
+          "title": "打开自己的练习页",
+          "action": "在 inspiration-app 文件夹双击 index.html。文件已经存在，可以直接用。如果这是一个空文件夹，展开下方「参考资料」，把完整 HTML 保存为 index.html 再打开。",
+          "result": "浏览器显示标题、两个输入框、保存按钮和示例收藏。"
+        },
+        {
+          "title": "只改页面主标题",
+          "action": "在 Codex 打开 index.html，搜索 \u003ch1>。把这一行中间的文字改成「我的灵感实验室」，保留两边的标签。保存，再刷新练习页。",
+          "file": "index.html · 找到原来的 \u003ch1>，替换该行",
+          "code": "\u003ch1>我的灵感实验室\u003c/h1>",
+          "result": "页面上的大标题变成「我的灵感实验室」。浏览器标签页名称仍由 \u003ctitle> 决定。"
+        },
+        {
+          "title": "试一下输入框和保存按钮",
+          "action": "填一条灵感，点「保存」，观察下面的示例列表。快速核对源码里，保存按钮下面有没有「仅作展示」的说明。",
+          "result": "输入框能输入，列表不会多出新条目。当前 HTML 只负责展示，之后才会用 JavaScript 加保存功能。"
+        }
+      ],
+      "checks": [
+        "我找到了 inspiration-app 文件夹",
+        "我知道在 index.html 的哪一行改页面主标题",
+        "我能在浏览器打开并刷新练习页",
+        "两个输入框都可以输入文字",
+        "保存按钮和示例列表都能看到",
+        "我能解释为什么此时点保存不会新增一条"
+      ],
+      "question": "为什么页面可以输入内容，点「保存」却没有新增收藏？",
+      "answer": "HTML 定义了输入框、按钮和列表。还需要 JavaScript 读取输入内容，并把它加入列表。"
+    }
   },
   {
     "id": "02",
@@ -102,7 +251,50 @@ button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px 
       "style.css": "* { box-sizing: border-box; }\nbody { margin: 0; padding: 24px; background: #f5f6f8; color: #18181b; font-family: -apple-system, sans-serif; }\nmain { max-width: 640px; margin: 0 auto; }\nh1 { font-size: 28px; }\nh2 { font-size: 18px; }\n.card { background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 12px; }\nlabel { display: block; margin-bottom: 8px; }\ninput, textarea { display: block; width: 100%; padding: 12px; margin-bottom: 16px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }\n#save-btn { width: 100%; background: #4f46e5; color: white; border: 0; padding: 12px; border-radius: 8px; cursor: pointer; }\n#inspiration-list { list-style: none; padding: 0; }"
     },
     "prompt": "检查 ~/Documents/inspiration-app 项目，今天只完成 CSS 选择器与视觉样式。创建 style.css 并用 link 引用；修改按钮颜色为 #059669；卡片圆角改为20px；修改标题字号，保存刷新。 保留已有文件与功能，缺失时使用参考代码创建，不引入新框架。展示 Diff、运行结果和未验证项。",
-    "done": false
+    "done": false,
+    "guide": {
+      "goal": "让「保存」按钮变成绿色，给上方表单和下方示例收藏加上同样的圆角。",
+      "start": "今天在同一个 inspiration-app 文件夹里用两个文件。index.html 负责页面内容，style.css 负责颜色、圆角和字号。先打开 Day 01 的练习页，确认能看到两个输入框和「保存」。",
+      "concept": "把 CSS 想成给页面元素指定设计属性。h1 是标签选择器，选中主标题；.card 是类选择器，可以给多张卡片复用一套样式；#save-btn 是 ID 选择器，用来精确选中一个保存按钮。",
+      "steps": [
+        {
+          "title": "连接样式表",
+          "action": "在 index.html 旁边新建 style.css。打开 index.html，把下面这行放在 \u003c/head> 前。暂时看不到变化，因为样式文件还是空的。",
+          "file": "index.html · 放在 \u003c/head> 上面",
+          "code": "\u003clink rel=\"stylesheet\" href=\"./style.css\">",
+          "result": "项目文件夹里有并排的 index.html 和 style.css。"
+        },
+        {
+          "title": "告诉 CSS 要选中哪一块",
+          "action": "在 index.html 搜索两个 \u003csection>，分别加上 class=\"card\"。再找到显示「保存」的 \u003cbutton>，只加 id=\"save-btn\"，保留原有属性。已有同名 class 或 id 时直接沿用。",
+          "file": "index.html · 核对开标签的写法",
+          "code": "\u003csection class=\"card\">\n\n\u003cbutton id=\"save-btn\" type=\"button\" aria-describedby=\"save-help\">保存\u003c/button>",
+          "result": "两个 section 共用 card 这个名字，只有保存按钮使用 save-btn。"
+        },
+        {
+          "title": "贴入三条样式",
+          "action": "将下面这段放入 style.css。保存两个文件，再刷新 Day 01 的练习页。Figma 的 Fill 在这里用 background，圆角用 border-radius，字号用 font-size。",
+          "file": "style.css · 放在文件尾部",
+          "code": "h1 {\n  font-size: 28px;\n}\n\n.card {\n  border: 1px solid #d1d5db;\n  border-radius: 20px;\n  padding: 16px;\n  margin-bottom: 12px;\n}\n\n#save-btn {\n  background: #059669;\n  color: #fff;\n  border: 0;\n  padding: 8px 16px;\n}",
+          "result": "保存按钮变绿，上下两块内容都出现圆角边框。若什么都没变，先检查文件名和第一步的 link 是否完全一致。"
+        },
+        {
+          "title": "自己改一个数字",
+          "action": "在 style.css 把 .card 的 border-radius 从 20px 改成 4px。保存并刷新，对照两块内容。观察后可以改回 20px。",
+          "result": "两块卡片的角一起变方。"
+        }
+      ],
+      "checks": [
+        "我能打开 Day 01 的练习页",
+        "style.css 与 index.html 在同一个目录",
+        "刷新后能看到 CSS 带来的变化",
+        "保存按钮变成绿色",
+        "圆角和字号已经实际修改过",
+        "我能区分 h1、.card 和 #save-btn 选中谁"
+      ],
+      "question": "为什么只写一条 .card 规则，两块内容都能变圆？",
+      "answer": "两个 section 都写了 class=\"card\"。.card 会匹配每个有这个 class 的元素，所以改一条规则，两块都会变。"
+    }
   },
   {
     "id": "03",
@@ -125,7 +317,45 @@ button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px 
       "style.css": "* { box-sizing: border-box; }\nbody { margin: 0; padding: 24px; background: #f5f6f8; color: #18181b; font-family: -apple-system, sans-serif; }\nmain { max-width: 640px; margin: 0 auto; }\nh1 { font-size: 28px; }\nh2 { font-size: 18px; }\n.card { background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 12px; }\nlabel { display: block; margin-bottom: 8px; }\ninput, textarea { display: block; width: 100%; padding: 12px; margin-bottom: 16px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }\n#save-btn { width: 100%; background: #4f46e5; color: white; border: 0; padding: 12px; border-radius: 8px; cursor: pointer; }\n#inspiration-list { list-style: none; padding: 0; }\nmain { width: 100%; }\nh1 { margin: 0 0 8px; }\nh2 { margin: 0 0 16px; }\n.card { width: 100%; }\ntextarea { resize: vertical; }"
     },
     "prompt": "检查 ~/Documents/inspiration-app 项目，今天只完成 CSS 盒模型。统一 border-box；页面边距24px、卡片20px、卡片间距12px；临时将 input 和 textarea 的 box-sizing 改为 content-box 观察溢出，再恢复；在 Computed 面板检查盒模型。 保留已有文件与功能，缺失时使用参考代码创建，不引入新框架。展示 Diff、运行结果和未验证项。",
-    "done": false
+    "done": false,
+    "guide": {
+      "goal": "弄懂卡片的留白是从哪里来的，并让宽度 100% 的输入框留在卡片里。",
+      "start": "打开 Day 02 的本地练习页和 style.css。能看到绿色按钮与两块圆角内容后，从下面第一步开始。",
+      "concept": "从里到外想一个盒子：内容是文字和控件，padding 是内容到边框的距离，border 是边框，margin 是盒子与其他元素的距离。内容宽 200px、左右各 20px 内边距、各 2px 边框，content-box 最终宽 244px；border-box 的 width: 200px 已经包含这些内边距和边框。",
+      "steps": [
+        {
+          "title": "给卡片安排内外两层留白",
+          "action": "在 style.css 的 .card 规则里把 padding 改为 20px，保留 margin-bottom: 12px。新增 body 规则，让页面有 24px 外围空间。",
+          "file": "style.css · 修改 .card 的两行，再加 body 规则",
+          "code": ".card {\n  /* 保留这里原有的圆角和边框 */\n  padding: 20px;\n  margin-bottom: 12px;\n}\n\nbody {\n  margin: 0;\n  padding: 24px;\n}",
+          "result": "卡片内部文字离边框更远，两个卡片之间有空隙，页面内容也不贴窗沿。"
+        },
+        {
+          "title": "故意让输入框超出卡片",
+          "action": "把下方规则加在 style.css 末尾。width: 100% 先取满可用内容宽度，content-box 再在外面加宽内边距和边框。",
+          "file": "style.css · 放在文件尾部",
+          "code": "input, textarea {\n  display: block;\n  width: 100%;\n  box-sizing: content-box;\n  padding: 12px;\n  border: 1px solid #d1d5db;\n}",
+          "result": "保存刷新后，输入框右侧会伸出卡片内容区域。缩窄浏览器更容易看出差异。"
+        },
+        {
+          "title": "换成 border-box，把宽度收回来",
+          "action": "把上一步的 content-box 替换成 border-box，保存刷新。可以在输入框上右键选择「检查」，打开 Computed（已计算），对照里面的盒模型图。",
+          "file": "style.css · 只改 box-sizing 那一行",
+          "code": "box-sizing: border-box;",
+          "result": "输入框回到卡片里面。左右的 padding 和 border 现在算在 100% 宽度之内。"
+        }
+      ],
+      "checks": [
+        "Day 02 的练习页仍能正常打开",
+        "我能说出内容、内边距、边框和外边距的位置",
+        "我改过卡片内部和卡片之间的留白",
+        "我对比过 content-box 与 border-box",
+        "输入框最终对齐在卡片内",
+        "我找到了浏览器里盒模型的已计算视图"
+      ],
+      "question": "想让卡片里的文字离边框远一点，该改哪个属性？",
+      "answer": "改 padding。想增大两张卡片之间的空隙时，再改 margin。"
+    }
   },
   {
     "id": "04",
@@ -148,15 +378,68 @@ button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px 
       "style.css": "* { box-sizing: border-box; }\nbody { margin: 0; padding: 24px; background: #f5f6f8; color: #18181b; font-family: -apple-system, sans-serif; }\nmain { max-width: 640px; margin: 0 auto; }\nh1 { font-size: 28px; }\nh2 { font-size: 18px; }\n.card { background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 12px; }\nlabel { display: block; margin-bottom: 8px; }\ninput, textarea { display: block; width: 100%; padding: 12px; margin-bottom: 16px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }\n#save-btn { width: 100%; background: #4f46e5; color: white; border: 0; padding: 12px; border-radius: 8px; cursor: pointer; }\n#inspiration-list { list-style: none; padding: 0; }\nmain { width: 100%; }\nh1 { margin: 0 0 8px; }\nh2 { margin: 0 0 16px; }\n.card { width: 100%; }\ntextarea { resize: vertical; }\n.header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }\n.header-info { flex: 1; min-width: 0; }\n.form { display: flex; flex-direction: column; gap: 12px; }\n.form label, .form input, .form textarea { margin: 0; }\n.categories { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }\n.categories button { border: 0; background: white; padding: 10px 14px; border-radius: 8px; }\n#inspiration-list { display: flex; flex-direction: column; gap: 12px; }\n.inspiration-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; }\n.tag { flex-shrink: 0; background: #eef2ff; color: #4f46e5; padding: 4px 8px; border-radius: 4px; }"
     },
     "prompt": "检查 ~/Documents/inspiration-app 项目，今天只完成 Flexbox 弹性布局。顶部标题栏横排；分类导航横排；卡片标题和标签两端对齐。将分类 gap 改为20px，再试 column；卡片 justify-content 改为 flex-start，观察后恢复。 保留已有文件与功能，缺失时使用参考代码创建，不引入新框架。展示 Diff、运行结果和未验证项。",
-    "done": false
+    "done": false,
+    "guide": {
+      "goal": "把灵感收藏页里的分类按钮排成一行，把每条灵感的名称和分类放到同一行两端。",
+      "start": "接着用同一组本地文件。打开 Day 03 的 index.html 和 style.css，保留已有表单与卡片。先在「示例收藏」里练布局，再用到顶部标题栏。",
+      "concept": "Flexbox 类似 Figma 的 Auto Layout。在父元素写 display: flex，直接子元素就能一起排版。row 的主轴是横向，column 的主轴变成纵向；justify-content 管主轴分布，align-items 管交叉轴对齐，gap 管子元素间距。",
+      "steps": [
+        {
+          "title": "在示例收藏里放入几个按钮",
+          "action": "在 index.html 找到「示例收藏」标题，在标题下、原来的 \u003cul> 上面插入 nav。这里的按钮只用来看布局，暂时没有筛选功能。",
+          "file": "index.html · 放在示例收藏标题和列表之间",
+          "code": "\u003cnav class=\"categories\" aria-label=\"收藏分类\">\n  \u003cbutton type=\"button\">全部\u003c/button>\n  \u003cbutton type=\"button\">产品\u003c/button>\n  \u003cbutton type=\"button\">设计\u003c/button>\n\u003c/nav>",
+          "result": "练习页出现三个分类按钮。下一步让它们按同一条轴排版。"
+        },
+        {
+          "title": "像 Figma Auto Layout 一样排列",
+          "action": "把下面两条规则加到 style.css，观察按钮的排列。之后把 gap 从 8px 改成 20px，再把 flex-direction 从 row 改为 column，各刷新一次。观察完把方向改回 row。",
+          "file": "style.css · 分类按钮和弹性行",
+          "code": ".categories {\n  display: flex;\n  flex-direction: row;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n\n.inspiration-item {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n}",
+          "result": "按钮之间出现统一间距，换成 column 时会竖排。恢复 row 后会回到横排。"
+        },
+        {
+          "title": "让一条收藏的名称和分类分到两边",
+          "action": "用下方例子替换原列表的第一条 \u003cli>，保留剩余条目。刷新后再把 .inspiration-item 的 justify-content 临时换成 flex-start，观察差别，然后改回 space-between。",
+          "file": "index.html · 替换示例收藏的第一条 \u003cli>",
+          "code": "\u003cli class=\"inspiration-item\">\n  \u003cspan>散步地图\u003c/span>\n  \u003cspan>产品\u003c/span>\n\u003c/li>",
+          "result": "space-between 让「散步地图」靠左，「产品」靠右。flex-start 让两个元素回到同一侧。"
+        },
+        {
+          "title": "把顶部标题变成横排",
+          "action": "找到 index.html 里原来的 \u003cheader>。在主标题前加一个图标，用 \u003cdiv> 包住原来的标题和描述。可对照下方结构，把你的标题和描述留在 \u003cdiv> 里。",
+          "file": "index.html · 对照修改原来的 header",
+          "code": "\u003cheader class=\"page-header\">\n  \u003cspan aria-hidden=\"true\">💡\u003c/span>\n  \u003cdiv>\n    \u003ch1>我的灵感实验室\u003c/h1>\n    \u003cp>随手记下有趣的点子，留给未来的自己慢慢探索。\u003c/p>\n  \u003c/div>\n\u003c/header>",
+          "result": "顶部有两组直接子元素：一组是图标，一组是标题区。"
+        },
+        {
+          "title": "让图标和文字上下居中",
+          "action": "在 style.css 加上这段 .page-header 样式，保存并刷新。它和分类导航一样在父元素上开启 Flexbox。",
+          "file": "style.css · 顶部标题栏的样式",
+          "code": ".page-header {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}",
+          "result": "图标与标题区域横向排列，并在同一行上下居中对齐。"
+        }
+      ],
+      "checks": [
+        "Day 03 的 HTML 和 CSS 仍能运行",
+        "顶部标题栏的图标和文字横排居中",
+        "分类按钮之间使用统一间距",
+        "收藏名称和分类分在一行两端",
+        "我试过改 gap、方向和 justify-content",
+        "我能解释 row 时主轴和交叉轴各指哪里"
+      ],
+      "question": "父容器已经开启 Flexbox，怎样让标题和分类贴在一行的两端？",
+      "answer": "在这条收藏对应的父元素上写 justify-content: space-between。默认 row 下，主轴是横向。"
+    }
   }
 ]
   </script>
   <script>
 const initial = JSON.parse(document.getElementById('initial').textContent);
 const textFields = ['title', 'date', 'duration', 'principle', 'steps', 'quiz', 'prompt'];
-const routeLength = 60;
 const byId = (id) => document.getElementById(id);
+const narrowScreen = matchMedia('(max-width: 760px)');
+byId('course-menu').open = !narrowScreen.matches;
 
 function validatedCourses(items) {
   const valid = Array.isArray(items) && items.length > 0 && items.every((course) =>
@@ -189,9 +472,24 @@ function validatedProgress(value) {
   ));
 }
 
+function lessonGuide(course) {
+  const guide = course?.guide;
+  const hasText = (value) => typeof value === 'string' && Boolean(value.trim());
+  if (!guide || !['goal', 'start', 'concept', 'question', 'answer'].every((key) => hasText(guide[key])) ||
+      !Array.isArray(guide.steps) || !guide.steps.length || !guide.steps.every((step) =>
+        step && ['title', 'action', 'result'].every((key) => hasText(step[key])) &&
+        (step.code === undefined || (hasText(step.code) && hasText(step.file)))
+      )) return null;
+  return guide;
+}
+
 function mergeCourses(previous, incoming) {
   const merged = new Map(previous.map((course) => [course.id, course]));
-  for (const course of incoming) merged.set(course.id, course);
+  for (const course of incoming) {
+    const prior = merged.get(course.id);
+    const guide = lessonGuide(course) || (prior?.title === course.title ? lessonGuide(prior) : null);
+    merged.set(course.id, guide ? { ...course, guide } : course);
+  }
   return [...merged.values()].sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
 }
 
@@ -202,7 +500,7 @@ try {
   // Use the bundled courses when browser storage is unavailable or empty.
 }
 let state = validatedProgress(readStorage('labState'));
-let selected = '02';
+let selected = (courses.find((course) => !isDone(course)) || courses[0]).id;
 
 function persist() {
   try {
@@ -235,10 +533,9 @@ function add(parent, tag, text) {
 
 function renderNav() {
   const done = courses.filter(isDone).length;
-  const total = Math.max(routeLength, courses.length);
-  byId('progress').max = total;
+  byId('progress').max = courses.length;
   byId('progress').value = done;
-  byId('progressText').textContent = `${done} / ${total} 已验收`;
+  byId('progressText').textContent = `已验收 ${done} / ${courses.length} 节`;
 
   const nav = byId('nav');
   const currentButtons = new Map(Array.from(nav.children, (button) => [button.dataset.course, button]));
@@ -253,20 +550,31 @@ function renderNav() {
     button.onclick = () => {
       selected = course.id;
       render();
-      if (matchMedia('(max-width: 700px)').matches) byId('main').scrollIntoView();
+      if (narrowScreen.matches) {
+        byId('course-menu').open = false;
+        byId('main').scrollIntoView();
+      } else {
+        window.scrollTo(0, 0);
+      }
     };
     if (nav.children[index] !== button) nav.insertBefore(button, nav.children[index] || null);
   }
 }
 
-function textSection(parent, title, value) {
-  add(parent, 'h2', title);
-  add(parent, 'p', value);
+function section(parent, title) {
+  const box = add(parent, 'section');
+  box.className = 'lesson-section';
+  add(box, 'h2', title);
+  return box;
 }
 
 function codeBlock(parent, title, value) {
-  add(parent, 'h2', title);
-  const button = add(parent, 'button', '复制');
+  const block = add(parent, 'div');
+  block.className = 'snippet';
+  const row = add(block, 'div');
+  row.className = 'snippet-header';
+  add(row, 'strong', title).className = 'snippet-title';
+  const button = add(row, 'button', '复制');
   button.type = 'button';
   button.className = 'copy';
   button.setAttribute('aria-label', `复制 ${title}`);
@@ -278,37 +586,70 @@ function codeBlock(parent, title, value) {
       button.textContent = '请手动复制';
     }
   };
-  add(parent, 'pre', value);
+  add(block, 'pre', value);
 }
 
 function render() {
   renderNav();
   const course = courses.find((item) => item.id === selected) || courses[0];
+  const guide = lessonGuide(course);
   const main = byId('main');
   main.replaceChildren();
-  add(main, 'small', `每日实战 / Day ${course.id}`);
-  add(main, 'h1', course.title);
-  const status = add(main, 'p');
+  const header = add(main, 'header');
+  header.className = 'lesson-header';
+  const meta = add(header, 'div');
+  meta.className = 'lesson-meta';
+  add(meta, 'small', `Day ${course.id}`);
+  const status = add(meta, 'p');
+  status.className = 'lesson-status';
   function updateStatus() {
-    status.textContent = `${course.date} · ${course.duration} · ${isDone(course) ? '已验收' : '待验收'}`;
+    status.textContent = `${course.duration} · ${isDone(course) ? '已验收' : '待验收'}`;
   }
   updateStatus();
+  add(header, 'h1', course.title);
+  if (guide) add(header, 'p', guide.goal).className = 'lesson-goal';
 
-  textSection(main, '01 核心知识', course.principle);
-  textSection(main, '02 实战操作', course.steps);
-  textSection(main, '项目路径', '~/Documents/inspiration-app/');
-  for (const [filename, code] of Object.entries(course.code)) codeBlock(main, filename, code);
-  codeBlock(main, '运行命令', 'open ~/Documents/inspiration-app/index.html');
-  codeBlock(main, '03 Codex 协作提示词', course.prompt);
+  add(section(main, '开始前'), 'p', guide?.start || '在本机打开「文稿 → inspiration-app」，在练习文件里完成下面的修改。');
+  const concept = add(main, 'details');
+  concept.className = 'lesson-concept';
+  concept.open = !narrowScreen.matches;
+  add(concept, 'summary', '先理解一个概念');
+  add(concept, 'p', guide?.concept || course.principle);
+  const practice = section(main, '跟着做');
+  if (guide) {
+    const list = add(practice, 'ol');
+    list.className = 'step-list';
+    list.setAttribute('role', 'list');
+    for (const step of guide.steps) {
+      const item = add(list, 'li');
+      item.className = 'step';
+      const body = add(item, 'div');
+      add(body, 'h3', step.title);
+      add(body, 'p', step.action);
+      if (step.code) codeBlock(body, step.file, step.code);
+      const result = add(body, 'p');
+      result.className = 'step-result';
+      add(result, 'strong', '你会看到 ');
+      result.append(step.result);
+    }
+  } else {
+    const list = add(practice, 'ol');
+    for (const step of course.steps.split(/[；;\n]+/).map((text) => text.trim()).filter(Boolean)) {
+      add(list, 'li', step);
+    }
+  }
 
-  add(main, 'h2', '04 验收清单');
+  const checksSection = section(main, '做完后检查');
+  const checklist = add(checksSection, 'div');
+  checklist.className = 'checklist';
   const checks = checksFor(course);
   course.checks.forEach((text, index) => {
-    const label = add(main, 'label');
+    const label = add(checklist, 'label');
     const checkbox = add(label, 'input');
     checkbox.type = 'checkbox';
     checkbox.checked = checks[index];
-    label.append(` ${text}`);
+    const guideCheck = Array.isArray(guide?.checks) && guide.checks.length === course.checks.length && guide.checks[index];
+    add(label, 'span', typeof guideCheck === 'string' ? guideCheck : text);
     checkbox.onchange = () => {
       checks[index] = checkbox.checked;
       state[course.id] = checks;
@@ -317,8 +658,22 @@ function render() {
       renderNav();
     };
   });
-  textSection(main, '05 复盘题', course.quiz);
-  add(main, 'p', '验收勾选保存在当前浏览器。').className = 'muted';
+  add(checksSection, 'p', '勾选保存在当前浏览器。').className = 'muted checklist-note';
+  const quiz = section(main, '用自己的话说一遍');
+  add(quiz, 'p', guide?.question || course.quiz);
+  if (guide) {
+    const answer = add(quiz, 'details');
+    answer.className = 'quiz-answer';
+    add(answer, 'summary', '查看参考答案');
+    add(answer, 'p', guide.answer);
+  }
+
+  const references = add(main, 'details');
+  references.className = 'references';
+  add(references, 'summary', '参考资料 · 完整代码与 Codex 提示词');
+  for (const [filename, code] of Object.entries(course.code)) codeBlock(references, filename, code);
+  codeBlock(references, '在 Mac 终端打开练习页', 'open ~/Documents/inspiration-app/index.html');
+  codeBlock(references, 'Codex 协作提示词', course.prompt);
 }
 
 byId('import').onchange = async (event) => {

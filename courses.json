@@ -19,7 +19,41 @@
       "index.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>我的灵感库</title></head><body><main><h1>我的灵感库</h1><p>记录每一个值得实现的想法</p><section class=\"card form\"><h2>记录灵感</h2><label for=\"title\">标题</label><input id=\"title\" placeholder=\"请输入标题\"><label for=\"content\">内容</label><textarea id=\"content\" rows=\"4\" placeholder=\"请输入内容\"></textarea><button id=\"save-btn\" type=\"button\">保存灵感</button></section><h2>我的收藏</h2><ul id=\"inspiration-list\"><li class=\"card inspiration-item\"><span>AI 自动整理灵感</span></li><li class=\"card inspiration-item\"><span>优秀 UI 设计案例</span></li><li class=\"card inspiration-item\"><span>个人开发者变现模式</span></li></ul></main></body></html>"
     },
     "prompt": "检查 ~/Documents/inspiration-app 项目，今天只完成 HTML 基础与项目运行。创建项目目录及 index.html；浏览器打开；修改标题并保存刷新；检查 DOM 和元素 ID；可选创建 assets/logo.svg 并引用；让 Codex 检查文件。 保留已有文件与功能，缺失时使用参考代码创建，不引入新框架。展示 Diff、运行结果和未验证项。",
-    "done": true
+    "done": true,
+    "guide": {
+      "goal": "打开自己的灵感收藏页，亲手改一行 HTML，再在浏览器里看见变化。",
+      "start": "在 Mac 访达里打开「文稿 → inspiration-app」。这里的 index.html 是你的练习文件。当前课程网页用来读说明，实际修改都在练习文件里做。",
+      "concept": "把 HTML 想成页面的内容清单。<h1> 是页面主标题，<input> 是短输入框，<textarea> 是长输入框。浏览器把这些标签变成屏幕上的文字和控件。",
+      "steps": [
+        {
+          "title": "打开自己的练习页",
+          "action": "在 inspiration-app 文件夹双击 index.html。文件已经存在，可以直接用。如果这是一个空文件夹，展开下方「参考资料」，把完整 HTML 保存为 index.html 再打开。",
+          "result": "浏览器显示标题、两个输入框、保存按钮和示例收藏。"
+        },
+        {
+          "title": "只改页面主标题",
+          "action": "在 Codex 打开 index.html，搜索 <h1>。把这一行中间的文字改成「我的灵感实验室」，保留两边的标签。保存，再刷新练习页。",
+          "file": "index.html · 找到原来的 <h1>，替换该行",
+          "code": "<h1>我的灵感实验室</h1>",
+          "result": "页面上的大标题变成「我的灵感实验室」。浏览器标签页名称仍由 <title> 决定。"
+        },
+        {
+          "title": "试一下输入框和保存按钮",
+          "action": "填一条灵感，点「保存」，观察下面的示例列表。快速核对源码里，保存按钮下面有没有「仅作展示」的说明。",
+          "result": "输入框能输入，列表不会多出新条目。当前 HTML 只负责展示，之后才会用 JavaScript 加保存功能。"
+        }
+      ],
+      "checks": [
+        "我找到了 inspiration-app 文件夹",
+        "我知道在 index.html 的哪一行改页面主标题",
+        "我能在浏览器打开并刷新练习页",
+        "两个输入框都可以输入文字",
+        "保存按钮和示例列表都能看到",
+        "我能解释为什么此时点保存不会新增一条"
+      ],
+      "question": "为什么页面可以输入内容，点「保存」却没有新增收藏？",
+      "answer": "HTML 定义了输入框、按钮和列表。还需要 JavaScript 读取输入内容，并把它加入列表。"
+    }
   },
   {
     "id": "02",
@@ -42,7 +76,50 @@
       "style.css": "* { box-sizing: border-box; }\nbody { margin: 0; padding: 24px; background: #f5f6f8; color: #18181b; font-family: -apple-system, sans-serif; }\nmain { max-width: 640px; margin: 0 auto; }\nh1 { font-size: 28px; }\nh2 { font-size: 18px; }\n.card { background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 12px; }\nlabel { display: block; margin-bottom: 8px; }\ninput, textarea { display: block; width: 100%; padding: 12px; margin-bottom: 16px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }\n#save-btn { width: 100%; background: #4f46e5; color: white; border: 0; padding: 12px; border-radius: 8px; cursor: pointer; }\n#inspiration-list { list-style: none; padding: 0; }"
     },
     "prompt": "检查 ~/Documents/inspiration-app 项目，今天只完成 CSS 选择器与视觉样式。创建 style.css 并用 link 引用；修改按钮颜色为 #059669；卡片圆角改为20px；修改标题字号，保存刷新。 保留已有文件与功能，缺失时使用参考代码创建，不引入新框架。展示 Diff、运行结果和未验证项。",
-    "done": false
+    "done": false,
+    "guide": {
+      "goal": "让「保存」按钮变成绿色，给上方表单和下方示例收藏加上同样的圆角。",
+      "start": "今天在同一个 inspiration-app 文件夹里用两个文件。index.html 负责页面内容，style.css 负责颜色、圆角和字号。先打开 Day 01 的练习页，确认能看到两个输入框和「保存」。",
+      "concept": "把 CSS 想成给页面元素指定设计属性。h1 是标签选择器，选中主标题；.card 是类选择器，可以给多张卡片复用一套样式；#save-btn 是 ID 选择器，用来精确选中一个保存按钮。",
+      "steps": [
+        {
+          "title": "连接样式表",
+          "action": "在 index.html 旁边新建 style.css。打开 index.html，把下面这行放在 </head> 前。暂时看不到变化，因为样式文件还是空的。",
+          "file": "index.html · 放在 </head> 上面",
+          "code": "<link rel=\"stylesheet\" href=\"./style.css\">",
+          "result": "项目文件夹里有并排的 index.html 和 style.css。"
+        },
+        {
+          "title": "告诉 CSS 要选中哪一块",
+          "action": "在 index.html 搜索两个 <section>，分别加上 class=\"card\"。再找到显示「保存」的 <button>，只加 id=\"save-btn\"，保留原有属性。已有同名 class 或 id 时直接沿用。",
+          "file": "index.html · 核对开标签的写法",
+          "code": "<section class=\"card\">\n\n<button id=\"save-btn\" type=\"button\" aria-describedby=\"save-help\">保存</button>",
+          "result": "两个 section 共用 card 这个名字，只有保存按钮使用 save-btn。"
+        },
+        {
+          "title": "贴入三条样式",
+          "action": "将下面这段放入 style.css。保存两个文件，再刷新 Day 01 的练习页。Figma 的 Fill 在这里用 background，圆角用 border-radius，字号用 font-size。",
+          "file": "style.css · 放在文件尾部",
+          "code": "h1 {\n  font-size: 28px;\n}\n\n.card {\n  border: 1px solid #d1d5db;\n  border-radius: 20px;\n  padding: 16px;\n  margin-bottom: 12px;\n}\n\n#save-btn {\n  background: #059669;\n  color: #fff;\n  border: 0;\n  padding: 8px 16px;\n}",
+          "result": "保存按钮变绿，上下两块内容都出现圆角边框。若什么都没变，先检查文件名和第一步的 link 是否完全一致。"
+        },
+        {
+          "title": "自己改一个数字",
+          "action": "在 style.css 把 .card 的 border-radius 从 20px 改成 4px。保存并刷新，对照两块内容。观察后可以改回 20px。",
+          "result": "两块卡片的角一起变方。"
+        }
+      ],
+      "checks": [
+        "我能打开 Day 01 的练习页",
+        "style.css 与 index.html 在同一个目录",
+        "刷新后能看到 CSS 带来的变化",
+        "保存按钮变成绿色",
+        "圆角和字号已经实际修改过",
+        "我能区分 h1、.card 和 #save-btn 选中谁"
+      ],
+      "question": "为什么只写一条 .card 规则，两块内容都能变圆？",
+      "answer": "两个 section 都写了 class=\"card\"。.card 会匹配每个有这个 class 的元素，所以改一条规则，两块都会变。"
+    }
   },
   {
     "id": "03",
@@ -65,7 +142,45 @@
       "style.css": "* { box-sizing: border-box; }\nbody { margin: 0; padding: 24px; background: #f5f6f8; color: #18181b; font-family: -apple-system, sans-serif; }\nmain { max-width: 640px; margin: 0 auto; }\nh1 { font-size: 28px; }\nh2 { font-size: 18px; }\n.card { background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 12px; }\nlabel { display: block; margin-bottom: 8px; }\ninput, textarea { display: block; width: 100%; padding: 12px; margin-bottom: 16px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }\n#save-btn { width: 100%; background: #4f46e5; color: white; border: 0; padding: 12px; border-radius: 8px; cursor: pointer; }\n#inspiration-list { list-style: none; padding: 0; }\nmain { width: 100%; }\nh1 { margin: 0 0 8px; }\nh2 { margin: 0 0 16px; }\n.card { width: 100%; }\ntextarea { resize: vertical; }"
     },
     "prompt": "检查 ~/Documents/inspiration-app 项目，今天只完成 CSS 盒模型。统一 border-box；页面边距24px、卡片20px、卡片间距12px；临时将 input 和 textarea 的 box-sizing 改为 content-box 观察溢出，再恢复；在 Computed 面板检查盒模型。 保留已有文件与功能，缺失时使用参考代码创建，不引入新框架。展示 Diff、运行结果和未验证项。",
-    "done": false
+    "done": false,
+    "guide": {
+      "goal": "弄懂卡片的留白是从哪里来的，并让宽度 100% 的输入框留在卡片里。",
+      "start": "打开 Day 02 的本地练习页和 style.css。能看到绿色按钮与两块圆角内容后，从下面第一步开始。",
+      "concept": "从里到外想一个盒子：内容是文字和控件，padding 是内容到边框的距离，border 是边框，margin 是盒子与其他元素的距离。内容宽 200px、左右各 20px 内边距、各 2px 边框，content-box 最终宽 244px；border-box 的 width: 200px 已经包含这些内边距和边框。",
+      "steps": [
+        {
+          "title": "给卡片安排内外两层留白",
+          "action": "在 style.css 的 .card 规则里把 padding 改为 20px，保留 margin-bottom: 12px。新增 body 规则，让页面有 24px 外围空间。",
+          "file": "style.css · 修改 .card 的两行，再加 body 规则",
+          "code": ".card {\n  /* 保留这里原有的圆角和边框 */\n  padding: 20px;\n  margin-bottom: 12px;\n}\n\nbody {\n  margin: 0;\n  padding: 24px;\n}",
+          "result": "卡片内部文字离边框更远，两个卡片之间有空隙，页面内容也不贴窗沿。"
+        },
+        {
+          "title": "故意让输入框超出卡片",
+          "action": "把下方规则加在 style.css 末尾。width: 100% 先取满可用内容宽度，content-box 再在外面加宽内边距和边框。",
+          "file": "style.css · 放在文件尾部",
+          "code": "input, textarea {\n  display: block;\n  width: 100%;\n  box-sizing: content-box;\n  padding: 12px;\n  border: 1px solid #d1d5db;\n}",
+          "result": "保存刷新后，输入框右侧会伸出卡片内容区域。缩窄浏览器更容易看出差异。"
+        },
+        {
+          "title": "换成 border-box，把宽度收回来",
+          "action": "把上一步的 content-box 替换成 border-box，保存刷新。可以在输入框上右键选择「检查」，打开 Computed（已计算），对照里面的盒模型图。",
+          "file": "style.css · 只改 box-sizing 那一行",
+          "code": "box-sizing: border-box;",
+          "result": "输入框回到卡片里面。左右的 padding 和 border 现在算在 100% 宽度之内。"
+        }
+      ],
+      "checks": [
+        "Day 02 的练习页仍能正常打开",
+        "我能说出内容、内边距、边框和外边距的位置",
+        "我改过卡片内部和卡片之间的留白",
+        "我对比过 content-box 与 border-box",
+        "输入框最终对齐在卡片内",
+        "我找到了浏览器里盒模型的已计算视图"
+      ],
+      "question": "想让卡片里的文字离边框远一点，该改哪个属性？",
+      "answer": "改 padding。想增大两张卡片之间的空隙时，再改 margin。"
+    }
   },
   {
     "id": "04",
@@ -88,6 +203,58 @@
       "style.css": "* { box-sizing: border-box; }\nbody { margin: 0; padding: 24px; background: #f5f6f8; color: #18181b; font-family: -apple-system, sans-serif; }\nmain { max-width: 640px; margin: 0 auto; }\nh1 { font-size: 28px; }\nh2 { font-size: 18px; }\n.card { background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 12px; }\nlabel { display: block; margin-bottom: 8px; }\ninput, textarea { display: block; width: 100%; padding: 12px; margin-bottom: 16px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }\n#save-btn { width: 100%; background: #4f46e5; color: white; border: 0; padding: 12px; border-radius: 8px; cursor: pointer; }\n#inspiration-list { list-style: none; padding: 0; }\nmain { width: 100%; }\nh1 { margin: 0 0 8px; }\nh2 { margin: 0 0 16px; }\n.card { width: 100%; }\ntextarea { resize: vertical; }\n.header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }\n.header-info { flex: 1; min-width: 0; }\n.form { display: flex; flex-direction: column; gap: 12px; }\n.form label, .form input, .form textarea { margin: 0; }\n.categories { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }\n.categories button { border: 0; background: white; padding: 10px 14px; border-radius: 8px; }\n#inspiration-list { display: flex; flex-direction: column; gap: 12px; }\n.inspiration-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; }\n.tag { flex-shrink: 0; background: #eef2ff; color: #4f46e5; padding: 4px 8px; border-radius: 4px; }"
     },
     "prompt": "检查 ~/Documents/inspiration-app 项目，今天只完成 Flexbox 弹性布局。顶部标题栏横排；分类导航横排；卡片标题和标签两端对齐。将分类 gap 改为20px，再试 column；卡片 justify-content 改为 flex-start，观察后恢复。 保留已有文件与功能，缺失时使用参考代码创建，不引入新框架。展示 Diff、运行结果和未验证项。",
-    "done": false
+    "done": false,
+    "guide": {
+      "goal": "把灵感收藏页里的分类按钮排成一行，把每条灵感的名称和分类放到同一行两端。",
+      "start": "接着用同一组本地文件。打开 Day 03 的 index.html 和 style.css，保留已有表单与卡片。先在「示例收藏」里练布局，再用到顶部标题栏。",
+      "concept": "Flexbox 类似 Figma 的 Auto Layout。在父元素写 display: flex，直接子元素就能一起排版。row 的主轴是横向，column 的主轴变成纵向；justify-content 管主轴分布，align-items 管交叉轴对齐，gap 管子元素间距。",
+      "steps": [
+        {
+          "title": "在示例收藏里放入几个按钮",
+          "action": "在 index.html 找到「示例收藏」标题，在标题下、原来的 <ul> 上面插入 nav。这里的按钮只用来看布局，暂时没有筛选功能。",
+          "file": "index.html · 放在示例收藏标题和列表之间",
+          "code": "<nav class=\"categories\" aria-label=\"收藏分类\">\n  <button type=\"button\">全部</button>\n  <button type=\"button\">产品</button>\n  <button type=\"button\">设计</button>\n</nav>",
+          "result": "练习页出现三个分类按钮。下一步让它们按同一条轴排版。"
+        },
+        {
+          "title": "像 Figma Auto Layout 一样排列",
+          "action": "把下面两条规则加到 style.css，观察按钮的排列。之后把 gap 从 8px 改成 20px，再把 flex-direction 从 row 改为 column，各刷新一次。观察完把方向改回 row。",
+          "file": "style.css · 分类按钮和弹性行",
+          "code": ".categories {\n  display: flex;\n  flex-direction: row;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n\n.inspiration-item {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n}",
+          "result": "按钮之间出现统一间距，换成 column 时会竖排。恢复 row 后会回到横排。"
+        },
+        {
+          "title": "让一条收藏的名称和分类分到两边",
+          "action": "用下方例子替换原列表的第一条 <li>，保留剩余条目。刷新后再把 .inspiration-item 的 justify-content 临时换成 flex-start，观察差别，然后改回 space-between。",
+          "file": "index.html · 替换示例收藏的第一条 <li>",
+          "code": "<li class=\"inspiration-item\">\n  <span>散步地图</span>\n  <span>产品</span>\n</li>",
+          "result": "space-between 让「散步地图」靠左，「产品」靠右。flex-start 让两个元素回到同一侧。"
+        },
+        {
+          "title": "把顶部标题变成横排",
+          "action": "找到 index.html 里原来的 <header>。在主标题前加一个图标，用 <div> 包住原来的标题和描述。可对照下方结构，把你的标题和描述留在 <div> 里。",
+          "file": "index.html · 对照修改原来的 header",
+          "code": "<header class=\"page-header\">\n  <span aria-hidden=\"true\">💡</span>\n  <div>\n    <h1>我的灵感实验室</h1>\n    <p>随手记下有趣的点子，留给未来的自己慢慢探索。</p>\n  </div>\n</header>",
+          "result": "顶部有两组直接子元素：一组是图标，一组是标题区。"
+        },
+        {
+          "title": "让图标和文字上下居中",
+          "action": "在 style.css 加上这段 .page-header 样式，保存并刷新。它和分类导航一样在父元素上开启 Flexbox。",
+          "file": "style.css · 顶部标题栏的样式",
+          "code": ".page-header {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}",
+          "result": "图标与标题区域横向排列，并在同一行上下居中对齐。"
+        }
+      ],
+      "checks": [
+        "Day 03 的 HTML 和 CSS 仍能运行",
+        "顶部标题栏的图标和文字横排居中",
+        "分类按钮之间使用统一间距",
+        "收藏名称和分类分在一行两端",
+        "我试过改 gap、方向和 justify-content",
+        "我能解释 row 时主轴和交叉轴各指哪里"
+      ],
+      "question": "父容器已经开启 Flexbox，怎样让标题和分类贴在一行的两端？",
+      "answer": "在这条收藏对应的父元素上写 justify-content: space-between。默认 row 下，主轴是横向。"
+    }
   }
 ]
