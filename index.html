@@ -145,29 +145,219 @@ summary { cursor: pointer; color: var(--accent); font-weight: 650; }
   main { margin: 0; padding: 16px 16px 38px; }
   .step { padding: 11px; column-gap: 9px; }
 }
+:root {
+  --sidebar-width: 265px;
+  --ink: #172821;
+  --muted: #52655c;
+  --line: #dce5dd;
+  --accent: #0d694c;
+  --soft: #e1f1e5;
+}
+body { background: #faf9f3; font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; }
+aside { background: #eff3ea; padding: 26px 17px; }
+.brand { font-family: "Avenir Next", "PingFang SC", sans-serif; letter-spacing: -.04em; }
+nav button:hover { background: #e7eee4; }
+nav button.active { background: #dcebe0; color: #164d3c; }
+.sidebar-tools { border-top: 1px solid var(--line); padding-top: 10px; }
+.sidebar-tools details { margin: 8px 0 0 10px; }
+main { max-width: 1200px; padding-top: 31px; }
+.lesson-header { padding: 0; border: 0; border-radius: 0; background: transparent; }
+.lesson-header h1 { font-family: "Songti SC", "Noto Serif CJK SC", serif; letter-spacing: -.035em; }
+.lesson-goal { font-size: 16px; font-weight: 450; color: var(--muted); }
+.lesson-lab {
+  margin-top: 20px;
+  min-width: 0;
+  padding: clamp(12px, 2.3vw, 19px);
+  border: 1px solid #d3e3d6;
+  border-radius: 16px;
+  background: #eef6ed;
+}
+.lab-heading { margin: 0 0 11px; font-size: 20px; }
+.lab-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.lab-stage {
+  min-width: 0;
+  min-height: 232px;
+  padding: 14px;
+  border: 1px solid #c9daca;
+  border-radius: 11px;
+  background-color: #e8f2e7;
+  background-image: radial-gradient(#bbd2c0 1px, transparent 1px);
+  background-size: 13px 13px;
+}
+.stage-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: #365b49;
+  font: 650 12px/1.4 "Avenir Next", "PingFang SC", sans-serif;
+}
+.lab-controls { min-width: 0; }
+.lab-panel { display: grid; gap: 9px; }
+.lab-control { display: grid; gap: 4px; font-size: 14px; font-weight: 650; }
+.lab-control input[type=text] {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 9px;
+  font: inherit;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #a9c0ac;
+  border-radius: 7px;
+}
+.lab-control input[type=range] { width: 100%; margin: 2px 0 0; accent-color: var(--accent); }
+.lab-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.lab-choice, .lab-action {
+  padding: 4px 9px;
+  color: #143f30;
+  background: #fff;
+  border: 1px solid #a9c0ac;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.lab-choice[aria-pressed=true] { background: #145c46; color: white; border-color: #145c46; }
+.lab-action { justify-self: start; background: #e4f2e7; }
+.lab-toggle { display: flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 600; }
+.lab-toggle input { accent-color: var(--accent); }
+.lab-outcome { margin: 9px 0 10px; color: #244f3a; font-size: 14px; min-height: 24px; }
+.lab-code-title { display: block; margin-bottom: 4px; color: #436052; font-size: 12px; font-weight: 700; }
+.lab-code { padding: 8px 10px; background: #172b23; border-radius: 8px; color: #e6f4e9; }
+.mini-page {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #b7cab8;
+  border-radius: 9px;
+  background: #fff;
+}
+.mini-title { margin: 0; font: 700 16px/1.36 "PingFang SC", sans-serif; overflow-wrap: anywhere; }
+.mini-card { display: grid; align-content: start; gap: 5px; padding: 7px; min-width: 0; background: #f5f7f2; border: 1px solid #d7e0d5; border-radius: 3px; }
+.mini-label { font-size: 12px; }
+.mini-textfield {
+  width: 100%;
+  min-width: 0;
+  padding: 3px 6px;
+  color: var(--ink);
+  border: 1px solid #c7d3c7;
+  border-radius: 4px;
+  background: white;
+  font: 12px/1.5 "PingFang SC", sans-serif;
+}
+.mini-save {
+  justify-self: start;
+  padding: 2px 8px;
+  border: 1px solid #becabf;
+  border-radius: 4px;
+  color: #263f31;
+  background: #ebefea;
+  font-size: 12px;
+  font-weight: 650;
+}
+.mini-ideas { display: grid; grid-template-columns: repeat(2,minmax(0, 1fr)); gap: 6px; }
+.mini-ideas .mini-card { min-height: 42px; }
+.mini-card strong { font-size: 12px; }
+.lab-match { outline: 2px solid #18835f; outline-offset: 1px; }
+.box-board { display: grid; min-height: 188px; align-content: center; justify-items: center; overflow-x: auto; }
+.box-margin { padding: 5px; background: #f6e3c9; border: 1px solid #d7ad75; }
+.box-measure { min-height: 90px; border: 2px solid #345f48; background: #c2e3ba; }
+.box-content { display: grid; place-content: center; min-height: 58px; padding: 5px; text-align: center; background: #d7e9f4; color: #1d435b; font-size: 12px; font-weight: 650; }
+.box-ruler { justify-self: center; margin-top: 8px; border-inline: 1px solid #355c4a; border-top: 1px solid #355c4a; text-align: center; font: 700 12px/1.5 ui-monospace, monospace; }
+.box-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 8px; margin-top: 6px; color: #334d40; font-size: 11px; }
+.box-legend i { display: inline-block; width: 8px; height: 8px; margin-right: 4px; border: 1px solid #8c9f8f; border-radius: 2px; }
+.flex-board {
+  display: flex;
+  padding: 10px;
+  min-height: 170px;
+  border: 1px dashed #83a58c;
+  border-radius: 7px;
+  background: #fafffa;
+}
+.flex-item { align-self: flex-start; padding: 7px 5px; border: 1px solid #68a88a; border-radius: 6px; background: #d5f0df; color: #204738; font-size: 11px; font-weight: 650; white-space: nowrap; }
+.flex-item:nth-child(2) { background: #f7e8c6; border-color: #cda765; }
+.flex-item:nth-child(3) { background: #dceaf4; border-color: #89adc5; }
+.practice-jump { display: inline-block; margin-top: 11px; color: var(--accent); font-weight: 650; font-size: 14px; text-underline-offset: 3px; }
+.practice-jump:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.prerequisite { margin-bottom: 12px; color: var(--muted); }
+@media (min-width: 761px) and (max-width: 1000px) {
+  :root { --sidebar-width: 224px; }
+  main { padding-inline: 18px; }
+  .lab-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  aside {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto auto;
+    gap: 2px 10px;
+    padding: 9px 14px 8px;
+    align-items: baseline;
+  }
+  .brand-note, aside progress, aside hr { display: none; }
+  .progress-block { grid-row: 2; grid-column: 1; }
+  aside #course-menu, aside .sidebar-tools { margin: 0; padding: 0; border: 0; min-width: 0; }
+  #course-menu { grid-row: 1; grid-column: 2; }
+  .sidebar-tools { grid-row: 1; grid-column: 3; }
+  aside details[open] { z-index: 1; }
+  aside .course-nav, .sidebar-tool-panel {
+    position: absolute;
+    z-index: 2;
+    top: 59px;
+    inset-inline: 12px;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid #c9daca;
+    border-radius: 8px;
+    background: #fcfef8;
+    box-shadow: 0 5px 14px #17392318;
+  }
+  aside { position: relative; overflow: visible; }
+  #feedback { grid-column: 1 / -1; margin: 0; }
+  main { padding: 13px 13px 36px; }
+  .lesson-header h1 { margin-block: 3px; font-size: clamp(24px, 7vw, 31px); }
+  .lesson-goal { font-size: 14px; }
+  .lesson-lab { margin-top: 12px; padding: 9px; }
+  .lab-heading { font-size: 17px; margin-bottom: 7px; }
+  .lab-layout { grid-template-columns: 1fr; gap: 8px; }
+  .lab-stage { min-height: 0; padding: 8px; }
+  .box-board { min-height: 172px; }
+  .flex-board { min-height: 150px; }
+  .lab-choice, .lab-action { min-height: 34px; }
+}
+@media (max-width: 360px) {
+  .lab-stage { padding-inline: 6px; }
+  .box-margin { padding: 2px; }
+}
   </style>
 </head>
 <body>
   <aside>
-    <b class="brand">Fullstack Lab</b>
-    <p class="brand-note">灵感收藏助手 · 实战教程</p>
-    <strong id="progressText"></strong>
-    <progress id="progress" max="60" aria-label="课程验收进度"></progress>
-    <hr>
+    <div>
+      <b class="brand">Fullstack Lab</b>
+      <p class="brand-note">灵感收藏助手</p>
+    </div>
+    <div class="progress-block">
+      <strong id="progressText"></strong>
+      <progress id="progress" max="60" aria-label="课程验收进度"></progress>
+    </div>
     <details id="course-menu" open>
       <summary>课程目录</summary>
-      <nav id="nav" aria-label="课程目录"></nav>
+      <nav id="nav" class="course-nav" aria-label="课程目录"></nav>
     </details>
-    <hr>
-    <details>
-      <summary>后续路线</summary>
-      <p class="muted">响应式布局 → JavaScript → React → Node.js API → SQLite / SQL → 登录权限与联调 → Git 部署与 AI 接口</p>
-    </details>
-    <details>
-      <summary>课程更新</summary>
-      <label for="import">导入课程或进度备份</label>
-      <input type="file" id="import" accept=".json,application/json">
-      <button type="button" id="export">导出课程与进度</button>
+    <details class="sidebar-tools">
+      <summary>课程工具</summary>
+      <div class="sidebar-tool-panel">
+        <details>
+          <summary>后续路线</summary>
+          <p class="muted">响应式布局 → JavaScript → React → Node.js API → SQLite / SQL → 登录权限与联调 → Git 部署与 AI 接口</p>
+        </details>
+        <details>
+          <summary>导入与备份</summary>
+          <label for="import">导入课程或进度备份</label>
+          <input type="file" id="import" accept=".json,application/json">
+          <button type="button" id="export">导出课程与进度</button>
+        </details>
+      </div>
     </details>
     <p id="feedback" role="status"></p>
   </aside>
@@ -589,6 +779,287 @@ function codeBlock(parent, title, value) {
   add(block, 'pre', value);
 }
 
+function labGroup(parent, label, options, initialValue, change) {
+  const group = add(parent, 'div');
+  group.className = 'lab-group';
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', label);
+  const buttons = options.map(([value, text]) => {
+    const button = add(group, 'button', text);
+    button.type = 'button';
+    button.className = 'lab-choice';
+    button.setAttribute('aria-pressed', String(value === initialValue));
+    button.onclick = () => {
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+      change(value);
+    };
+    return button;
+  });
+}
+
+function labRange(parent, name, value, maximum, change) {
+  const label = add(parent, 'label');
+  label.className = 'lab-control';
+  add(label, 'span', name);
+  const range = add(label, 'input');
+  range.type = 'range';
+  range.min = 0;
+  range.max = maximum;
+  range.value = value;
+  range.setAttribute('aria-valuetext', value + ' 像素');
+  range.oninput = () => {
+    range.setAttribute('aria-valuetext', range.value + ' 像素');
+    change(Number(range.value));
+  };
+}
+
+function labStatus(panel, code, text) {
+  panel.code.textContent = code;
+  panel.outcome.textContent = text;
+}
+
+function sampleDesk(stage) {
+  const page = add(stage, 'div');
+  page.className = 'mini-page';
+  const title = add(page, 'h1', '我的灵感收藏');
+  title.className = 'mini-title';
+  title.setAttribute('aria-level', '3');
+  const form = add(page, 'div');
+  form.className = 'mini-card';
+  const label = add(form, 'label', '灵感标题');
+  label.className = 'mini-label';
+  const input = add(label, 'input');
+  input.className = 'mini-textfield';
+  input.type = 'text';
+  input.placeholder = '例如：周末散步地图';
+  const save = add(form, 'button', '保存');
+  save.type = 'button';
+  save.className = 'mini-save';
+  save.id = 'save-btn';
+  const ideas = add(page, 'div');
+  ideas.className = 'mini-ideas';
+  for (const text of ['散步地图', '每周一问']) {
+    const card = add(ideas, 'div');
+    card.className = 'mini-card card';
+    add(card, 'strong', text);
+  }
+  return { page, title, save };
+}
+
+function htmlLab(panel) {
+  const { title, save } = sampleDesk(panel.stage);
+  title.classList.add('lab-match');
+  const label = add(panel.actions, 'label');
+  label.className = 'lab-control';
+  add(label, 'span', '改一改练习页标题');
+  const field = add(label, 'input');
+  field.type = 'text';
+  field.maxLength = 28;
+  field.value = title.textContent;
+  const example = add(panel.actions, 'button', '试试「我的灵感实验室」');
+  example.type = 'button';
+  example.className = 'lab-action';
+
+  function update(text) {
+    title.textContent = text;
+    const html = text.replace(/[&<>]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[character]);
+    labStatus(panel, '<h1>' + html + '</h1>', '绿色描边里的文字，就是 h1 标签中间的内容。');
+  }
+  field.oninput = () => update(field.value);
+  example.onclick = () => {
+    field.value = '我的灵感实验室';
+    update(field.value);
+  };
+  save.onclick = () => {
+    panel.outcome.textContent = '点了保存，列表还没有变化。这个按钮需要 JavaScript 才会存数据。';
+  };
+  update(field.value);
+}
+
+function cssLab(panel) {
+  const { page, save } = sampleDesk(panel.stage);
+  const rules = {
+    h1: {
+      styles: { fontSize: '24px' },
+      code: 'h1 { font-size: 24px; }',
+      label: '大标题变大了。',
+    },
+    '.card': {
+      styles: { borderRadius: '14px', backgroundColor: '#d9f0df' },
+      code: '.card {\n  border-radius: 14px;\n  background: #d9f0df;\n}',
+      label: '两张卡片同时变成圆角。',
+    },
+    '#save-btn': {
+      styles: { color: '#ffffff', backgroundColor: '#059669' },
+      code: '#save-btn {\n  background: #059669;\n  color: white;\n}',
+      label: '只有保存按钮变成绿色。',
+    },
+  };
+  let selector = '.card';
+  const label = add(panel.actions, 'label');
+  label.className = 'lab-toggle';
+  const enabled = document.createElement('input');
+  enabled.type = 'checkbox';
+  enabled.checked = true;
+  label.append(enabled, ' 应用样式');
+  const choice = add(panel.actions, 'div');
+  panel.actions.prepend(choice);
+  labGroup(choice, '选一个 CSS 选择器', [
+    ['h1', 'h1 标题'], ['.card', '.card 卡片'], ['#save-btn', '#save-btn 按钮'],
+  ], selector, (value) => {
+    selector = value;
+    update();
+  });
+  enabled.onchange = update;
+  save.onclick = () => {
+    panel.outcome.textContent = '这里只练习样式，点击按钮不会修改示例收藏。';
+  };
+
+  function update() {
+    for (const [target, rule] of Object.entries(rules)) {
+      for (const item of page.querySelectorAll(target)) {
+        item.classList.toggle('lab-match', target === selector);
+        for (const [style, value] of Object.entries(rule.styles)) {
+          item.style[style] = target === selector && enabled.checked ? value : '';
+        }
+      }
+    }
+    const count = page.querySelectorAll(selector).length;
+    const result = enabled.checked ? rules[selector].label : '绿色描边指出 CSS 会选到的位置。';
+    labStatus(panel, rules[selector].code, '选中 ' + count + ' 个元素。' + result);
+  }
+  update();
+}
+
+function boxLab(panel) {
+  const board = add(panel.stage, 'div');
+  board.className = 'box-board';
+  const outside = add(board, 'div');
+  outside.className = 'box-margin';
+  const box = add(outside, 'div');
+  box.className = 'box-measure';
+  const content = add(box, 'div');
+  content.className = 'box-content';
+  const ruler = add(board, 'div');
+  ruler.className = 'box-ruler';
+  const legend = add(board, 'div');
+  legend.className = 'box-legend';
+  for (const [label, color] of [
+    ['内容', '#d7e9f4'], ['内边距', '#c2e3ba'], ['边框', '#345f48'], ['外边距', '#f6e3c9'],
+  ]) {
+    const key = add(legend, 'span');
+    add(key, 'i').style.backgroundColor = color;
+    key.append(label);
+  }
+
+  let sizing = 'content-box';
+  let padding = 20;
+  labGroup(panel.actions, '宽度怎么算', [
+    ['content-box', '只算内容'], ['border-box', '连边框一起算'],
+  ], sizing, (value) => {
+    sizing = value;
+    update();
+  });
+  labRange(panel.actions, '拖动内边距', padding, 24, (value) => {
+    padding = value;
+    update();
+  });
+
+  function update() {
+    box.style.width = '200px';
+    box.style.boxSizing = sizing;
+    box.style.padding = padding + 'px';
+    const width = box.offsetWidth;
+    const contentWidth = content.offsetWidth;
+    content.textContent = '内容 ' + contentWidth + ' px';
+    ruler.style.width = width + 'px';
+    ruler.textContent = '从边框量起 ' + width + ' px';
+    const explanation = sizing === 'content-box'
+      ? '外宽 ' + width + ' px，内边距和边框加在 200 px 外面。'
+      : '外宽固定 200 px，内边距和边框算在这 200 px 里。';
+    labStatus(panel,
+      'width: 200px;\npadding: ' + padding + 'px;\nborder: 2px solid;\nbox-sizing: ' + sizing + ';',
+      explanation,
+    );
+  }
+  update();
+}
+
+function flexLab(panel) {
+  const board = add(panel.stage, 'div');
+  board.className = 'flex-board';
+  for (const title of ['散步地图', '每周一问', '学习卡片']) {
+    add(board, 'div', title).className = 'flex-item';
+  }
+  let direction = 'row';
+  let placement = 'flex-start';
+  let gap = 8;
+
+  labGroup(panel.actions, '排列方向', [['row', '横排'], ['column', '竖排']], direction, (value) => {
+    direction = value;
+    update();
+  });
+  labGroup(panel.actions, '主轴对齐', [['flex-start', '靠起点'], ['space-between', '两端分布']], placement, (value) => {
+    placement = value;
+    update();
+  });
+  labRange(panel.actions, '拖动元素间距', gap, 16, (value) => {
+    gap = value;
+    update();
+  });
+
+  function update() {
+    board.style.flexDirection = direction;
+    board.style.justifyContent = placement;
+    board.style.gap = gap + 'px';
+    labStatus(panel, 'display: flex;\nflex-direction: ' + direction + ';\njustify-content: ' + placement + ';\ngap: ' + gap + 'px;',
+      direction === 'row' ? '横排时，主轴从左到右。' : '竖排时，主轴从上到下。');
+  }
+  update();
+}
+
+const interactiveLessons = {
+  '01': ['HTML 基础与项目运行', '改一个标签里的文字', '灵感收藏页', htmlLab],
+  '02': ['CSS 选择器与视觉样式', '点一个选择器，看谁变了', '灵感收藏页', cssLab],
+  '03': ['CSS 盒模型', '拖动留白，看盒子有多宽', '盒模型', boxLab],
+  '04': ['Flexbox 弹性布局', '点横排或竖排，看卡片怎么站', '收藏卡片', flexLab],
+};
+
+function renderLab(parent, course) {
+  const definition = interactiveLessons[course.id];
+  if (!definition || course.title !== definition[0]) return false;
+
+  const lab = add(parent, 'section');
+  lab.className = 'lesson-lab';
+  lab.setAttribute('aria-labelledby', 'lab-title');
+  const heading = add(lab, 'h2', definition[1]);
+  heading.className = 'lab-heading';
+  heading.id = 'lab-title';
+  const layout = add(lab, 'div');
+  layout.className = 'lab-layout';
+  const stage = add(layout, 'div');
+  stage.className = 'lab-stage';
+  const caption = add(stage, 'div');
+  caption.className = 'stage-caption';
+  add(caption, 'span', '实时预览');
+  add(caption, 'span', definition[2]);
+  const controls = add(layout, 'div');
+  controls.className = 'lab-controls';
+  const actions = add(controls, 'div');
+  actions.className = 'lab-panel';
+  const outcome = add(controls, 'p');
+  outcome.className = 'lab-outcome';
+  outcome.setAttribute('role', 'status');
+  add(controls, 'strong', '对应代码').className = 'lab-code-title';
+  const code = add(controls, 'pre');
+  code.className = 'lab-code';
+  definition[3]({ stage, actions, outcome, code });
+  const link = add(lab, 'a', '到本机项目跟着做 ↓');
+  link.className = 'practice-jump';
+  link.href = '#practice';
+  return true;
+}
+
 function render() {
   renderNav();
   const course = courses.find((item) => item.id === selected) || courses[0];
@@ -609,13 +1080,15 @@ function render() {
   add(header, 'h1', course.title);
   if (guide) add(header, 'p', guide.goal).className = 'lesson-goal';
 
-  add(section(main, '开始前'), 'p', guide?.start || '在本机打开「文稿 → inspiration-app」，在练习文件里完成下面的修改。');
+  const hasLab = renderLab(main, course);
   const concept = add(main, 'details');
   concept.className = 'lesson-concept';
-  concept.open = !narrowScreen.matches;
-  add(concept, 'summary', '先理解一个概念');
+  concept.open = !hasLab;
+  add(concept, 'summary', '这个现象是怎么来的');
   add(concept, 'p', guide?.concept || course.principle);
   const practice = section(main, '跟着做');
+  practice.id = 'practice';
+  add(practice, 'p', guide?.start || '在本机打开「文稿 → inspiration-app」，在练习文件里完成下面的修改。').className = 'prerequisite';
   if (guide) {
     const list = add(practice, 'ol');
     list.className = 'step-list';
@@ -712,7 +1185,9 @@ if (location.protocol === 'http:' || location.protocol === 'https:') {
       return response.json();
     })
     .then((items) => {
-      courses = mergeCourses(courses, validatedCourses(items));
+      const updated = mergeCourses(courses, validatedCourses(items));
+      if (JSON.stringify(updated) === JSON.stringify(courses)) return;
+      courses = updated;
       persist();
       render();
     })
