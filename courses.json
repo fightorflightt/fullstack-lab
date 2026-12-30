@@ -256,5 +256,69 @@
       "question": "父容器已经开启 Flexbox，怎样让标题和分类贴在一行的两端？",
       "answer": "在这条收藏对应的父元素上写 justify-content: space-between。默认 row 下，主轴是横向。"
     }
+  },
+  {
+    "id": "05",
+    "title": "响应式布局：从单列切换到双列",
+    "date": "2026-12-30",
+    "duration": "35～45 分钟",
+    "principle": "媒体查询根据视口宽度启用一组 CSS。先写窄屏规则，再用 min-width 为更宽的视口覆盖布局。",
+    "steps": "连接 style.css；先让表单和收藏上下排；加入 768px 媒体查询；用 390px、767px、768px、1024px 检查。",
+    "quiz": "把断点改为 900px 后，视口宽 820px 时是哪种布局？（上下排列。）",
+    "checks": [
+      "样式文件已加载",
+      "窄屏上下排列",
+      "断点两侧切换正确",
+      "宽屏两栏且内容完整",
+      "能解释媒体查询"
+    ],
+    "code": {
+      "index.html": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>我的灵感收藏</title>\n  <link rel=\"stylesheet\" href=\"./style.css\">\n</head>\n<body>\n  <header>\n    <h1>我的灵感收藏</h1>\n    <p>随手记下有趣的点子，留给未来的自己慢慢探索。</p>\n  </header>\n\n  <main>\n    <section>\n      <h2>记录新灵感</h2>\n      <form>\n        <p>\n          <label for=\"idea-title\">灵感标题</label><br>\n          <input type=\"text\" id=\"idea-title\" name=\"title\" required>\n        </p>\n        <p>\n          <label for=\"idea-content\">灵感内容</label><br>\n          <textarea id=\"idea-content\" name=\"content\" rows=\"5\" cols=\"28\" required></textarea>\n        </p>\n        <button type=\"button\" aria-describedby=\"save-help\">保存</button>\n        <p id=\"save-help\">这是 HTML 练习页面，保存按钮仅作展示。</p>\n      </form>\n    </section>\n\n    <section>\n      <h2>示例收藏</h2>\n      <ul>\n        <li><strong>散步地图</strong>：标出周末散步时遇到的有趣小店和街角。</li>\n        <li><strong>每周一问</strong>：每周记录一个好问题，试着写下自己的答案。</li>\n        <li><strong>学习进度卡片</strong>：用一张卡片记录今天学会的 HTML 标签。</li>\n      </ul>\n    </section>\n  </main>\n</body>\n</html>\n",
+      "style.css": "* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  padding: 16px;\n  background: #f4f6fa;\n  color: #172033;\n  font: 16px/1.6 system-ui, sans-serif;\n}\n\nheader, main {\n  max-width: 960px;\n  margin-inline: auto;\n}\n\nmain {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n}\n\nmain > section {\n  min-width: 0;\n  padding: 16px;\n  border-radius: 12px;\n  background: #fff;\n  overflow-wrap: anywhere;\n}\n\nh2 {\n  margin-top: 0;\n}\n\ninput, textarea {\n  width: 100%;\n  font: inherit;\n}\n\ntextarea {\n  resize: vertical;\n}\n\nbutton {\n  font: inherit;\n}\n\n@media (min-width: 768px) {\n  main {\n    flex-direction: row;\n  }\n\n  main > section {\n    flex: 1;\n  }\n}\n"
+    },
+    "prompt": "请检查 ~/Documents/inspiration-app 的 index.html 和 style.css，按 Day 05 做响应式布局。index.html 保留原表单及三条收藏，仅在缺少样式引用时添加 link。用 Flexbox 让 main 的两个 section 默认上下排，从视口 768px 起并排等宽。保留保存按钮的现有行为。验证 390px、767px、768px、1024px，并汇报文件改动、各宽度的实际布局和有无横向溢出。",
+    "done": false,
+    "guide": {
+      "goal": "窄屏先看记录表单，再往下看示例收藏。宽屏可以同时看到两块内容。",
+      "start": "打开 ~/Documents/inspiration-app/index.html。当前文件已有 viewport 设置，main 里有「记录新灵感」和「示例收藏」两个 section，可以直接练习。如果你已经做过旧课的样式，保留现有样式，用本课规则调整 main 的排列方向。",
+      "concept": "把视口想成 Figma 预览时能看到的画框宽度。先设 main 的默认方向为 column，让两个区块上下排。@media (min-width: 768px) 会在视口达到 768 个 CSS 像素时生效，后写的 row 规则把方向改为横排。768px 是本次练习的分界线，可以按页面内容调整。",
+      "steps": [
+        {
+          "title": "把样式表接到现有网页",
+          "action": "在 ~/Documents/inspiration-app/ 新建 style.css。在 index.html 的 </head> 上面加入这一行。已有同一个 link 时保留一份即可。",
+          "file": "index.html · </head> 上方",
+          "code": "<link rel=\"stylesheet\" href=\"./style.css\">",
+          "result": "这条 link 会让浏览器读取同一目录里的 style.css。保存后先做下一步，再通过背景颜色确认。"
+        },
+        {
+          "title": "先排好窄屏页面",
+          "action": "把这段代码放入 style.css。保留现有 HTML。下面这段让两个区块上下排，同时让输入框跟随卡片宽度。保存并刷新。",
+          "file": "style.css · 基础样式",
+          "code": "* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  padding: 16px;\n  background: #f4f6fa;\n  color: #172033;\n  font: 16px/1.6 system-ui, sans-serif;\n}\n\nheader, main {\n  max-width: 960px;\n  margin-inline: auto;\n}\n\nmain {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n}\n\nmain > section {\n  min-width: 0;\n  padding: 16px;\n  border-radius: 12px;\n  background: #fff;\n  overflow-wrap: anywhere;\n}\n\nh2 {\n  margin-top: 0;\n}\n\ninput, textarea {\n  width: 100%;\n  font: inherit;\n}\n\ntextarea {\n  resize: vertical;\n}\n\nbutton {\n  font: inherit;\n}",
+          "result": "页面背景变浅，表单和示例收藏分成上下两块，输入框留在卡片内。"
+        },
+        {
+          "title": "在空间足够时改用两列",
+          "action": "把媒体查询放在上一步规则的下方，然后保存刷新。row 让两个 section 并排，flex: 1 给两栏平均分配可用宽度。",
+          "file": "style.css · 基础样式之后",
+          "code": "@media (min-width: 768px) {\n  main {\n    flex-direction: row;\n  }\n\n  main > section {\n    flex: 1;\n  }\n}",
+          "result": "视口达到 768px 时表单在左、收藏在右。缩窄后恢复上下排列。"
+        },
+        {
+          "title": "跨过断点验证布局",
+          "action": "在 Chrome 打开本地 index.html。按 ⌥⌘I 打开开发者工具，再按 ⇧⌘M 打开设备工具栏，选择 Responsive。把宽度依次设为 390、767、768、1024。每次观察两块的位置，窄屏也可尝试横向滚动检查是否溢出。",
+          "result": "390px 和 767px 上下排，768px 和 1024px 左右排，四个宽度下两块内容都能完整阅读。"
+        }
+      ],
+      "checks": [
+        "刷新后能看到浅色背景和白色卡片",
+        "390px 时两块上下排，输入框和内容没有横向溢出",
+        "767px 时仍为上下排，768px 时切到两栏",
+        "1024px 时两栏等宽，表单和三条收藏完整显示",
+        "我能指出默认样式和媒体查询各在什么时候生效"
+      ],
+      "question": "把断点从 768px 改成 900px 后，视口宽 820px 时，两块内容会怎么排？",
+      "answer": "会上下排。820px 还没有达到 900px，浏览器沿用前面的 column。"
+    }
   }
 ]
