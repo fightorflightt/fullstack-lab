@@ -1734,6 +1734,70 @@ open ~/Documents/inspiration-app/index.html</pre></div>
       "question": "把断点从 768px 改成 900px 后，视口宽 820px 时，两块内容会怎么排？",
       "answer": "会上下排。820px 还没有达到 900px，浏览器沿用前面的 column。"
     }
+  },
+  {
+    "id": "06",
+    "title": "JavaScript 点击事件：让保存按钮显示反馈",
+    "date": "2027-01-01",
+    "duration": "30～40 分钟",
+    "principle": "事件就是页面收到的一次操作通知。先定位按钮，再用 addEventListener 登记点击后要执行的动作。textContent 用来改提示区里的文字。",
+    "steps": "给现有按钮加 id，准备空提示区；连接 script.js；监听 click 并改写提示；用鼠标、键盘和刷新验证。",
+    "quiz": "提示文字为什么在打开页面时为空，点按钮之后才出现？（打开页面时，浏览器只给按钮登记了 click 监听。点击发生后，它才运行花括号里的代码，把文字填进提示区。）",
+    "checks": [
+      "按钮和提示区可定位",
+      "点击后显示提示",
+      "键盘可触发",
+      "刷新后提示恢复为空",
+      "能解释点击监听"
+    ],
+    "code": {
+      "index.html": "\u003c!doctype html>\n\u003chtml lang=\"zh-CN\">\n\u003chead>\n  \u003cmeta charset=\"UTF-8\">\n  \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  \u003ctitle>我的灵感收藏\u003c/title>\n\u003c/head>\n\u003cbody>\n  \u003cheader>\n    \u003ch1>我的灵感收藏\u003c/h1>\n    \u003cp>随手记下有趣的点子，留给未来的自己慢慢探索。\u003c/p>\n  \u003c/header>\n\n  \u003cmain>\n    \u003csection>\n      \u003ch2>记录新灵感\u003c/h2>\n      \u003cform>\n        \u003cp>\n          \u003clabel for=\"idea-title\">灵感标题\u003c/label>\u003cbr>\n          \u003cinput type=\"text\" id=\"idea-title\" name=\"title\" required>\n        \u003c/p>\n        \u003cp>\n          \u003clabel for=\"idea-content\">灵感内容\u003c/label>\u003cbr>\n          \u003ctextarea id=\"idea-content\" name=\"content\" rows=\"5\" cols=\"28\" required>\u003c/textarea>\n        \u003c/p>\n        \u003cbutton id=\"save-btn\" type=\"button\" aria-describedby=\"save-help\">保存\u003c/button>\n        \u003cp id=\"save-status\" role=\"status\">\u003c/p>\n        \u003cp id=\"save-help\">本课练习点击反馈，输入的内容不会保存。\u003c/p>\n      \u003c/form>\n    \u003c/section>\n\n    \u003csection>\n      \u003ch2>示例收藏\u003c/h2>\n      \u003cul>\n        \u003cli>\u003cstrong>散步地图\u003c/strong>：标出周末散步时遇到的有趣小店和街角。\u003c/li>\n        \u003cli>\u003cstrong>每周一问\u003c/strong>：每周记录一个好问题，试着写下自己的答案。\u003c/li>\n        \u003cli>\u003cstrong>学习进度卡片\u003c/strong>：用一张卡片记录今天学会的 HTML 标签。\u003c/li>\n      \u003c/ul>\n    \u003c/section>\n  \u003c/main>\n  \u003cscript src=\"./script.js\">\u003c/script>\n\u003c/body>\n\u003c/html>\n",
+      "script.js": "const saveButton = document.querySelector('#save-btn');\nconst saveStatus = document.querySelector('#save-status');\n\nsaveButton.addEventListener('click', () => {\n  saveStatus.textContent = '已收到点击，灵感尚未保存。';\n});\n"
+    },
+    "prompt": "请检查 ~/Documents/inspiration-app 的 index.html，按 Day 06 完成一次点击反馈。给「记录新灵感」里的保存按钮使用 id=\"save-btn\"，已有同一 id 就沿用。在按钮下放一个初始为空的 #save-status，设置 role=\"status\"。在同目录新建或沿用 script.js，在 HTML 的 \u003c/body> 上方连接脚本，避免重复加载。用 addEventListener 监听 click，再用 textContent 显示「已收到点击，灵感尚未保存。」。保持原有表单、示例收藏和样式，提示区显示本文案，保留 type=\"button\"，不要实现数据保存。实测点击、键盘触发和刷新后的状态，反馈具体验证结果。",
+    "done": false,
+    "guide": {
+      "goal": "打开已有灵感页，按一下「保存」就看到一行反馈。你会写出第一段由点击触发的 JavaScript。",
+      "start": "打开 ~/Documents/inspiration-app/index.html。当前 HTML 里已有「保存」按钮和三条示例收藏。保留你已有的 CSS。本课只需要现有 HTML 和同目录的 script.js，可以直接在浏览器打开。",
+      "concept": "如果你在 Figma 原型里配过「点击 → 执行动作」，这里也是两件事。querySelector 用 # 加 id 找到页面上的元素。addEventListener 规定哪个操作触发代码，click 就是点击。最后 textContent 把反馈写进页面。括号里的 () => { … } 描述的是事件发生后才要做的事。",
+      "steps": [
+        {
+          "title": "给按钮和提示区各取一个名字",
+          "action": "在 ~/Documents/inspiration-app/index.html 找到「记录新灵感」里的保存按钮，保留 type 和 aria-describedby，给它加 id。紧接按钮新增一段空提示。把原有 save-help 的文字更新为「本课练习点击反馈，输入的内容不会保存。」。已有同名 id 时沿用，确保每个 id 在页面里只出现一次。",
+          "file": "index.html · 保存按钮和紧邻的提示",
+          "code": "\u003cbutton id=\"save-btn\" type=\"button\" aria-describedby=\"save-help\">保存\u003c/button>\n\u003cp id=\"save-status\" role=\"status\">\u003c/p>",
+          "result": "按钮仍可见，空提示区此时没有文字。role=\"status\" 帮助辅助技术读出之后出现的反馈。"
+        },
+        {
+          "title": "登记一次点击要做什么",
+          "action": "在 ~/Documents/inspiration-app/ 新建 script.js，将下面的代码完整放入并保存。两条 querySelector 用 HTML 里的 id 定位元素。井号只写在 JavaScript 的查询字符串里。",
+          "file": "script.js · 文件正文",
+          "code": "const saveButton = document.querySelector('#save-btn');\nconst saveStatus = document.querySelector('#save-status');\n\nsaveButton.addEventListener('click', () => {\n  saveStatus.textContent = '已收到点击，灵感尚未保存。';\n});\n",
+          "result": "这段脚本已经准备好。下一步让 HTML 加载它。"
+        },
+        {
+          "title": "连接脚本并刷新",
+          "action": "把下面一行放在 ~/Documents/inspiration-app/index.html 的 \u003c/body> 上方，保证按钮和提示区已被浏览器读取。保存两个文件，刷新页面后点击保存。无反馈时，先比较文件名和两个 id，再看 Chrome Console 的首条红色错误。",
+          "file": "index.html · \u003c/body> 上方",
+          "code": "\u003cscript src=\"./script.js\">\u003c/script>",
+          "result": "提示区出现「已收到点击，灵感尚未保存。」，即使两个输入框为空也可以触发。"
+        },
+        {
+          "title": "用键盘触发，再刷新验证",
+          "action": "刷新后先确认反馈已清空。按 Tab 把焦点移到保存按钮，再按空格。随后可把 script.js 中的反馈文案临时改成「按钮响应了」，保存刷新后再点一次，确认改对了一行。",
+          "result": "键盘也能触发同一反馈。刷新页面后，提示区又回到 HTML 里的初始空状态。"
+        }
+      ],
+      "checks": [
+        "打开页面能看到原表单和三条示例收藏，保存按钮和提示区有独立 id",
+        "点击保存后显示反馈，页面没有跳转",
+        "Tab 聚焦到保存按钮后，按空格可以得到同样反馈",
+        "刷新后提示区恢复为空，再次点击会重新显示",
+        "我能指出哪行在登记点击、哪行在改文字"
+      ],
+      "question": "提示文字为什么在打开页面时为空，点按钮之后才出现？",
+      "answer": "打开页面时，浏览器只给按钮登记了 click 监听。点击发生后，它才运行花括号里的代码，把文字填进提示区。"
+    }
   }
 ]
   </script>
